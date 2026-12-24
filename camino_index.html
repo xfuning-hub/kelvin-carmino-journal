@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelvin 的朝聖之路 · Camino Francés (12/21 - 12/22)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC (優雅襯線) & Noto Sans TC (清晰內文) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#f7f1e3',
+            parchmentDark: '#ede2cb',
+            ink: '#2c221e',
+            inkLight: '#5a4a42',
+            sage: '#4a6b53',
+            sageLight: '#e3ebe5',
+            amberShell: '#d49b35',
+            amberLight: '#fdf3df',
+            slateRain: '#5a738e',
+            slateLight: '#e6edf3',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 細膩的羊皮紙手繪質感背景 */
+    body {
+      background-color: #f7f1e3;
+      color: #2c221e;
+      background-image: 
+        radial-gradient(rgba(74, 107, 83, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(212, 155, 53, 0.05) 1px, transparent 0);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* 手繪紙張卡片陰影 */
+    .journal-card {
+      background: rgba(255, 252, 245, 0.9);
+      border: 1px solid rgba(44, 34, 30, 0.12);
+      box-shadow: 0 8px 24px -6px rgba(44, 34, 30, 0.08), 0 2px 6px rgba(44, 34, 30, 0.04);
+      backdrop-filter: blur(4px);
+    }
+
+    /* 水彩畫框質感 */
+    .watercolor-frame {
+      background: linear-gradient(145deg, #fffdf9, #f3e8d2);
+      border: 1px solid rgba(44, 34, 30, 0.15);
+      box-shadow: 0 14px 34px -8px rgba(44, 34, 30, 0.15), inset 0 0 0 4px rgba(255, 255, 255, 0.7);
+    }
+
+    /* 捲動淡入動畫 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 時間軸虛線 */
+    .timeline-line {
+      background: repeating-linear-gradient(
+        to bottom,
+        #d49b35 0px,
+        #d49b35 6px,
+        transparent 6px,
+        transparent 12px
+      );
+    }
+
+    /* 吉卜力風輕柔漂浮動畫 */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSoft 4s ease-in-out infinite;
+    }
+
+    .gallery-img-wrap:hover img {
+      transform: scale(1.025);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amberShell/30 selection:text-ink">
+
+  <!-- 頂部導覽列 -->
+  <nav class="sticky top-0 z-50 bg-parchment/90 backdrop-blur-md border-b border-ink/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2 group">
+        <!-- 朝聖貝殼 SVG 圖示 -->
+        <svg class="w-7 h-7 text-amberShell transition-transform group-hover:rotate-12" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L9.5 6.5L5 5L6.5 9.5L2 12L6.5 14.5L5 19L9.5 17.5L12 22L14.5 17.5L19 19L17.5 14.5L22 12L17.5 9.5L19 5L14.5 6.5L12 2Z" opacity="0.25"/>
+          <path d="M12 3C7.5 3 3 7 3 12C3 14.5 5 17.5 9 19.5V21H15V19.5C19 17.5 21 14.5 21 12C21 7 16.5 3 12 3ZM12 5C13.5 5 14.8 9 14.8 14L12 18L9.2 14C9.2 9 10.5 5 12 5ZM7.5 7.5C8.5 7 9.8 10 9.8 14.5L7.5 16.5C5.8 15 5 13.5 5 12C5 10.2 6 8.5 7.5 7.5ZM16.5 7.5C18 8.5 19 10.2 19 12C19 13.5 18.2 15 16.5 16.5L14.2 14.5C14.2 10 15.5 7 16.5 7.5Z"/>
+        </svg>
+        <span class="font-serif font-bold text-lg tracking-wide text-ink">Kelvin 的朝聖之路</span>
+      </a>
+      <div class="hidden sm:flex items-center gap-6 text-sm font-medium text-inkLight">
+        <a href="#day1" onclick="filterDays('all')" class="hover:text-slateRain transition-colors">12/21 第一天</a>
+        <a href="#day2" onclick="filterDays('all')" class="hover:text-amberShell transition-colors">12/22 第二天</a>
+        <a href="#budget" class="hover:text-sage transition-colors">總花費統計</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1. Hero Section 主視覺區 -->
+  <header id="top" class="relative overflow-hidden pt-10 pb-12 sm:pt-16 sm:pb-16 px-4 sm:px-6">
+    <div class="absolute top-0 left-1/4 w-72 h-72 bg-slateRain/10 rounded-full blur-3xl -z-10"></div>
+    <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-amberShell/15 rounded-full blur-3xl -z-10"></div>
+
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sageLight text-sage text-xs sm:text-sm font-medium mb-5 border border-sage/20 animate-float">
+        <span>🐚 Camino de Santiago · 法國之路</span>
+      </div>
+      
+      <h1 class="font-serif text-3xl sm:text-5xl font-black text-ink leading-tight tracking-tight mb-3">
+        Kelvin 的冬季朝聖之路
+        <span class="block text-xl sm:text-2xl font-bold text-sage mt-2">Camino Francés (12/21 - 12/22)</span>
+      </h1>
+      
+      <p class="text-inkLight text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
+        從庇里牛斯山風雪到寬恕山陽光——這是一段與飢餓、大雨、冰雹同行，卻被無數陌生人溫柔接住的冬季旅途。
+      </p>
+
+      <!-- 快速數據欄 -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto">
+        <div class="journal-card rounded-2xl p-3.5 text-center">
+          <div class="text-2xl font-serif font-bold text-sage">54 <span class="text-xs font-sans font-normal">km</span></div>
+          <div class="text-xs text-inkLight mt-0.5">總徒步距離</div>
+        </div>
+        <div class="journal-card rounded-2xl p-3.5 text-center">
+          <div class="text-2xl font-serif font-bold text-slateRain">2,100 <span class="text-xs font-sans font-normal">m</span></div>
+          <div class="text-xs text-inkLight mt-0.5">總累計爬升</div>
+        </div>
+        <div class="journal-card rounded-2xl p-3.5 text-center">
+          <div class="text-2xl font-serif font-bold text-amberShell">2 <span class="text-xs font-sans font-normal">天</span></div>
+          <div class="text-xs text-inkLight mt-0.5">12/21 - 12/22</div>
+        </div>
+        <div class="journal-card rounded-2xl p-3.5 text-center">
+          <div class="text-2xl font-serif font-bold text-ink">136.5€+</div>
+          <div class="text-xs text-inkLight mt-0.5">已知總花費</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 pb-20">
+
+    <!-- 互動日期切換器 -->
+    <section id="journal-controls" class="mb-12 scroll-mt-24">
+      <div class="journal-card rounded-2xl p-2 flex flex-col sm:flex-row gap-2 justify-center items-center">
+        <button onclick="filterDays('all')" id="btn-all" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium transition-all bg-ink text-parchment shadow-sm">
+          全部行程
+        </button>
+        <button onclick="filterDays('day1')" id="btn-day1" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium transition-all text-inkLight hover:bg-slateLight hover:text-slateRain">
+          Day 1 · 12/21
+        </button>
+        <button onclick="filterDays('day2')" id="btn-day2" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium transition-all text-inkLight hover:bg-amberLight hover:text-amberShell">
+          Day 2 · 12/22
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DAY 1 · 12/21 (嚴格順序：1.每日圖 → 2.天氣&線路地圖 → 3.具體細節與花費) -->
+    <!-- ===================================================================== -->
+    <section id="day1" class="day-section mb-24 scroll-mt-24">
+      <!-- 日期標題 -->
+      <div class="journal-card rounded-3xl p-5 sm:p-6 mb-6 border-l-8 border-l-slateRain reveal">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-slateLight text-slateRain text-xs font-bold tracking-wider mb-1.5">DAY 1 · 12/21</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Saint-Jean-Pied-de-Port → Burguete / Pamplona</h2>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-medium">
+            <span class="px-3 py-1 rounded-full bg-parchmentDark text-ink">📏 30 km</span>
+            <span class="px-3 py-1 rounded-full bg-parchmentDark text-ink">⛰️ +1,500 m</span>
+            <span class="px-3 py-1 rounded-full bg-slateLight text-slateRain">🌡️ 8°C</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 【1】每日圖 (Daily Journal Illustration) - 最上方 prominently featured FIRST -->
+      <div class="mb-6 reveal">
+        <figure class="watercolor-frame rounded-3xl p-3 sm:p-4 cursor-pointer group" onclick="openLightbox('assets/day1.jpg', 'Day 1 · 12/21 每日手繪插畫', 'Saint-Jean-Pied-de-Port → 庇里牛斯山 (+1500m) → Burguete → Pamplona')">
+          <div class="flex items-center justify-between px-1 mb-2.5">
+            <span class="text-xs font-bold tracking-wider text-slateRain uppercase">🎨 每日插畫 · Day 1</span>
+            <span class="text-xs text-inkLight">點擊放大檢視</span>
+          </div>
+          <div class="relative w-full aspect-[3/4] max-w-2xl mx-auto rounded-2xl overflow-hidden bg-parchmentDark gallery-img-wrap">
+            <img
+              src="assets/day1.jpg"
+              alt="Day 1 12/21 吉卜力風格手繪插畫"
+              class="w-full h-full object-cover transition-transform duration-500"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
+            <!-- 優雅羊皮紙降級提示卡 -->
+            <div style="display:none;" class="absolute inset-0 flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-slateLight/70 to-parchmentDark border-2 border-dashed border-slateRain/40 rounded-2xl">
+              <div class="text-5xl mb-3 animate-float">🌧️</div>
+              <div class="font-serif font-bold text-lg text-ink mb-1">Day 1 · 12/21 每日手繪圖</div>
+              <p class="text-xs sm:text-sm text-inkLight max-w-sm leading-relaxed">
+                風雪庇里牛斯山、濕透的 iPhone X 與轉角遇見的西班牙老先生。<br>
+                <span class="opacity-75 text-[11px] block mt-2">圖片檔名：GEM_PHOTO_0CE4BECF-...91FD20E6-6F50-4D32-9933-079A98CA8E28.jpeg</span>
+              </p>
+            </div>
+            <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-ink/75 text-parchment text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm">
+              🔍 點擊全螢幕檢視
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <!-- 【2】天氣 & 線路地圖 (Weather & Route Map Row) - 緊接在每日圖下方 -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 mb-8 reveal">
+        <!-- 左側：天氣卡片 -->
+        <div class="md:col-span-5 journal-card rounded-2xl p-5 bg-slateLight/50 border-slateRain/25 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="inline-block px-2.5 py-1 rounded-full bg-slateRain/15 text-slateRain text-xs font-bold">☀️ 當日天氣</span>
+              <span class="text-3xl">🌧️❄️</span>
+            </div>
+            <div class="font-serif text-3xl font-bold text-ink mb-2">8°C</div>
+            <p class="text-sm text-ink font-medium mb-2">全天降雨，庇里牛斯山頂下雪</p>
+            <p class="text-xs sm:text-sm text-inkLight leading-relaxed">
+              風雪交加的嚴酷冬天，雨衣內層 L1 / L2 全濕，連 iPhone X 也進水損壞。全天僅遇見 3 位朝聖者。
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slateRain/15 flex flex-wrap gap-1.5 text-[11px] font-medium text-slateRain">
+            <span class="px-2 py-0.5 rounded bg-parchment">風雪交加</span>
+            <span class="px-2 py-0.5 rounded bg-parchment">L1L2全濕</span>
+            <span class="px-2 py-0.5 rounded bg-parchment">iPhone X進水</span>
+          </div>
+        </div>
+
+        <!-- 右側：線路地圖卡片 -->
+        <div class="md:col-span-7 journal-card rounded-2xl p-4 flex flex-col cursor-pointer group" onclick="openLightbox('assets/route_map.jpg', 'Day 1 · 12/21 線路地圖', 'Saint-Jean-Pied-de-Port → 庇里牛斯山 (+1500m) → Roncesvalles → Burguete (庇護所關門) → (搭便車1小時/25€) → Pamplona')">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="inline-block px-2.5 py-1 rounded-full bg-sageLight text-sage text-xs font-bold">🗺️ 線路地圖</span>
+            <span class="text-xs text-inkLight">點擊放大</span>
+          </div>
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-parchmentDark gallery-img-wrap mb-3">
+            <img
+              src="assets/route_map.jpg"
+              alt="Camino Francés 吉卜力風格手繪路線地圖"
+              class="w-full h-full object-cover transition-transform duration-500"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
+            <div style="display:none;" class="absolute inset-0 flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-parchment via-parchmentDark to-sageLight/60 border border-dashed border-sage/40 rounded-xl">
+              <div class="text-3xl mb-1.5">🗺️</div>
+              <div class="font-serif font-bold text-sm text-ink">吉卜力風格路線地圖 (assets/route_map.jpg)</div>
+            </div>
+          </div>
+          <div class="text-xs sm:text-sm text-ink leading-relaxed bg-parchment/80 rounded-xl p-2.5 border border-ink/5">
+            <span class="font-bold text-slateRain">Day 1 路線：</span>Saint-Jean-Pied-de-Port → 庇里牛斯山 (+1500m) → Roncesvalles → Burguete (庇護所關門) → <span class="text-amberShell font-medium">(搭便車1小時/25€)</span> → Pamplona
+          </div>
+        </div>
+      </div>
+
+      <!-- 【3】具體的細節 (Specific Timeline Details & Daily Expenses) -->
+      <div class="mb-4 flex items-center gap-2 reveal">
+        <span class="text-xs font-bold tracking-wider text-inkLight uppercase">📝 具體的細節與花費</span>
+        <div class="flex-1 h-px bg-ink/10"></div>
+      </div>
+
+      <div class="relative pl-6 sm:pl-10 space-y-5">
+        <div class="absolute left-[11px] sm:left-[19px] top-4 bottom-4 w-0.5 timeline-line"></div>
+
+        <!-- 04:30 -->
+        <div class="relative reveal">
+          <div class="absolute -left-[25px] sm:-left-[33px] top-5 w-4 h-4 rounded-full bg-slateRain border-4 border-parchment shadow"></div>
+          <div class="journal-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="font-serif font-bold text-slateRain text-lg">04:30</span>
+              <h3 class="font-bold text-ink">飢餓與背包重量的掙扎</h3>
+            </div>
+            <p class="text-inkLight text-sm sm:text-base leading-relaxed">
+              起床極度飢餓，在飢餓與背包重量間掙扎，忍到 06:30 才吃隔夜三明治。
+            </p>
+          </div>
+        </div>
+
+        <!-- 06:30 -->
+        <div class="relative reveal">
+          <div class="absolute -left-[25px] sm:-left-[33px] top-5 w-4 h-4 rounded-full bg-slateRain border-4 border-parchment shadow"></div>
+          <div class="journal-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="font-serif font-bold text-slateRain text-lg">06:30</span>
+              <h3 class="font-bold text-ink">雨中出發與唯一三明治</h3>
+            </div>
+            <p class="text-inkLight text-sm sm:text-base leading-relaxed">
+              從 Saint-Jean-Pied-de-Port 出發，在 8°C 的大雨中細細咀嚼唯一的三明治。
+            </p>
+          </div>
+        </div>
+
+        <!-- 10:30 -->
+        <div class="relative reveal">
+          <div class="absolute -left-[25px] sm:-left-[33px] top-5 w-4 h-4 rounded-full bg-slateRain border-4 border-parchment shadow"></div>
+          <div class="journal-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="font-serif font-bold text-slateRain text-lg">10:30</span>
+              <h3 class="font-bold text-ink">翻越庇里牛斯山 (+1500m)</h3>
+            </div>
+            <p class="text-inkLight text-sm sm:text-base leading-relaxed">
+              山頂下雪，全天只遇見 3 位朝聖者。
+            </p>
+          </div>
+        </div>
+
+        <!-- 14:00 -->
+        <div class="relative reveal">
+          <div class="absolute -left-[25px] sm:-left-[33px] top-5 w-4 h-4 rounded-full bg-slateRain border-4 border-parchment shadow"></div>
+          <div class="journal-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="font-serif font-bold text-slateRain text-lg">14:00</span>
+              <h3 class="font-bold text-ink">全身濕透與 iPhone X 進水</h3>
+            </div>
+            <p class="text-inkLight text-sm sm:text-base leading-relaxed">
+              雨衣仍擋不住大雨，L1/L2 全濕，iPhone X 進水損壞；只靠一塊 1.5€ 煙肉麵包撐過。
+            </p>
+          </div>
+        </div>
+
+        <!-- 17:00 -->
+        <div class="relative reveal">
+          <div class="absolute -left-[25px] sm:-left-[33px] top-5 w-4 h-4 rounded-full bg-slateRain border-4 border-parchment shadow"></div>
+          <div class="journal-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="font-serif font-bold text-slateRain text-lg">17:00</span>
+              <h3 class="font-bold text-ink">抵達 Burguete</h3>
+            </div>
+            <p class="text-inkLight text-sm sm:text-base leading-relaxed">
+              發現庇護所、餐廳、酒店與公廁全數關閉。
+            </p>
+          </div>
+        </div>
+
+        <!-- 17:30 -->
+        <div class="relative reveal">
+          <div class="absolute -left-[25px] sm:-left-[33px] top-5 w-4 h-4 rounded-full bg-amberShell border-4 border-parchment shadow"></div>
+          <div class="journal-card rounded-2xl p-4 sm:p-5 bg-amberLight/60 border-amberShell/30">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="font-serif font-bold text-amberShell text-lg">17:30</span>
+              <h3 class="font-bold text-ink">轉角遇見善良的西班牙老先生</h3>
+            </div>
+            <p class="text-inkLight text-sm sm:text-base leading-relaxed">
+              幸運遇見 67 歲、罹患結腸癌的西班牙老先生，透過翻譯軟體溝通，付 25€ 搭便車一小時前往 Pamplona。
+            </p>
+          </div>
+        </div>
+
+        <!-- 夜晚 -->
+        <div class="relative reveal">
+          <div class="absolute -left-[25px] sm:-left-[33px] top-5 w-4 h-4 rounded-full bg-sage border-4 border-parchment shadow"></div>
+          <div class="journal-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="font-serif font-bold text-sage text-lg">夜晚</span>
+              <h3 class="font-bold text-ink">Hotel Europa (R377)</h3>
+            </div>
+            <p class="text-inkLight text-sm sm:text-base leading-relaxed">
+              夜晚入住 Hotel Europa (R377)，超市簡單買晚餐，結束狼狽卻幸運的第一天。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 1 花費明細卡 -->
+      <div class="mt-8 journal-card rounded-2xl p-5 bg-slateLight/40 border-slateRain/20 reveal">
+        <h4 class="font-serif font-bold text-ink mb-3.5 flex items-center justify-between">
+          <span>🧾 Day 1 花費明細</span>
+          <span class="text-slateRain text-lg">總計 113.50€</span>
+        </h4>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-sm">
+          <div class="bg-parchment rounded-xl p-3 border border-ink/5">
+            <div class="text-inkLight text-xs">煙肉麵包</div>
+            <div class="font-bold text-ink mt-0.5">1.50€</div>
+          </div>
+          <div class="bg-parchment rounded-xl p-3 border border-ink/5">
+            <div class="text-inkLight text-xs">搭便車</div>
+            <div class="font-bold text-ink mt-0.5">25.00€</div>
+          </div>
+          <div class="bg-parchment rounded-xl p-3 border border-ink/5">
+            <div class="text-inkLight text-xs">晚餐超市</div>
+            <div class="font-bold text-ink mt-0.5">5.00€</div>
+          </div>
+          <div class="bg-parchment rounded-xl p-3 border border-ink/5">
+            <div class="text-inkLight text-xs">修手機</div>
+            <div class="font-bold text-ink mt-0.5">30.00€</div>
+          </div>
+          <div class="bg-parchment rounded-xl p-3 border border-ink/5 col-span-2 sm:col-span-1">
+            <div class="text-inkLight text-xs">Hotel Europa (R377)</div>
+            <div class="font-bold text-ink mt-0.5">52.00€</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- DAY 2 · 12/22 (嚴格順序：1.每日圖 → 2.天氣&線路地圖 → 3.具體細節與花費) -->
+    <!-- ===================================================================== -->
+    <section id="day2" class="day-section mb-20 scroll-mt-24">
+      <!-- 日期標題 -->
+      <div class="journal-card rounded-3xl p-5 sm:p-6 mb-6 border-l-8 border-l-amberShell reveal">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amberLight text-amberShell text-xs font-bold tracking-wider mb-1.5">DAY 2 · 12/22</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Pamplona → Puente la Reina</h2>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-medium">
+            <span class="px-3 py-1 rounded-full bg-parchmentDark text-ink">📏 24 km</span>
+            <span class="px-3 py-1 rounded-full bg-parchmentDark text-ink">⛰️ +600 m</span>
+            <span class="px-3 py-1 rounded-full bg-amberLight text-amberShell">晴雨冰雹循環</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 【1】每日圖 (Daily Journal Illustration) - 最上方 prominently featured FIRST -->
+      <div class="mb-6 reveal">
+        <figure class="watercolor-frame rounded-3xl p-3 sm:p-4 cursor-pointer group" onclick="openLightbox('assets/day2.jpg', 'Day 2 · 12/22 每日手繪插畫', 'Pamplona (Hotel Europa) → 寬恕山 Alto del Perdón (770m) → Puente la Reina')">
+          <div class="flex items-center justify-between px-1 mb-2.5">
+            <span class="text-xs font-bold tracking-wider text-amberShell uppercase">🎨 每日插畫 · Day 2</span>
+            <span class="text-xs text-inkLight">點擊放大檢視</span>
+          </div>
+          <div class="relative w-full aspect-[3/4] max-w-2xl mx-auto rounded-2xl overflow-hidden bg-parchmentDark gallery-img-wrap">
+            <img
+              src="assets/day2.jpg"
+              alt="Day 2 12/22 吉卜力風格手繪插畫"
+              class="w-full h-full object-cover transition-transform duration-500"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
+            <!-- 優雅羊皮紙降級提示卡 -->
+            <div style="display:none;" class="absolute inset-0 flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-amberLight/75 to-parchmentDark border-2 border-dashed border-amberShell/40 rounded-2xl">
+              <div class="text-5xl mb-3 animate-float">☀️</div>
+              <div class="font-serif font-bold text-lg text-ink mb-1">Day 2 · 12/22 每日手繪圖</div>
+              <p class="text-xs sm:text-sm text-inkLight max-w-sm leading-relaxed">
+                寬恕山陽光下的朝聖者紀念碑、壓線獲救的庇護所與溫馨的夜晚。<br>
+                <span class="opacity-75 text-[11px] block mt-2">圖片檔名：GEM_PHOTO_D0C67C54-...955E3C61-5AC9-49FF-9398-FDAC675C9CCB.jpeg</span>
+              </p>
+            </div>
+            <div class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-ink/75 text-parchment text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-sm">
+              🔍 點擊全螢幕檢視
+            </div>
+          </div>
+        </figure>
+      </div>
+
+      <!-- 【2】天氣 & 線路地圖 (Weather & Route Map Row) - 緊接在每日圖下方 -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 mb-8 reveal">
+        <!-- 左側：天氣卡片 -->
+        <div class="md:col-span-5 journal-card rounded-2xl p-5 bg-amberLight/55 border-amberShell/30 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="inline-block px-2.5 py-1 rounded-full bg-amberShell/15 text-amberShell text-xs font-bold">☀️ 當日天氣</span>
+              <span class="text-3xl">🌨️🌧️☀️</span>
+            </div>
+            <div class="font-serif text-xl sm:text-2xl font-bold text-ink mb-2">冰雹 → 雨 → 晴天循環</div>
+            <p class="text-xs sm:text-sm text-inkLight leading-relaxed">
+              途中突然放晴，心情大好！一路上天氣不斷在冰雹、雨與晴天之間輪替，寬恕山上光影壯麗。
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-amberShell/20 flex flex-wrap gap-1.5 text-[11px] font-medium text-amberShell">
+            <span class="px-2 py-0.5 rounded bg-parchment">突然放晴</span>
+            <span class="px-2 py-0.5 rounded bg-parchment">路標清晰</span>
+            <span class="px-2 py-0.5 rounded bg-parchment">心情大好</span>
+          </div>
+        </div>
+
+        <!-- 右側：線路地圖卡片 -->
+        <div class="md:col-span-7 journal-card rounded-2xl p-4 flex flex-col cursor-pointer group" onclick="openLightbox('assets/route_map.jpg', 'Day 2 · 12/22 線路地圖', 'Pamplona (Hotel Europa) → 寬恕山 Alto del Perdón (770m) → Puente la Reina')">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="inline-block px-2.5 py-1 rounded-full bg-sageLight text-sage text-xs font-bold">🗺️ 線路地圖</span>
+            <span class="text-xs text-inkLight">點擊放大</span>
+          </div>
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-parchmentDark gallery-img-wrap mb-3">
+            <img
+              src="assets/route_map.jpg"
+              alt="Camino Francés 吉卜力風格手繪路線地圖"
+              class="w-full h-full object-cover transition-transform duration-500"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            >
+            <div style="display:none;" class="absolute inset-0 flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-parchment via-parchmentDark to-sageLight/60 border border-dashed border-sage/40 rounded-xl">
+              <div class="text-3xl mb-1.5">🗺️</div>
+              <div class="font-serif font-bold text-sm text-ink">吉卜力風格路線地圖 (assets/route_map.jpg)</div>
+            </div>
+          </div>
+          <div class="text-xs sm:text-sm text-ink leading-relaxed bg-parchment/80 rounded-xl p-2.5 border border-ink/5">
+            <span class="font-bold text-amberShell">Day 2 路線：</span>Pamplona (Hotel Europa) → 寬恕山 Alto del Perdón (770m) → Puente la Reina
+          </div>
+        </div>
+      </div>
+
+      <!-- 【3】具體的細節 (Specific Timeline Details & Daily Expenses) -->
+      <div class="mb-4 flex items-center gap-2 reveal">
+        <span class="text-xs font-bold tracking-wider text-inkLight uppercase">📝 具體的細節與花費</span>
+        <div class="flex-1 h-px bg-ink/10"></div>
+      </div>
+
+      <div class="relative pl-6 sm:pl-10 space-y-5">
+        <div class="absolute left-[11px] sm:left-[19px] top-4 bottom-4 w-0.5 timeline-line"></div>
+
+        <!-- 08:30 -->
+        <div class="relative reveal">
+          <div class="absolute -left-[25px] sm:-left-[33px] top-5 w-4 h-4 rounded-full bg-amberShell border-4 border-parchment shadow"></div>
+          <div class="journal-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="font-serif font-bold text-amberShell text-lg">08:30</span>
+              <h3 class="font-bold text-ink">Hotel Europa 早餐與老城漫步</h3>
+            </div>
+            <p class="text-inkLight text-sm sm:text-base leading-relaxed">
+              在 Hotel Europa 享用 14€ 自助早餐，逛 Pamplona 老城區、主教座堂、奔牛節故鄉與海明威咖啡館。
+            </p>
+          </div>
+        </div>
+
+        <!-- 11:00 -->
+        <div class="relative reveal">
+          <div class="absolute -left-[25px] sm:-left-[33px] top-5 w-4 h-4 rounded-full bg-amberShell border-4 border-parchment shadow"></div>
+          <div class="journal-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="font-serif font-bold text-amberShell text-lg">11:00</span>
+              <h3 class="font-bold text-ink">悠閒出發與「Buen Camino!」</h3>
+            </div>
+            <p class="text-inkLight text-sm sm:text-base leading-relaxed">
+              區區 24km / +600m 爬升，悠閒混到 11 點才出發；途中突然放晴，兩位紳士路人說「Buen Camino!」。
+            </p>
+          </div>
+        </div>
+
+        <!-- 途中 -->
+        <div class="relative reveal">
+          <div class="absolute -left-[25px] sm:-left-[33px] top-5 w-4 h-4 rounded-full bg-amberShell border-4 border-parchment shadow"></div>
+          <div class="journal-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="font-serif font-bold text-amberShell text-lg">途中</span>
+              <h3 class="font-bold text-ink">唯一朝聖者 · 天氣循環</h3>
+            </div>
+            <p class="text-inkLight text-sm sm:text-base leading-relaxed">
+              一路上只有 Kelvin 一個人，經歷冰雹、雨、晴天循環，路標清晰基本沒看導航。
+            </p>
+          </div>
+        </div>
+
+        <!-- 15:30 -->
+        <div class="relative reveal">
+          <div class="absolute -left-[25px] sm:-left-[33px] top-5 w-4 h-4 rounded-full bg-amberShell border-4 border-parchment shadow"></div>
+          <div class="journal-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="font-serif font-bold text-amberShell text-lg">15:30</span>
+              <h3 class="font-bold text-ink">越過寬恕山 (Alto del Perdón)</h3>
+            </div>
+            <p class="text-inkLight text-sm sm:text-base leading-relaxed">
+              越過 770m 寬恕山 (Alto del Perdón) 看完朝聖者紀念碑，拍照太久才發現還要走 2 小時。
+            </p>
+          </div>
+        </div>
+
+        <!-- 18:00 -->
+        <div class="relative reveal">
+          <div class="absolute -left-[25px] sm:-left-[33px] top-5 w-4 h-4 rounded-full bg-sage border-4 border-parchment shadow"></div>
+          <div class="journal-card rounded-2xl p-4 sm:p-5 bg-sageLight/55 border-sage/30">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="font-serif font-bold text-sage text-lg">18:00</span>
+              <h3 class="font-bold text-ink">壓線獲救 · 獨享六床房</h3>
+            </div>
+            <p class="text-inkLight text-sm sm:text-base leading-relaxed">
+              抵達 Puente la Reina 找不到庇護所正慌張時，剛好遇見唯一的工作人員女士（上班時間 14:00-18:00），給了他一間六床位房間獨住，只要 9€。
+            </p>
+          </div>
+        </div>
+
+        <!-- 晚上 -->
+        <div class="relative reveal">
+          <div class="absolute -left-[25px] sm:-left-[33px] top-5 w-4 h-4 rounded-full bg-amberShell border-4 border-parchment shadow"></div>
+          <div class="journal-card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="font-serif font-bold text-amberShell text-lg">晚上</span>
+              <h3 class="font-bold text-ink">溫馨的庇護所之夜</h3>
+            </div>
+            <p class="text-inkLight text-sm sm:text-base leading-relaxed">
+              去 Eroski City 超市補貨（準備明早 3 顆雞蛋），與 2 位斯洛伐克朝聖者及大搞廚藝的 4 位韓國朝聖者一起度過溫馨夜晚，自己的方便麵顯得有點寒酸。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 2 花費明細卡 -->
+      <div class="mt-8 journal-card rounded-2xl p-5 bg-amberLight/40 border-amberShell/20 reveal">
+        <h4 class="font-serif font-bold text-ink mb-3.5 flex items-center justify-between">
+          <span>🧾 Day 2 花費明細</span>
+          <span class="text-amberShell text-lg">總計 23.00€+</span>
+        </h4>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-sm">
+          <div class="bg-parchment rounded-xl p-3 border border-ink/5">
+            <div class="text-inkLight text-xs">Hotel Europa 自助早餐</div>
+            <div class="font-bold text-ink mt-0.5">14.00€</div>
+          </div>
+          <div class="bg-parchment rounded-xl p-3 border border-ink/5">
+            <div class="text-inkLight text-xs">Puente la Reina 庇護所</div>
+            <div class="font-bold text-ink mt-0.5">9.00€</div>
+          </div>
+          <div class="bg-parchment rounded-xl p-3 border border-ink/5">
+            <div class="text-inkLight text-xs">Eroski City 超市補貨</div>
+            <div class="font-bold text-inkLight mt-0.5">未標價</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 旅費總覽統計 -->
+    <section id="budget" class="scroll-mt-24 reveal">
+      <div class="journal-card rounded-3xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-ink">💰 兩日旅費統計</h2>
+            <p class="text-inkLight text-sm">Day 1 突發修手機與搭便車支出較高</p>
+          </div>
+          <div class="text-2xl sm:text-3xl font-serif font-bold text-sage">總計 136.50€+</div>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-1.5">
+              <span class="text-slateRain">Day 1 · 12/21</span>
+              <span class="font-bold text-ink">113.50€ (83%)</span>
+            </div>
+            <div class="w-full h-4 bg-parchmentDark rounded-full overflow-hidden">
+              <div class="h-full bg-slateRain rounded-full" style="width: 83%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-1.5">
+              <span class="text-amberShell">Day 2 · 12/22</span>
+              <span class="font-bold text-ink">23.00€+ (17%)</span>
+            </div>
+            <div class="w-full h-4 bg-parchmentDark rounded-full overflow-hidden">
+              <div class="h-full bg-amberShell rounded-full" style="width: 17%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-parchmentDark/60 border-t border-ink/10 py-12 px-4 text-center">
+    <div class="max-w-xl mx-auto">
+      <div class="text-3xl mb-3 animate-float">🐚</div>
+      <blockquote class="font-serif italic text-ink text-base sm:text-lg leading-relaxed mb-4">
+        「Camino 路標很清楚，基本沒看手機導航。跟熊野古道不相上下，果然同為世界遺產朝聖之路。」
+      </blockquote>
+      <h3 class="font-serif text-2xl font-bold text-sage tracking-wide mb-2">Buen Camino!</h3>
+      <p class="text-inkLight text-sm leading-relaxed mb-4">
+        願每位走在冬季朝聖之路上的旅人，都能在風雨過後遇見寬恕山的陽光。
+      </p>
+      <div class="text-xs text-inkLight/70">Kelvin 的朝聖之路 · Camino Francés (12/21 – 12/22)</div>
+    </div>
+  </footer>
+
+  <!-- 全螢幕圖片燈箱 Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-ink/85 backdrop-blur-sm p-4 sm:p-6" onclick="closeLightbox()">
+    <div class="relative max-w-5xl w-full max-h-[92vh] bg-parchment rounded-2xl p-3 sm:p-4 shadow-2xl border border-amberShell/30 flex flex-col" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between gap-4 pb-3 border-b border-ink/10">
+        <div>
+          <h3 id="lightbox-title" class="font-serif font-bold text-ink text-base sm:text-lg"></h3>
+          <p id="lightbox-caption" class="text-xs sm:text-sm text-inkLight"></p>
+        </div>
+        <button onclick="closeLightbox()" class="w-9 h-9 rounded-full bg-parchmentDark hover:bg-ink hover:text-parchment text-ink flex items-center justify-center transition-colors shrink-0" aria-label="關閉燈箱">
+          ✕
+        </button>
+      </div>
+      <div class="flex-1 overflow-auto flex items-center justify-center pt-3 min-h-[240px]">
+        <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto rounded-xl shadow-md" onerror="this.style.display='none'; document.getElementById('lightbox-fallback').style.display='flex';">
+        <div id="lightbox-fallback" style="display:none;" class="flex-col items-center justify-center text-center p-8 bg-parchmentDark/60 rounded-xl border-2 border-dashed border-ink/20 max-w-md">
+          <div class="text-4xl mb-2">🖼️</div>
+          <p class="text-sm text-ink font-medium mb-1">無法在預覽沙盒中直接讀取本地圖檔</p>
+          <p class="text-xs text-inkLight">請確認圖片與此 HTML 檔案位於相同資料夾中，即可正常放大檢視。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 互動腳本 -->
+  <script>
+    function filterDays(mode) {
+      const day1 = document.getElementById('day1');
+      const day2 = document.getElementById('day2');
+      const btnAll = document.getElementById('btn-all');
+      const btnDay1 = document.getElementById('btn-day1');
+      const btnDay2 = document.getElementById('btn-day2');
+
+      [btnAll, btnDay1, btnDay2].forEach(btn => {
+        btn.className = 'w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium transition-all text-inkLight hover:bg-parchmentDark';
+      });
+
+      if (mode === 'all') {
+        day1.style.display = 'block';
+        day2.style.display = 'block';
+        btnAll.className = 'w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium transition-all bg-ink text-parchment shadow-sm';
+      } else if (mode === 'day1') {
+        day1.style.display = 'block';
+        day2.style.display = 'none';
+        btnDay1.className = 'w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium transition-all bg-slateRain text-white shadow-sm';
+      } else if (mode === 'day2') {
+        day1.style.display = 'none';
+        day2.style.display = 'block';
+        btnDay2.className = 'w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium transition-all bg-amberShell text-white shadow-sm';
+      }
+      checkReveal();
+    }
+
+    function checkReveal() {
+      const reveals = document.querySelectorAll('.reveal');
+      const windowHeight = window.innerHeight;
+      reveals.forEach(el => {
+        const elementTop = el.getBoundingClientRect().top;
+        if (elementTop < windowHeight - 50) {
+          el.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', checkReveal);
+    window.addEventListener('load', checkReveal);
+
+    function openLightbox(src, title, caption) {
+      const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      const fallback = document.getElementById('lightbox-fallback');
+      document.getElementById('lightbox-title').textContent = title;
+      document.getElementById('lightbox-caption').textContent = caption;
+      fallback.style.display = 'none';
+      img.style.display = 'block';
+      img.src = src;
+      img.alt = title;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
