@@ -98,44 +98,7 @@
       transform: scale(1.025);
     }
 
-    /* Day 1 / Day 2 分日路線圖 */
-    .route-maps {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-    @media (max-width: 767px) {
-      .route-maps { grid-template-columns: 1fr; }
-    }
-    .route-card {
-      margin: 0;
-      background: rgba(255, 252, 245, 0.9);
-      border: 1px solid rgba(44, 34, 30, 0.12);
-      border-radius: 18px;
-      padding: 12px;
-      box-shadow: 0 8px 24px -6px rgba(44, 34, 30, 0.08), 0 2px 6px rgba(44, 34, 30, 0.04);
-      cursor: pointer;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .route-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 30px -8px rgba(44, 34, 30, 0.14);
-    }
-    .route-card img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-      border: 1px solid rgba(44, 34, 30, 0.1);
-    }
-    .route-card figcaption {
-      margin-top: 10px;
-      padding: 2px 4px;
-      font-size: 12px;
-      line-height: 1.7;
-      color: #7a6b5a;
-    }
-  </style>
+      </style>
 </head>
 <body class="font-sans antialiased selection:bg-amberShell/30 selection:text-ink">
 
@@ -872,28 +835,6 @@
             <div class="font-bold text-inkLight mt-0.5">未標價</div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 分日路線圖 -->
-    <section id="route-maps" class="scroll-mt-24 mb-14 reveal">
-      <div class="mb-4 flex items-center gap-2">
-        <span class="text-xs font-bold tracking-wider text-inkLight uppercase">🗺️ 分日路線圖</span>
-        <div class="flex-1 h-px bg-ink/10"></div>
-      </div>
-      <div class="route-maps">
-        <figure class="route-card">
-          <img src="assets/route_day1.jpeg" alt="Day 1 (12/21) Saint-Jean-Pied-de-Port 至 Pamplona 路線圖" onclick="openLightbox(this.src)" />
-          <figcaption>Day 1 路線：Saint-Jean-Pied-de-Port → 庇里牛斯山 (+1500m) → Roncesvalles → Burguete（庇護所關門）→（搭便車1小時/25€）→ Pamplona</figcaption>
-        </figure>
-        <figure class="route-card">
-          <img src="assets/route_day2.jpeg" alt="Day 2 (12/22) Pamplona 至 Puente la Reina 路線圖" onclick="openLightbox(this.src)" />
-          <figcaption>Day 2 路線：Pamplona → Alto del Perdón (770m) → Puente la Reina</figcaption>
-        </figure>
-        <figure class="route-card">
-          <img src="assets/route_day3.jpg" alt="Day 3 (12/23) Puente la Reina 至 Estella 路線圖" onclick="openLightbox(this.src)" />
-          <figcaption>Day 3 路線：Puente la Reina → Lorca → Estella（22 km · +500m）</figcaption>
-        </figure>
       </div>
     </section>
 
