@@ -160,16 +160,17 @@
       border-color: #cf9c32;
     }
     .pnode.active .dot.marker {
-      width: 26px;
-      height: 26px;
-      background: #fbf6ea;
-      border: 2px solid #d4a238;
-      box-shadow: 0 0 0 5px rgba(212, 162, 56, 0.22);
+      width: 30px;
+      height: 30px;
+      background: none;
+      border: 0;
+      box-shadow: 0 0 0 5px rgba(212, 162, 56, 0.25);
     }
-    .pnode .hiker-icon {
-      width: 15px;
-      height: 15px;
-      color: #b98526;
+    .pnode .pilgrim-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
     }
     .pnode .node-text {
       position: absolute;
@@ -212,7 +213,7 @@
             <span class="dot"></span><span class="node-text">12/22</span>
           </button>
           <button class="pnode active" data-day="day-3" data-label="Day 3 (12/23)" style="left: 50%;">
-            <span class="dot marker"><svg class="hiker-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="13.5" cy="4" r="2"/><path d="M9.8 8.9L7 23h2.1l1.4-6 2.1 2v6h2v-8.5l-2.1-2 .6-3C14.8 12.8 16.8 14 19 14v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg></span><span class="node-text">12/23 (Day 3)</span>
+            <span class="dot marker"><img class="pilgrim-img" src="assets/pilgrim-icon.png" alt="朝聖者圖標"></span><span class="node-text">12/23 (Day 3)</span>
           </button>
           <button class="pnode" data-day="day-4" data-label="Day 4 (12/24)" style="left: 75%;">
             <span class="dot"></span><span class="node-text">12/24</span>
