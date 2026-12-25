@@ -98,6 +98,87 @@
       transform: scale(1.025);
     }
 
+    /* 旅程進度條 */
+    .progress-nav {
+      min-width: 0;
+    }
+    .progress-label {
+      font-size: 13px;
+      color: #4b3b2c;
+      white-space: nowrap;
+    }
+    .track-wrap {
+      position: relative;
+      flex: 1;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      margin: 0 14px 0 4px;
+    }
+    .track-line,
+    .track-fill {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      height: 3px;
+      transform: translateY(-50%);
+      border-radius: 999px;
+    }
+    .track-line {
+      width: 100%;
+      background: rgba(58, 45, 33, 0.14);
+    }
+    .track-fill {
+      width: var(--progress, 50%);
+      background: linear-gradient(90deg, #c9962b, #dfb14b);
+      transition: width 0.3s ease;
+    }
+    .pnode {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      color: #6b5b4b;
+      font-family: inherit;
+      z-index: 1;
+    }
+    .pnode .dot {
+      display: grid;
+      place-items: center;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fbf6ea;
+      border: 2px solid #cbbd9f;
+      font-size: 13px;
+    }
+    .pnode.done .dot {
+      background: #cf9c32;
+      border-color: #cf9c32;
+    }
+    .pnode.active .dot.marker {
+      width: 26px;
+      height: 26px;
+      background: #fbf6ea;
+      border: 2px solid #d4a238;
+      box-shadow: 0 0 0 5px rgba(212, 162, 56, 0.22);
+    }
+    .pnode .node-text {
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .pnode.active .node-text {
+      color: #3a2d21;
+      font-weight: 600;
+    }
+
       </style>
 </head>
 <body class="font-sans antialiased selection:bg-amberShell/30 selection:text-ink">
@@ -113,11 +194,29 @@
         </svg>
         <span class="font-serif font-bold text-lg tracking-wide text-ink">Kelvin 的朝聖之路</span>
       </a>
-      <div class="hidden sm:flex items-center gap-6 text-sm font-medium text-inkLight">
-        <a href="#day1" onclick="filterDays('all')" class="hover:text-slateRain transition-colors">12/21 第一天</a>
-        <a href="#day2" onclick="filterDays('all')" class="hover:text-amberShell transition-colors">12/22 第二天</a>
-        <a href="#budget" class="hover:text-sage transition-colors">總花費統計</a>
-      </div>
+      <!-- 旅程進度條（取代原右側快速連結） -->
+      <nav class="progress-nav hidden md:flex items-center gap-4 flex-1 max-w-xl" aria-label="旅程進度">
+        <span class="progress-label" id="progressLabel">旅程進度：Day 3 (12/23)</span>
+        <div class="track-wrap" id="trackWrap" style="--progress: 50%;">
+          <div class="track-line"></div>
+          <div class="track-fill"></div>
+          <button class="pnode done" data-day="day1" data-label="Day 1 (12/21)" style="left: 0%;">
+            <span class="dot"></span><span class="node-text">12/21</span>
+          </button>
+          <button class="pnode done" data-day="day2" data-label="Day 2 (12/22)" style="left: 25%;">
+            <span class="dot"></span><span class="node-text">12/22</span>
+          </button>
+          <button class="pnode active" data-day="day3" data-label="Day 3 (12/23)" style="left: 50%;">
+            <span class="dot marker">🥾</span><span class="node-text">12/23 (Day 3)</span>
+          </button>
+          <button class="pnode" data-day="day4" data-label="Day 4 (12/24)" style="left: 75%;">
+            <span class="dot"></span><span class="node-text">12/24</span>
+          </button>
+          <button class="pnode" data-day="santiago" data-label="Santiago" style="left: 100%;">
+            <span class="dot"></span><span class="node-text">Santiago</span>
+          </button>
+        </div>
+      </nav>
     </div>
   </nav>
 
@@ -1012,6 +1111,37 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeLightbox();
     });
+
+    // 旅程進度條
+    (function () {
+      const trackWrap = document.getElementById('trackWrap');
+      const progressLabel = document.getElementById('progressLabel');
+      if (!trackWrap || !progressLabel) return;
+      const nodes = [...trackWrap.querySelectorAll('.pnode')];
+
+      function setProgress(dayKey) {
+        const idx = nodes.findIndex((n) => n.dataset.day === String(dayKey));
+        if (idx === -1) return;
+        const percent = (idx / (nodes.length - 1)) * 100;
+        trackWrap.style.setProperty('--progress', percent + '%');
+        progressLabel.textContent = '旅程進度：' + nodes[idx].dataset.label;
+        nodes.forEach((node, i) => {
+          node.classList.toggle('done', i < idx);
+          node.classList.toggle('active', i === idx);
+        });
+      }
+
+      nodes.forEach((node) => {
+        node.addEventListener('click', () => {
+          setProgress(node.dataset.day);
+          filterDays('all');
+          const target = document.getElementById(node.dataset.day);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      setProgress('day3');
+    })();
 
     // 訪問統計（本地 file:// 開啟時 fetch 會失敗，靜默忽略）
     (async () => {
