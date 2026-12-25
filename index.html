@@ -129,6 +129,16 @@
       width: 100%;
       background: rgba(58, 45, 33, 0.14);
     }
+    .track-line::after {
+      content: '';
+      position: absolute;
+      right: -1px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-left: 6px solid rgba(58, 45, 33, 0.28);
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+    }
     .track-fill {
       width: var(--progress, 50%);
       background: linear-gradient(90deg, #c9962b, #dfb14b);
@@ -176,14 +186,14 @@
     }
     .pnode .node-text {
       position: absolute;
-      top: 18px;
+      top: 22px;
       left: 50%;
       transform: translateX(-50%);
       font-size: 12px;
       white-space: nowrap;
     }
     .pnode.active .node-text {
-      top: 32px;
+      top: 34px;
       color: #3a2d21;
       font-weight: 600;
     }
