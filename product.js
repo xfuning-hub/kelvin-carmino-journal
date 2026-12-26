@@ -207,7 +207,9 @@
 
   function drawScheme(key) {
     if(key==='date-12-24') {
-      visual.innerHTML='<div class="day-route-diagram" aria-label="12月24日路线顺序示意">'+
+      visual.innerHTML='<button type="button" class="day-route-image" data-day4-route aria-label="放大 12月24日路線示意圖">'+
+        '<img src="assets/route_day4.jpeg" alt="Estella、Los Arcos 與 Logroño 的步行及巴士路線示意" loading="lazy" decoding="async"></button>'+
+        '<div class="day-route-diagram" aria-label="12月24日路線順序示意">'+
         '<div class="diagram-stop"><small>出发</small><strong>Estella</strong></div>'+
         '<div class="diagram-leg walk"><span>步行 →</span></div>'+
         '<div class="diagram-stop"><small>午后抵达</small><strong>Los Arcos</strong></div>'+
@@ -323,7 +325,10 @@
     } catch { renderRoute(); }
   }
   select.addEventListener('change',renderRoute);
-  visual.addEventListener('click',e=>{const el=e.target.closest('[data-open-route]');if(el)openDay(el.dataset.openRoute);});
+  visual.addEventListener('click',e=>{
+    if(e.target.closest('[data-day4-route]')){window.openLightbox('assets/route_day4.jpeg','12/24 · 路線示意圖','地点顺序示意，非 GPS 轨迹。');return;}
+    const el=e.target.closest('[data-open-route]');if(el)openDay(el.dataset.openRoute);
+  });
   visual.addEventListener('keydown',e=>{const el=e.target.closest('[data-open-route]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDay(el.dataset.openRoute);}});
   document.querySelectorAll('[data-route-day]').forEach(b=>b.addEventListener('click',()=>{select.value=b.dataset.routeDay;renderRoute();}));
   $('route-open').addEventListener('click',()=>entries.has(select.value)?showEntry(select.value):openDay(select.value));
@@ -490,7 +495,7 @@
       const files=photoLinks.filter(l=>l.day===key).map(l=>l.file);
       const card=make('a',undefined,'journey-card dynamic-card');card.href='#entry-'+key;
       const frame=make('span',undefined,'journey-image');
-      if(files.length || key===dec24.day){const img=make('img');img.src=files.length?photoSrc(files[0]):'assets/day4.svg';img.alt=files.length?entry.title:'冬日丘陵与平安夜街道示意插画';img.loading='lazy';frame.append(img);}
+      if(files.length || key===dec24.day){const img=make('img');img.src=files.length?photoSrc(files[0]):'assets/day4.jpeg';img.alt=files.length?entry.title:'12月24日旅記插畫';img.loading='lazy';frame.append(img);}
       else frame.append(make('span','照片待关联','image-placeholder'));
       const body=make('span',undefined,'journey-card-body');
       body.append(make('span',date+' · '+entry.kind,'journey-date'),make('span',entry.title,'journey-route'));
@@ -507,9 +512,19 @@
       if(key===dec24.day){
         const figure=make('figure',undefined,'entry-illustration');
         const button=make('button');button.type='button';button.setAttribute('aria-label','放大 12月24日示意插画');
-        const img=make('img');img.src='assets/day4.svg';img.alt='黄色羽绒服朝圣者走过绿色丘陵，下方为平安夜街道';img.loading='lazy';img.decoding='async';
-        button.append(img);button.addEventListener('click',()=>window.openLightbox(img.src,'12/24 · 冬日丘陵与平安夜','原创旅记示意插画，非现场照片。'));
-        figure.append(button,make('figcaption','旅记示意插画 · 冬日丘陵与平安夜'));section.append(figure);
+        const img=make('img');img.src='assets/day4.jpeg';img.alt='12月24日旅記插畫，包含丘陵、巴士與平安夜街景';img.loading='lazy';img.decoding='async';
+        button.append(img);button.addEventListener('click',()=>window.openLightbox(img.src,'12/24 · 冬日丘陵與平安夜','旅記示意插畫，非現場照片。'));
+        figure.append(button,make('figcaption','Day 4 · 旅記插畫，點擊放大'));section.append(figure);
+        const highlights=make('div',undefined,'entry-highlights');
+        highlights.append(make('h3','當日重點'));
+        const list=make('ul');
+        [
+          ['路線與交通','Estella 徒步至 Los Arcos，約 14:00 抵達。咖啡店老闆提醒正確站點，趕上約 14:52 前往 Logroño 的巴士，免去再等 5 小時。'],
+          ['人情與插曲','07:45 整理廚房後出發，與兩位斯洛維尼亞旅伴合影道別。沉迷日出走錯路，三樓陽台的老太太熱心指路。'],
+          ['平原與平安夜','遇見穿橙衣、帶狗與車輛的狩獵隊伍，想起拉姆斯·波頓，隨後聽見槍聲。23:00 夜遊老城，與路人互道 Merry Christmas，心防也鬆了一點。'],
+          ['住宿與花費','Sercotel Murrieta 48 歐（含早） · 大巴 3.8 歐 · 外帶雞肉炒飯 13.9 歐。']
+        ].forEach(([label,copy])=>{const item=make('li');item.append(make('strong',label+' · '),document.createTextNode(copy));list.append(item);});
+        highlights.append(list);section.append(highlights);
       }
       const metrics=[];
       if(entry.distance!==null)metrics.push(entry.distance+' km');

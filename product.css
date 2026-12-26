@@ -115,6 +115,12 @@ main { padding-top:0; }
 .entry-illustration button { display:block; width:100%; cursor:zoom-in; }
 .entry-illustration img { display:block; width:100%; height:auto; border-radius:.5rem; }
 .entry-illustration figcaption { padding:.6rem .2rem .1rem; color:var(--muted); font-size:.78rem; }
+.day-route-image { display:block; width:100%; cursor:zoom-in; }
+.day-route-image img { display:block; width:100%; height:auto; }
+.entry-highlights { padding:1rem 1.2rem; border:1px solid var(--line); border-radius:1rem; background:#fff9ed; }
+.entry-highlights h3 { margin-top:0; }
+.entry-highlights ul { display:grid; gap:.65rem; color:var(--muted); font-size:.9rem; line-height:1.8; }
+.entry-highlights strong { color:var(--olive); }
 .day-route-diagram { display:flex; align-items:center; justify-content:center; gap:.65rem; padding:clamp(1rem,4vw,2.5rem); background:#eee4d1; border-radius:.75rem; }
 .diagram-stop { display:flex; flex-direction:column; gap:.3rem; text-align:center; color:var(--olive); }
 .diagram-stop small,.diagram-leg span { font-size:.72rem; color:var(--muted); }
