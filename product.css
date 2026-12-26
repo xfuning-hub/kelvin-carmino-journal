@@ -121,6 +121,11 @@ main { padding-top:0; }
 .entry-highlights h3 { margin-top:0; }
 .entry-highlights ul { display:grid; gap:.65rem; color:var(--muted); font-size:.9rem; line-height:1.8; }
 .entry-highlights strong { color:var(--olive); }
+.early-highlights { margin:1.5rem 0; }
+.entry-highlights h3 { font:700 1.3rem/1.5 'Noto Serif TC',Georgia,serif; color:var(--olive); }
+.original-notes { margin:1.5rem 0; padding:1rem 1.2rem; border:1px solid var(--line); border-radius:1rem; background:#fff9ed; }
+.original-notes summary { cursor:pointer; color:var(--olive); font-weight:700; }
+.original-notes .entry-story { margin-top:.8rem; }
 .day-route-diagram { display:flex; align-items:center; justify-content:center; gap:.65rem; padding:clamp(1rem,4vw,2.5rem); background:#eee4d1; border-radius:.75rem; }
 .diagram-stop { display:flex; flex-direction:column; gap:.3rem; text-align:center; color:var(--olive); }
 .diagram-stop small,.diagram-leg span { font-size:.72rem; color:var(--muted); }

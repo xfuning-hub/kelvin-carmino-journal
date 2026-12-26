@@ -434,7 +434,23 @@
       $('admin-status').textContent='已合并备份，已有记录保持不变。';await loadRoutes();await renderWishes();await loadPhotos();
     }catch(error){$('admin-status').textContent=error.message;}
   });
-  let photoFiles=[], photoLinks=[];
+  const photoAliases = {"\u5fae\u4fe1\u56fe\u7247_20261224115407_357_90.jpg": "day1-1.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_358_90.jpg": "day1-2.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_359_90.jpg": "day1-3.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_360_90.jpg": "day1-4.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_362_90.jpg": "day1-5.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_363_90.jpg": "day1-6.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_364_90.jpg": "day1-7.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_365_90.jpg": "day1-8.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_366_90.jpg": "day1-9.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224152632_386_90.jpg": "day2-1.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224153216_389_90.jpg": "day2-2.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224213057_399_90.jpg": "day3-1.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224213256_400_90.jpg": "day3-2.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225144113_407_90.jpg": "day3-3.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225144227_408_90.jpg": "day3-4.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225144230_409_90.jpg": "day3-5.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225144232_410_90.jpg": "day3-6.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225145504_414_90.jpg": "day3-7.jpg"};
+  const bundledPhotos = ["day1-1.jpg", "day1-2.jpg", "day1-3.jpg", "day1-4.jpg", "day1-5.jpg", "day1-6.jpg", "day1-7.jpg", "day1-8.jpg", "day1-9.jpg", "day2-1.jpg", "day2-2.jpg", "day3-1.jpg", "day3-2.jpg", "day3-3.jpg", "day3-4.jpg", "day3-5.jpg", "day3-6.jpg", "day3-7.jpg", "day4-1.jpg"];
+  let photoFiles=bundledPhotos, photoLinks=[];
+  function resolvePhotoLinks(links,files) {
+    const available=new Set(files);
+    const resolved=links.map(l=>({day:l.day,file:photoAliases[l.file]||l.file})).filter(l=>available.has(l.file));
+    for(const file of files) {
+      const match=/^day([1-4])-\d+\.jpg$/i.exec(file);
+      if(!match)continue;
+      const day=match[1]==='4'?'date-12-24':'day-'+match[1];
+      if(!resolved.some(l=>l.day===day) && !links.some(l=>l.day===day)) {
+        resolved.push(...files.filter(f=>f.startsWith('day'+match[1]+'-')).map(f=>({day,file:f})));
+      }
+    }
+    return resolved;
+  }
+  photoLinks=resolvePhotoLinks([],photoFiles);
   const photoSrc = file => 'photo/' + encodeURIComponent(file);
   function renderPhotoChoices() {
     const box=$('photo-choices'), day=$('photo-day').value;
@@ -462,14 +478,12 @@
           b.addEventListener('click',()=>window.openPhotoGallery(items,i));grid.append(b);
         });
         gallery.append(grid);
-        const card=document.querySelector('.journey-card[data-day="'+day.replace('-','')+'"] img');
-        if(card){card.src=items[0].src;card.alt=items[0].title;}
       }
       figure.parentElement.after(gallery);
     });
   }
   async function loadPhotos() {
-    try{const data=await request('photo-links');photoFiles=data.files;photoLinks=data.links;renderPhotoChoices();renderDayPhotos();renderEntries();}
+    try{const data=await request('photo-links');photoFiles=data.files;photoLinks=resolvePhotoLinks(data.links,data.files);renderPhotoChoices();renderDayPhotos();renderEntries();}
     catch{ /* The original illustrations remain available without the service. */ }
   }
   $('photo-day').addEventListener('change',renderPhotoChoices);
@@ -495,7 +509,7 @@
       const files=photoLinks.filter(l=>l.day===key).map(l=>l.file);
       const card=make('a',undefined,'journey-card dynamic-card');card.href='#entry-'+key;
       const frame=make('span',undefined,'journey-image');
-      if(files.length || key===dec24.day){const img=make('img');img.src=files.length?photoSrc(files[0]):'assets/day4.jpeg';img.alt=files.length?entry.title:'12月24日旅記插畫';img.loading='lazy';frame.append(img);}
+      if(files.length || key===dec24.day){const img=make('img');img.src=key===dec24.day?'assets/day4.jpeg':photoSrc(files[0]);img.alt=key===dec24.day?'12月24日旅記插畫':entry.title;img.loading='lazy';frame.append(img);}
       else frame.append(make('span','照片待关联','image-placeholder'));
       const body=make('span',undefined,'journey-card-body');
       body.append(make('span',date+' · '+entry.kind,'journey-date'),make('span',entry.title,'journey-route'));
@@ -519,10 +533,11 @@
         highlights.append(make('h3','當日重點'));
         const list=make('ul');
         [
-          ['路線與交通','Estella 徒步至 Los Arcos，約 14:00 抵達。咖啡店老闆提醒正確站點，趕上約 14:52 前往 Logroño 的巴士，免去再等 5 小時。'],
-          ['人情與插曲','07:45 整理廚房後出發，與兩位斯洛維尼亞旅伴合影道別。沉迷日出走錯路，三樓陽台的老太太熱心指路。'],
-          ['平原與平安夜','遇見穿橙衣、帶狗與車輛的狩獵隊伍，想起拉姆斯·波頓，隨後聽見槍聲。23:00 夜遊老城，與路人互道 Merry Christmas，心防也鬆了一點。'],
-          ['住宿與花費','Sercotel Murrieta 48 歐（含早） · 大巴 3.8 歐 · 外帶雞肉炒飯 13.9 歐。']
+          ['路線與交通','從 Estella 徒步翻越丘陵與平原，約 14:00 抵達冷清的 Los Arcos。咖啡店老闆指路，才趕上約 14:52 前往 Logroño 的巴士，免去再等 5 小時。上車後先訂酒店。'],
+          ['出發與遇人','07:45 整理廚房後出發，與兩位斯洛維尼亞旅伴合影道別。沉迷日出走錯路，三樓陽台的老太太喊著 Camino，熱心指路。'],
+          ['平原插曲','穿橙衣、帶狗與拖車的狩獵隊在附近兜圈，令人想起拉姆斯·波頓而提高警覺。後來看見其他車輛、獵人與倒地的鹿，隨後聽見槍聲。'],
+          ['平安夜與心境','黃羽絨服的自己在人潮中感到孤單。23:00 夜遊老城，許多家庭已返家。路人示意幫忙拍照，互道 Merry Christmas 後，心防也鬆了一點。'],
+          ['住宿與花費','Sercotel Murrieta 48 歐（含早） · 大巴 3.8 歐 · 外帶雞肉炒飯 13.9 歐。已知合計 65.7 歐，咖啡費用未記。']
         ].forEach(([label,copy])=>{const item=make('li');item.append(make('strong',label+' · '),document.createTextNode(copy));list.append(item);});
         highlights.append(list);section.append(highlights);
       }
@@ -590,6 +605,7 @@
   schematic[dec24.day]=[dec24.start,dec24.end];
   renderEntries();fillEntry();
   loadEntries();
+  renderDayPhotos();
   loadPhotos();
   renderWishes();
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');

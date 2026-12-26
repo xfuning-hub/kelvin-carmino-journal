@@ -52,7 +52,7 @@ async function authorized(request, secret) {
   const signature=await crypto.subtle.sign('HMAC',key,enc.encode(secret));
   return crypto.subtle.verify('HMAC',key,signature,enc.encode(given));
 }
-const files = ["\u5fae\u4fe1\u56fe\u7247_20261224115407_357_90.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_358_90.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_359_90.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_360_90.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_362_90.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_363_90.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_364_90.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_365_90.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_366_90.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224152632_386_90.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224153216_389_90.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224213057_399_90.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224213256_400_90.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225144113_407_90.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225144227_408_90.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225144230_409_90.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225144232_410_90.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225145504_414_90.jpg"];
+const files = ["day1-1.jpg", "day1-2.jpg", "day1-3.jpg", "day1-4.jpg", "day1-5.jpg", "day1-6.jpg", "day1-7.jpg", "day1-8.jpg", "day1-9.jpg", "day2-1.jpg", "day2-2.jpg", "day3-1.jpg", "day3-2.jpg", "day3-3.jpg", "day3-4.jpg", "day3-5.jpg", "day3-6.jpg", "day3-7.jpg", "day4-1.jpg"];
 const fileSet=new Set(files);
 const chunksOf = value => value ? value.match(/.{1,500000}/g) || [] : [];
 const photoOK=(day,file)=> (entryDay(day)||/^day-[123]$/.test(day||'')) && fileSet.has(file);
