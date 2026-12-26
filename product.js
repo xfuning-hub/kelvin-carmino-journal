@@ -58,17 +58,18 @@
   });
   const select = $('route-select'), visual = $('route-visual'), note = $('route-note');
   const shared = new Map(), preview = new Map(), entries = new Map();
-  let zoom=1, center=[410,115], drag=null;
+  let zoom=1, center=[410,115], drag=null, mapHeight=230;
   function applyView(){
     const svg=visual.querySelector('svg');if(!svg||$('map-zoom').hidden)return;
     visual.classList.toggle('map-pannable',zoom>1);
-    const w=820/zoom,h=230/zoom;
+    const w=820/zoom,h=mapHeight/zoom;
     center[0]=Math.max(w/2,Math.min(820-w/2,center[0]));
-    center[1]=Math.max(h/2,Math.min(230-h/2,center[1]));
+    center[1]=Math.max(h/2,Math.min(mapHeight-h/2,center[1]));
     svg.setAttribute('viewBox',[center[0]-w/2,center[1]-h/2,w,h].join(' '));
+    atlasOverlay();
   }
   document.querySelectorAll('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{
-    if(b.dataset.zoom==='reset'){zoom=1;center=[410,115];}
+    if(b.dataset.zoom==='reset'){zoom=1;center=[410,mapHeight/2];}
     else zoom=Math.max(1,Math.min(8,zoom*(b.dataset.zoom==='in'?1.5:1/1.5)));
     applyView();
   }));
@@ -78,7 +79,7 @@
   });
   visual.addEventListener('pointermove',e=>{
     if(!drag)return;
-    const rect=visual.getBoundingClientRect(),scale=Math.max(820/rect.width,230/rect.height)/zoom;
+    const rect=visual.getBoundingClientRect(),scale=Math.max(820/rect.width,mapHeight/rect.height)/zoom;
     center=[drag.center[0]-(e.clientX-drag.x)*scale,drag.center[1]-(e.clientY-drag.y)*scale];applyView();
   });
   ['pointerup','pointercancel','lostpointercapture'].forEach(type=>visual.addEventListener(type,()=>{drag=null;}));
@@ -89,37 +90,131 @@
     'day-3':['Puente la Reina','Lorca','Estella']
   };
   const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  function drawScheme(key) {
-    const names = schematic[key] || [];
-    const vertical = matchMedia('(max-width:600px)').matches;
-    const width = vertical ? 360 : 820, height = vertical ? Math.max(220,names.length*48+30) : 235;
-    const points = names.map((_, i) => vertical ? [34, 28+i*48] : [42+i*(730/Math.max(1,names.length-1)), 108+Math.sin(i*1.8)*25]);
-    let svg = '<svg viewBox="0 0 '+width+' '+height+'" role="group" aria-label="路线地点顺序示意">';
-    for(let y=-20;y<height+35;y+=13){
-      const pts=[];
-      for(let x=0;x<=width+20;x+=12)pts.push(x+','+(y+Math.sin(x/78+y/65)*12+Math.sin(x/39+y/44)*5));
-      svg+='<polyline class="contour" points="'+pts.join(' ')+'"/>';
+  const atlasPoints = {"sjp": [656.88, 65.76], "pyrenees": [634.97, 136.77], "ronces": [622.78, 165.52], "burguete": [624.46, 170.7], "pamplona": [486.11, 267.71], "perdon": [454.15, 314.11], "puente": [413.78, 347.87], "lorca": [350.71, 358.73], "estella": [322.95, 348.44]};
+  const atlasPlaces = {
+    sjp:{name:'Saint-Jean-Pied-de-Port',day:'day-1'},
+    pyrenees:{name:'庇里牛斯山',day:'day-1'},
+    ronces:{name:'Roncesvalles / Burguete',day:'day-1'},
+    pamplona:{name:'Pamplona',day:'day-2'},
+    perdon:{name:'Alto del Perdón',day:'day-2'},
+    puente:{name:'Puente la Reina',day:'day-3'},
+    lorca:{name:'Lorca',day:'day-3'},
+    estella:{name:'Estella',day:'day-3'}
+  };
+  const atlasDays = {
+    all:['sjp','pyrenees','ronces','pamplona','perdon','puente','lorca','estella'],
+    'day-1':['sjp','pyrenees','ronces','pamplona'],
+    'day-2':['pamplona','perdon','puente'],
+    'day-3':['puente','lorca','estella']
+  };
+  const atlasSupplement=document.createElement('div');
+  atlasSupplement.className='atlas-supplement';
+  atlasSupplement.hidden=true;
+  visual.after(atlasSupplement);
+  let atlasLabels=[];
+  function atlasOverlay() {
+    const svg=visual.querySelector('.atlas-map'), layer=svg?.querySelector('.atlas-labels');
+    if(!layer)return;
+    const [x0,y0,w,h]=svg.getAttribute('viewBox').split(' ').map(Number);
+    const z=820/w, mobile=matchMedia('(max-width:600px)').matches;
+    const font=mobile?23:13, pad=mobile?7:5, height=font+pad*2;
+    const spots=atlasLabels.map(p=>({...p,x:(p.x-x0)*z,y:(p.y-y0)*z}))
+      .filter(p=>p.x>=0&&p.x<=820&&p.y>=0&&p.y<=400);
+    const occupied=[{x:8,y:8,w:48,h:65},{x:660,y:365,w:155,h:30}];
+    const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+    spots.forEach(p=>occupied.push({x:p.x-8,y:p.y-8,w:16,h:16}));
+    let labels='';
+    for(const p of spots) {
+      const width=Math.min(300,Math.max(font*2,[...p.name].reduce((n,c)=>n+(c.charCodeAt(0)>255?font:font*.57),0)+pad*2));
+      const choices=[
+        {x:p.x+12,y:p.y-height-8},{x:p.x+12,y:p.y+8},
+        {x:p.x-width-12,y:p.y-height-8},{x:p.x-width-12,y:p.y+8},
+        {x:p.x-width/2,y:p.y-height-17},{x:p.x-width/2,y:p.y+17}
+      ];
+      const box=choices.find(b=>b.x>=4&&b.y>=4&&b.x+width<=816&&b.y+height<=396&&
+        !occupied.some(o=>overlap({...b,w:width,h:height},o)));
+      if(!box)continue;
+      occupied.push({...box,w:width,h:height});
+      const attr=p.day?' data-open-route="'+p.day+'" role="button" tabindex="0" aria-label="阅读 '+esc(p.name)+' 当日旅记"':'';
+      labels+='<g class="atlas-label"'+attr+'><path d="M'+p.x+' '+p.y+' L'+(box.x+width/2)+' '+(box.y+height/2)+'"/>'+
+        '<rect x="'+box.x+'" y="'+box.y+'" width="'+width+'" height="'+height+'" rx="4"/>'+
+        '<text x="'+(box.x+pad)+'" y="'+(box.y+pad+font*.82)+'" font-size="'+font+'">'+esc(p.name)+'</text></g>';
     }
-    const line = points.map(p=>p.join(',')).join(' ');
-    svg += '<polyline class="route-line" points="'+line+'"/>';
-    if (key === 'all' && points.length > 2) {
-      const a=points[points.length-2], b=points[points.length-1];
-      svg += '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#eae0ca" stroke-width="6"/>';
-      svg += '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#744538" stroke-width="2" stroke-dasharray="5 5"/>';
-    }
-    names.forEach((name,i) => {
-      const [x,y]=points[i];
-      const linked = key === 'all' ? (['day-1','day-1','day-1','day-2','day-3','day-3',null][i]) : null;
-      if (linked) svg += '<g role="button" tabindex="0" data-open-route="'+linked+'" aria-label="阅读 '+linked+'">';
-      svg += '<circle class="route-dot" cx="'+x+'" cy="'+y+'" r="6"/>';
-      const tx = vertical ? x+17 : x, ty = vertical ? y+5 : y+(i%2 ? 34 : -23);
-      const anchor = vertical ? 'start' : i===0 ? 'start' : i===names.length-1 ? 'end' : 'middle';
-      svg += '<text x="'+tx+'" y="'+ty+'" text-anchor="'+anchor+'" font-size="'+(vertical?14:13)+'">'+esc(name)+'</text>';
-      if (linked) svg += '</g>';
+    const km=z>=4?5:z>=2?10:20, length=km/159*820*z;
+    layer.setAttribute('transform','translate('+x0+' '+y0+') scale('+(1/z)+')');
+    layer.innerHTML=labels+
+      '<g class="atlas-compass" aria-hidden="true"><text x="31" y="20" text-anchor="middle" font-size="13">N</text><path d="M31 25 L23 51 L31 46 L39 51 Z"/></g>'+
+      '<g class="atlas-scale" aria-hidden="true"><path d="M'+(802-length)+' 376 v6 h'+length+' v-6"/>'+
+      '<text x="'+(802-length/2)+'" y="372" text-anchor="middle" font-size="11">约 '+km+' km</text></g>';
+    svg.querySelectorAll('.atlas-marker').forEach(el=>{
+      const x=el.dataset.x,y=el.dataset.y;
+      el.setAttribute('transform','translate('+x+' '+y+') scale('+(1/z)+')');
     });
-    visual.innerHTML = svg + '</svg>';
-    note.textContent = key === 'all' ? '示意路线，仅表示地点顺序，非 GPS 轨迹。虚线通往计划终点，未记录的路段待补充。' : '示意路线，仅表示地点顺序，非 GPS 轨迹。';
   }
+  function atlasBase() {
+    return '<svg class="atlas-map" viewBox="0 0 820 400" role="group" aria-label="庇里牛斯山与纳瓦拉地形地图">'+
+      '<image href="assets/camino-atlas.svg" width="820" height="400"/>';
+  }
+  function atlasSupplementUpdate(key,visible) {
+    atlasSupplement.hidden=!visible;
+    if(!visible)return;
+    atlasSupplement.innerHTML='<div class="atlas-legend"><span><i class="atlas-key walk"></i>地点连线示意</span>'+
+      '<span><i class="atlas-key ride"></i>搭车路段</span><span><i class="atlas-key dot"></i>旅程站点</span></div>'+
+      (key==='all'?'<div class="atlas-locator"><img src="assets/camino-overview.svg" alt="伊比利亚半岛位置图，标出记录区域与圣地亚哥"/>'+
+        '<div><small>CAMINO FRANCÉS · 全程定位</small><strong>计划终点 · Santiago de Compostela</strong>'+
+        '<p>绿色框为已记录区域，赭色点为计划终点。其余路段待记录。</p></div></div>':'')+
+      '<details class="atlas-credits"><summary>地图数据与说明</summary><p>地形阴影由 Mapzen Terrain Tiles 高程数据生成。欧洲地形使用欧盟资助的 Copernicus 数据及信息（EU-DEM）。边界与河流来自 Natural Earth。'+
+      ' <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">地形数据</a> · '+
+      '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">数据署名</a> · '+
+      '<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a></p></details>';
+  }
+  function drawScheme(key) {
+    const ids=atlasDays[key]||[];
+    if(!ids.length){visual.innerHTML='';atlasSupplementUpdate(key,false);note.textContent='此日期尚无路线记录。';return;}
+    mapHeight=400;
+    atlasLabels=[];
+    let svg=atlasBase();
+    const line=(keys,cls)=>'<polyline class="'+cls+'" points="'+keys.map(k=>atlasPoints[k].join(',')).join(' ')+'"/>';
+    const walk1=['sjp','pyrenees','ronces'], walk2=['pamplona','perdon','puente'], walk3=['puente','lorca','estella'];
+    walk1.push('burguete');
+    const paths=key==='all'?[walk1,walk2,walk3]:key==='day-1'?[walk1]:key==='day-2'?[walk2]:[walk3];
+    paths.forEach(p=>{svg+=line(p,'atlas-route-halo')+line(p,'atlas-route');});
+    if(key==='all'||key==='day-1')svg+=line(['burguete','pamplona'],'atlas-ride');
+    for(const id of ids) {
+      if(id==='pyrenees')continue;
+      const p=atlasPlaces[id], [x,y]=atlasPoints[id];
+      const day=key==='all'?p.day:key;
+      atlasLabels.push({x,y,name:p.name,day});
+      svg+='<g class="atlas-marker" data-x="'+x+'" data-y="'+y+'" data-open-route="'+day+'" role="button" tabindex="0" aria-label="阅读 '+esc(p.name)+' 当日旅记">'+
+        '<circle r="10" class="atlas-hit"/><circle r="5" class="atlas-dot"/></g>';
+    }
+    svg+='<g class="atlas-labels"></g></svg>';
+    visual.innerHTML=svg;
+    atlasSupplementUpdate(key,true);
+    note.textContent='地形底图上的地点连线仅作顺序示意，非实测 GPS 轨迹。第一天 Burguete 至 Pamplona 为搭车。';
+    atlasOverlay();
+  }
+  function drawAtlasGeo(geo) {
+    const lines=linesOf(geo);
+    const my=lat=>(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2;
+    const top=my(42.93)-(1.95/360)*400/820/2, span=(1.95/360)*400/820;
+    const project=([lon,lat])=>[(lon+2.8)/1.95*820,(my(lat)-top)/span*400];
+    if(lines.flat().some(([lon,lat])=>lon< -2.8||lon>-.85||lat<42||lat>44))return false;
+    const projected=lines.map(l=>l.map(project));
+    if(projected.flat().some(([x,y])=>x<0||x>820||y<0||y>400))return false;
+    mapHeight=400;atlasLabels=[];
+    let svg=atlasBase();
+    projected.forEach(p=>{
+      svg+=p.length===1?'<circle class="atlas-dot" cx="'+p[0][0]+'" cy="'+p[0][1]+'" r="5"/>':
+        '<polyline class="atlas-gps" points="'+p.map(v=>v.join(',')).join(' ')+'"/>';
+    });
+    visual.innerHTML=svg+'<g class="atlas-labels"></g></svg>';
+    atlasSupplementUpdate('',false);
+    note.textContent='已导入的 GPS 轨迹，叠加于地形底图。';
+    atlasOverlay();
+    return true;
+  }
+
   function linesOf(geo) {
     if (!geo || geo.type !== 'FeatureCollection' || !Array.isArray(geo.features)) throw Error('需要 GeoJSON FeatureCollection');
     let count=0;
@@ -151,8 +246,23 @@
   }
   function renderRoute() {
     const key=select.value, geo=preview.get(key)||shared.get(key);
-    zoom=1;center=[410,115];$('map-zoom').hidden=!geo;visual.classList.remove('map-pannable');
-    if (geo) drawGeo(geo); else drawScheme(key);
+    zoom=1;mapHeight=230;center=[410,115];visual.classList.remove('map-pannable');
+    document.querySelectorAll('[data-route-day]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.routeDay===key)));
+    atlasSupplementUpdate('',false);
+    if (geo) {
+      if(!drawAtlasGeo(geo))drawGeo(geo);
+    } else drawScheme(key);
+    $('map-zoom').hidden=!geo&&!atlasDays[key];
+    if(mapHeight===400) {
+      center=[410,200];
+      if(!geo && key!=='all' && atlasLabels.length) {
+        const xs=atlasLabels.map(p=>p.x),ys=atlasLabels.map(p=>p.y);
+        const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+        zoom=Math.min(3.2,820/(maxX-minX+180),400/(maxY-minY+130));
+        zoom=Math.max(1,zoom);center=[(minX+maxX)/2,(minY+maxY)/2];
+      }
+      applyView();
+    }
     $('route-open').hidden = !/^day-[123]$/.test(key) && !entries.has(key);
     $('route-export').disabled = !preview.size && !shared.size;
   }
