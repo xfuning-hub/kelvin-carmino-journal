@@ -243,6 +243,10 @@
           <select id="route-select"><option value="all">全程示意</option><option value="day-1">12/21 · Day 1</option><option value="day-2">12/22 · Day 2</option><option value="day-3">12/23 · Day 3</option></select>
           <button type="button" id="route-open" hidden>阅读当日旅记 →</button>
         </div>
+        <div id="route-view-switch" class="route-view-switch" role="group" aria-label="路線顯示方式" hidden>
+          <button type="button" data-route-view="illustration">原有路線插畫</button>
+          <button type="button" data-route-view="terrain">地形與軌跡</button>
+        </div>
         <div id="route-visual" class="route-visual" aria-live="polite"></div>
         <div id="map-zoom" class="map-zoom" hidden>
           <button type="button" data-zoom="out" aria-label="缩小轨迹">−</button>

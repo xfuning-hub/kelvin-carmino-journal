@@ -99,6 +99,20 @@
     'day-2':['Pamplona','Alto del Perdón','Puente la Reina'],
     'day-3':['Puente la Reina','Lorca','Estella']
   };
+  const routeImages = {
+    'day-1':{src:'assets/route_day1.jpeg',title:'Day 1 · 12/21 路線圖',note:'Saint-Jean-Pied-de-Port → Burguete 徒步，隨後搭車至 Pamplona。'},
+    'day-2':{src:'assets/route_day2.jpeg',title:'Day 2 · 12/22 路線圖',note:'Pamplona → Alto del Perdón → Puente la Reina。'},
+    'day-3':{src:'assets/route_day3.jpg',title:'Day 3 · 12/23 路線圖',note:'Puente la Reina → Lorca → Estella。'},
+    'date-12-24':{src:'assets/route_day4.jpeg',title:'Day 4 · 12/24 路線圖',note:'Estella → Los Arcos 徒步，隨後搭巴士至 Logroño。'}
+  };
+  let routeMode='illustration';
+  function drawIllustratedRoute(key) {
+    const image=routeImages[key];
+    visual.innerHTML='<button type="button" class="day-route-image" data-route-image="'+key+'" aria-label="放大 '+image.title+'">'+
+      '<img src="'+image.src+'" alt="'+image.title+'" loading="lazy" decoding="async"></button>';
+    note.textContent=image.note+' 路線插畫僅作示意，非 GPS 軌跡。';
+    atlasSupplementUpdate('',false);
+  }
   const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const atlasPoints = {"sjp": [656.88, 65.76], "pyrenees": [634.97, 136.77], "ronces": [622.78, 165.52], "burguete": [624.46, 170.7], "pamplona": [486.11, 267.71], "perdon": [454.15, 314.11], "puente": [413.78, 347.87], "lorca": [350.71, 358.73], "estella": [322.95, 348.44]};
   const atlasPlaces = {
@@ -197,7 +211,7 @@
     if(!button)return;
     const id=button.dataset.atlasFocus, p=atlasPlaces[id], xy=atlasPoints[id];
     if(!p?.day||!xy)return;
-    select.value=p.day;
+    select.value=p.day;routeMode='terrain';
     renderRoute();
     zoom=3;center=[...xy];applyView();
     visual.setAttribute('tabindex','-1');
@@ -206,18 +220,6 @@
   });
 
   function drawScheme(key) {
-    if(key==='date-12-24') {
-      visual.innerHTML='<button type="button" class="day-route-image" data-day4-route aria-label="放大 12月24日路線示意圖">'+
-        '<img src="assets/route_day4.jpeg" alt="Estella、Los Arcos 與 Logroño 的步行及巴士路線示意" loading="lazy" decoding="async"></button>'+
-        '<div class="day-route-diagram" aria-label="12月24日路線順序示意">'+
-        '<div class="diagram-stop"><small>出发</small><strong>Estella</strong></div>'+
-        '<div class="diagram-leg walk"><span>步行 →</span></div>'+
-        '<div class="diagram-stop"><small>午后抵达</small><strong>Los Arcos</strong></div>'+
-        '<div class="diagram-leg ride"><span>巴士 →</span></div>'+
-        '<div class="diagram-stop"><small>平安夜</small><strong>Logroño</strong></div></div>';
-      note.textContent='地点顺序示意。Estella 至 Los Arcos 步行，随后乘巴士前往 Logroño；非 GPS 轨迹。';
-      atlasSupplementUpdate('',false);return;
-    }
     const ids=atlasDays[key]||[];
     if(!ids.length){visual.innerHTML='';atlasSupplementUpdate(key,false);note.textContent='此日期尚无路线记录。';return;}
     mapHeight=400;
@@ -294,13 +296,20 @@
   }
   function renderRoute() {
     const key=select.value, geo=preview.get(key)||shared.get(key);
+    const canExplore=!!geo||!!atlasDays[key];
+    const canSwitch=!!routeImages[key]&&canExplore;
+    if(!canSwitch)routeMode='illustration';
+    const illustrated=!!routeImages[key]&&routeMode==='illustration';
+    $('route-view-switch').hidden=!canSwitch;
+    document.querySelectorAll('[data-route-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.routeView===routeMode)));
     zoom=1;mapHeight=230;center=[410,115];visual.classList.remove('map-pannable');
     document.querySelectorAll('[data-route-day]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.routeDay===key)));
     atlasSupplementUpdate('',false);
-    if (geo) {
+    if (illustrated) drawIllustratedRoute(key);
+    else if (geo) {
       if(!drawAtlasGeo(geo))drawGeo(geo);
     } else drawScheme(key);
-    $('map-zoom').hidden=!geo&&!atlasDays[key];
+    $('map-zoom').hidden=illustrated||!canExplore;
     if(mapHeight===400) {
       center=[410,200];
       if(!geo && key!=='all' && atlasLabels.length) {
@@ -324,13 +333,15 @@
       renderRoute();
     } catch { renderRoute(); }
   }
-  select.addEventListener('change',renderRoute);
+  select.addEventListener('change',()=>{routeMode='illustration';renderRoute();});
+  document.querySelectorAll('[data-route-view]').forEach(b=>b.addEventListener('click',()=>{routeMode=b.dataset.routeView;renderRoute();}));
   visual.addEventListener('click',e=>{
-    if(e.target.closest('[data-day4-route]')){window.openLightbox('assets/route_day4.jpeg','12/24 · 路線示意圖','地点顺序示意，非 GPS 轨迹。');return;}
+    const imageButton=e.target.closest('[data-route-image]');
+    if(imageButton){const image=routeImages[imageButton.dataset.routeImage];if(image)window.openLightbox(image.src,image.title,image.note);return;}
     const el=e.target.closest('[data-open-route]');if(el)openDay(el.dataset.openRoute);
   });
   visual.addEventListener('keydown',e=>{const el=e.target.closest('[data-open-route]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDay(el.dataset.openRoute);}});
-  document.querySelectorAll('[data-route-day]').forEach(b=>b.addEventListener('click',()=>{select.value=b.dataset.routeDay;renderRoute();}));
+  document.querySelectorAll('[data-route-day]').forEach(b=>b.addEventListener('click',()=>{select.value=b.dataset.routeDay;routeMode='illustration';renderRoute();}));
   $('route-open').addEventListener('click',()=>entries.has(select.value)?showEntry(select.value):openDay(select.value));
   function gpxToGeo(text) {
     const doc=new DOMParser().parseFromString(text,'application/xml');
@@ -352,7 +363,7 @@
       const text=await file.text(); let geo=/\.gpx$/i.test(file.name)?gpxToGeo(text):JSON.parse(text);
       if(geo.type==='Feature')geo={type:'FeatureCollection',features:[geo]};
       linesOf(geo);
-      const key=$('import-day').value; preview.set(key,geo);ensureOption(key);select.value=key;
+      const key=$('import-day').value; preview.set(key,geo);ensureOption(key);select.value=key;routeMode='terrain';
       $('route-save').disabled=false; $('route-status').textContent='轨迹已在本页预览。输入管理员令牌后可共享保存。';renderRoute();
     }catch(error){$('route-status').textContent=error.message||'导入失败';}
   });

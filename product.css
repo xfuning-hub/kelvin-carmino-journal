@@ -117,6 +117,10 @@ main { padding-top:0; }
 .entry-illustration figcaption { padding:.6rem .2rem .1rem; color:var(--muted); font-size:.78rem; }
 .day-route-image { display:block; width:100%; cursor:zoom-in; }
 .day-route-image img { display:block; width:100%; height:auto; }
+.route-view-switch { display:flex; flex-wrap:wrap; gap:.4rem; margin:.7rem 0; }
+.route-view-switch[hidden] { display:none !important; }
+.route-view-switch button { padding:.35rem .7rem; border:1px solid var(--line); border-radius:999px; color:var(--olive); background:#fff9ed; font-size:.75rem; cursor:pointer; }
+.route-view-switch button[aria-pressed="true"] { color:#fff8e9; background:var(--olive); border-color:var(--olive); }
 .entry-highlights { padding:1rem 1.2rem; border:1px solid var(--line); border-radius:1rem; background:#fff9ed; }
 .entry-highlights h3 { margin-top:0; }
 .entry-highlights ul { display:grid; gap:.65rem; color:var(--muted); font-size:.9rem; line-height:1.8; }
