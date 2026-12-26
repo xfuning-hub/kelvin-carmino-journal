@@ -493,6 +493,84 @@
       $('admin-status').textContent='每日照片关联已保存。';await loadPhotos();}
     catch(error){$('admin-status').textContent=error.message;}
   });
+  function buildDay4Layout(section,back,heading,entry,files) {
+    section.classList.remove('film-section');section.classList.add('day4-layout','mb-20','scroll-mt-24');
+    section.innerHTML=`
+      <div class="journal-card rounded-3xl p-5 sm:p-6 mb-6 border-l-8 border-l-sage reveal day4-heading">
+        <span class="inline-block px-3 py-1 rounded-full bg-sageLight text-sage text-xs font-bold tracking-wider mb-1.5">DAY 4 · 12/24</span>
+        <div class="day4-title"></div>
+        <div class="flex flex-wrap gap-2 text-xs font-medium mt-3"><span class="px-3 py-1 rounded-full bg-sageLight text-sage">徒步 · 巴士</span></div>
+      </div>
+      <div class="mb-6 reveal">
+        <figure class="watercolor-frame rounded-3xl p-3 sm:p-4">
+          <div class="flex items-center justify-between px-1 mb-2.5"><span class="text-xs font-bold tracking-wider text-sage uppercase">🎨 每日插畫 · Day 4</span><span class="text-xs text-inkLight">點擊放大檢視</span></div>
+          <button type="button" class="day4-art" aria-label="放大 Day 4 每日插畫"><img src="assets/day4.jpeg" alt="Day 4 冬日丘陵與平安夜旅記插畫" loading="lazy" decoding="async"></button>
+        </figure>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 mb-8 reveal day4-weather-route">
+        <div class="md:col-span-5 journal-card rounded-2xl p-5 bg-sageLight/55 border-sage/30 flex flex-col justify-between">
+          <div><div class="flex items-center justify-between mb-3"><span class="inline-block px-2.5 py-1 rounded-full bg-sage/15 text-sage text-xs font-bold">🌤️ 當日天氣</span><span class="text-3xl">☀️</span></div>
+          <div class="font-serif text-xl sm:text-2xl font-bold text-ink mb-2">晴朗 · 日照強</div>
+          <p class="text-xs sm:text-sm text-inkLight leading-relaxed">清晨日出動人，白天在陽光下翻過一座又一座綠色丘陵。夜晚走進 Logroño 的聖誕街道。</p></div>
+          <div class="mt-4 pt-3 border-t border-sage/20 flex flex-wrap gap-1.5 text-[11px] font-medium text-sage"><span class="px-2 py-0.5 rounded bg-parchment">冬日丘陵</span><span class="px-2 py-0.5 rounded bg-parchment">驚險搭車</span><span class="px-2 py-0.5 rounded bg-parchment">平安夜</span></div>
+        </div>
+        <div class="md:col-span-7 journal-card rounded-2xl p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-2.5"><span class="text-xs font-bold tracking-wider text-sage uppercase">🗺️ 線路地圖</span><span class="text-xs text-inkLight">點擊放大</span></div>
+          <button type="button" class="day4-art" aria-label="放大 Day 4 路線圖"><img src="assets/route_day4.jpeg" alt="Estella 至 Los Arcos 步行，轉乘巴士到 Logroño 的路線示意" loading="lazy" decoding="async"></button>
+          <p class="day4-route-caption"><strong>Day 4 路線：</strong>Estella → Los Arcos（徒步）→ Logroño（巴士）</p>
+        </div>
+      </div>
+      <div class="mb-4 flex items-center gap-2 reveal"><span class="text-xs font-bold tracking-wider text-inkLight uppercase">📝 具體的細節與花費</span><div class="flex-1 h-px bg-ink/10"></div></div>
+      <div class="day4-timeline relative pl-6 sm:pl-10 space-y-5"><div class="absolute left-[11px] sm:left-[19px] top-4 bottom-4 w-0.5 timeline-line"></div></div>
+      <div class="day4-cost mt-8 journal-card rounded-2xl p-5 bg-sageLight/40 border-sage/20 reveal">
+        <h4 class="font-serif font-bold text-ink mb-3.5 flex items-center justify-between"><span>🧾 Day 4 花費明細</span><span class="text-sage">65.70€+</span></h4>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm">
+          <div class="bg-parchment rounded-xl p-3 border border-ink/5"><div class="text-inkLight text-xs">Los Arcos → Logroño 巴士</div><div class="font-bold text-ink mt-0.5">3.80€</div></div>
+          <div class="bg-parchment rounded-xl p-3 border border-ink/5"><div class="text-inkLight text-xs">Sercotel Murrieta · 含早</div><div class="font-bold text-ink mt-0.5">48.00€</div></div>
+          <div class="bg-parchment rounded-xl p-3 border border-ink/5"><div class="text-inkLight text-xs">外帶雞肉炒飯</div><div class="font-bold text-ink mt-0.5">13.90€</div></div>
+          <div class="bg-parchment rounded-xl p-3 border border-ink/5"><div class="text-inkLight text-xs">Hotel Monaco 咖啡</div><div class="font-bold text-inkLight mt-0.5">未標價</div></div>
+        </div>
+      </div>`;
+    heading.className='font-serif text-2xl sm:text-3xl font-bold text-ink';
+    section.querySelector('.day4-title').replaceWith(heading);section.prepend(back);
+    const highlights=make('div',undefined,'entry-highlights early-highlights');
+    highlights.append(make('h3','當日重點'));const points=make('ul');
+    [
+      ['路線與交通','Estella 至 Los Arcos 徒步，約 14:00 抵達。咖啡店老闆指路，才趕上約 14:52 前往 Logroño 的巴士，免去再等 5 小時。'],
+      ['出發與遇人','07:45 整理廚房後出發，與兩位斯洛維尼亞旅伴合影。沉迷日出走錯路，三樓陽台的老太太熱心指路。'],
+      ['平原插曲','橙衣狩獵隊帶著狗與車輛在附近兜圈，令人想起拉姆斯·波頓。隨後看見倒地的鹿，聽見槍聲。'],
+      ['平安夜與心境','23:00 夜遊老城，與路人互道 Merry Christmas，心防也鬆了一點。'],
+      ['住宿與花費','Sercotel Murrieta 48 歐（含早）、巴士 3.8 歐、雞肉炒飯 13.9 歐。已知合計 65.7 歐。']
+    ].forEach(([label,copy])=>{const li=make('li');li.append(make('strong',label+' · '),document.createTextNode(copy));points.append(li);});
+    highlights.append(points);section.querySelector('.day4-heading')?.after(highlights);
+    const art=section.querySelectorAll('.day4-art');
+    art[0].addEventListener('click',()=>window.openLightbox('assets/day4.jpeg','Day 4 · 12/24 每日插畫','冬日丘陵與平安夜旅記插畫'));
+    art[1].addEventListener('click',()=>window.openLightbox('assets/route_day4.jpeg','Day 4 · 12/24 線路地圖','Estella → Los Arcos → Logroño（巴士）'));
+    const timeline=section.querySelector('.day4-timeline');
+    const events=entry.story===dec24.story?[
+      ['07:45','整理廚房 · 準時出發','把廚房和物品歸位，不想給修女留下壞印象。走到 Albergue 附近，碰見兩位先前認識的斯洛維尼亞旅伴，自拍合影，互道珍重。'],
+      ['清晨','日出與陽台上的指路人','日出太美，沒留意路標走錯了路。三樓陽台的老太太喊著「Camino」，比手畫腳指路。我揮手道謝，真是好人。'],
+      ['途中','平原上的橙衣隊伍','大太陽下翻過一座又一座丘陵，綠草芬芳。平原上有人帶著一拖車的狗，在我身邊兜圈。想起拉姆斯·波頓，心裡開始警惕。後來看見更多車輛、橙衣獵人和倒地的鹿，接著聽見一聲槍響。'],
+      ['14:00','Los Arcos · 咖啡店的提醒','抵達冷清的小鎮，在 Hotel Monaco 喝咖啡等車。以為站點在酒店對面，眼看巴士快到，咖啡店老闆跑出來指向身旁的候車亭。'],
+      ['14:52','趕上前往 Logroño 的巴士','巴士離站不到 50 米，車票 3.8 歐。差點要再等五小時。上車第一件事就是訂酒店。'],
+      ['傍晚','平安夜的人潮與黃色羽絨服','Logroño 老城擠滿歡度聖誕的人，穿黃色羽絨服的自己在人潮裡感到孤單。入住 Sercotel Murrieta，外帶一份雞肉炒飯，味道還不錯。'],
+      ['23:00','夜遊老城 · Merry Christmas','睡不著便出門拍照，原以為會人山人海，許多家庭卻已返家。年輕人三五成群，有人在酒吧小酌。路人比手勢示意幫忙拍照，我大聲回了 Merry Christmas，他微笑揮手離開。']
+    ]:[['旅記','當天故事',entry.story]];
+    events.forEach(([time,title,copy])=>{
+      const row=make('div',undefined,'relative');
+      row.innerHTML='<div class="day4-dot"></div><div class="journal-card rounded-2xl p-4 sm:p-5"><div class="flex items-center gap-2 mb-1.5"><span class="font-serif font-bold text-sage text-lg"></span><h3 class="font-bold text-ink"></h3></div><p class="text-inkLight text-sm sm:text-base leading-relaxed"></p></div>';
+      row.querySelector('span').textContent=time;row.querySelector('h3').textContent=title;row.querySelector('p').textContent=copy;timeline.append(row);
+    });
+    if(files.length){
+      const gallery=make('div',undefined,'day-photo-gallery');gallery.append(make('h3','當天照片'));
+      const grid=make('div',undefined,'photo-grid'), items=files.map((f,i)=>({src:photoSrc(f),title:'Day 4 · 照片 '+(i+1),caption:'原始旅途照片'}));
+      items.forEach((item,i)=>{const b=make('button');b.type='button';const img=make('img');img.src=item.src;img.alt=item.title;img.loading='lazy';b.append(img);b.addEventListener('click',()=>window.openPhotoGallery(items,i));grid.append(b);});
+      gallery.append(grid);section.append(gallery);
+    }
+    const original=make('details',undefined,'original-notes');original.append(make('summary','查看完整旅記 · Day 4'),make('div',entry.story,'entry-story'));section.append(original);
+    if(entry.reflection)section.append(make('h3','當天感悟'),make('p',entry.reflection,'entry-story'));
+  }
+
   function renderEntries() {
     document.querySelectorAll('.dynamic-entry,.dynamic-card').forEach(el=>el.remove());
     const grid=document.querySelector('.journey-grid');
@@ -521,26 +599,12 @@
       const section=make('section',undefined,'day-section dynamic-entry film-section');section.id='entry-'+key;section.hidden=true;
       const back=make('button','← 返回每日旅程','journey-back');back.type='button';back.addEventListener('click',()=>window.navigateJournalDay(null));
       const heading=make('h2',entry.title,'film-title');heading.tabIndex=-1;
+      if(key===dec24.day){
+        buildDay4Layout(section,back,heading,entry,files);
+        document.getElementById('day-1').before(section);return;
+      }
       section.append(back,make('div',date+' · '+entry.kind,'film-eyebrow'),heading);
       section.append(make('p',[entry.start,entry.end].filter(Boolean).join(' → '),'film-lead'));
-      if(key===dec24.day){
-        const figure=make('figure',undefined,'entry-illustration');
-        const button=make('button');button.type='button';button.setAttribute('aria-label','放大 12月24日示意插画');
-        const img=make('img');img.src='assets/day4.jpeg';img.alt='12月24日旅記插畫，包含丘陵、巴士與平安夜街景';img.loading='lazy';img.decoding='async';
-        button.append(img);button.addEventListener('click',()=>window.openLightbox(img.src,'12/24 · 冬日丘陵與平安夜','旅記示意插畫，非現場照片。'));
-        figure.append(button,make('figcaption','Day 4 · 旅記插畫，點擊放大'));section.append(figure);
-        const highlights=make('div',undefined,'entry-highlights');
-        highlights.append(make('h3','當日重點'));
-        const list=make('ul');
-        [
-          ['路線與交通','從 Estella 徒步翻越丘陵與平原，約 14:00 抵達冷清的 Los Arcos。咖啡店老闆指路，才趕上約 14:52 前往 Logroño 的巴士，免去再等 5 小時。上車後先訂酒店。'],
-          ['出發與遇人','07:45 整理廚房後出發，與兩位斯洛維尼亞旅伴合影道別。沉迷日出走錯路，三樓陽台的老太太喊著 Camino，熱心指路。'],
-          ['平原插曲','穿橙衣、帶狗與拖車的狩獵隊在附近兜圈，令人想起拉姆斯·波頓而提高警覺。後來看見其他車輛、獵人與倒地的鹿，隨後聽見槍聲。'],
-          ['平安夜與心境','黃羽絨服的自己在人潮中感到孤單。23:00 夜遊老城，許多家庭已返家。路人示意幫忙拍照，互道 Merry Christmas 後，心防也鬆了一點。'],
-          ['住宿與花費','Sercotel Murrieta 48 歐（含早） · 大巴 3.8 歐 · 外帶雞肉炒飯 13.9 歐。已知合計 65.7 歐，咖啡費用未記。']
-        ].forEach(([label,copy])=>{const item=make('li');item.append(make('strong',label+' · '),document.createTextNode(copy));list.append(item);});
-        highlights.append(list);section.append(highlights);
-      }
       const metrics=[];
       if(entry.distance!==null)metrics.push(entry.distance+' km');
       if(entry.climb!==null)metrics.push('爬升 '+entry.climb+' m');

@@ -126,6 +126,16 @@ main { padding-top:0; }
 .original-notes { margin:1.5rem 0; padding:1rem 1.2rem; border:1px solid var(--line); border-radius:1rem; background:#fff9ed; }
 .original-notes summary { cursor:pointer; color:var(--olive); font-weight:700; }
 .original-notes .entry-story { margin-top:.8rem; }
+.day4-layout .day4-art { display:block; width:100%; cursor:zoom-in; }
+.day4-layout .day4-art img { display:block; width:100%; height:auto; border-radius:.65rem; }
+.day4-layout .day4-heading { border-left-color:var(--olive); }
+.day4-layout .day4-route-caption { margin-top:.7rem; padding:.55rem .7rem; border:1px solid var(--line); border-radius:.65rem; color:var(--muted); background:var(--paper); font-size:.8rem; line-height:1.6; }
+.day4-route-caption strong { color:var(--olive); }
+.day4-dot { position:absolute; left:-25px; top:1.2rem; width:1rem; height:1rem; border:4px solid var(--paper); border-radius:50%; background:var(--olive); box-shadow:0 1px 3px #30272033; }
+.day4-timeline > .relative:nth-child(odd) .day4-dot { background:var(--gold); }
+.day4-layout .day4-timeline h3 { margin:0; font:700 .95rem/1.5 'Noto Sans TC',sans-serif; color:var(--ink); }
+.day4-layout .day4-cost h4 { color:var(--ink); }
+@media(min-width:640px) { .day4-dot { left:-33px; } }
 .day-route-diagram { display:flex; align-items:center; justify-content:center; gap:.65rem; padding:clamp(1rem,4vw,2.5rem); background:#eee4d1; border-radius:.75rem; }
 .diagram-stop { display:flex; flex-direction:column; gap:.3rem; text-align:center; color:var(--olive); }
 .diagram-stop small,.diagram-leg span { font-size:.72rem; color:var(--muted); }
