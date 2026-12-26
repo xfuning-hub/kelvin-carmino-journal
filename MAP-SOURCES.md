@@ -5,3 +5,9 @@
 边界和河流使用公共领域的 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) 1:50m 数据。底图以静态 SVG 保存，无需地图密钥或在线瓦片服务。
 
 站点坐标为地点中心附近的近似坐标。默认连线表示记录中的地点顺序，第一天的搭车路段单独标示。连线不用于导航。导入 GPX / GeoJSON 后，位于底图范围内的轨迹会叠加在地形图上，范围外的轨迹保留通用轨迹视图。
+
+## 地标插画
+
+地标为原创 SVG 示意插画。使用 `python tools/draw-landmarks.py assets` 可重新生成。
+
+地标参考 [Saint-Jean-Pied-de-Port](https://www.en-pays-basque.fr/en/territory-and-destination/saint-jean-pied-de-port-and-its-valleys/saint-jean-pied-de-port/)、[Roncesvalles](https://www.spain.info/en/places-of-interest/royal-collegiate-church-of-roncesvalles/)、[Burguete](https://www.visitaltanavarra.com/en/where-to-go/pyrenees/burguete/auritz-burguete)、[Pamplona](https://www.catedraldepamplona.com/en/el-museo/estancias/01-fachada/)、[Alto del Perdón 与 Puente la Reina](https://www.visitnavarra.es/es/camino-santiago-frances)、[Lorca](https://turismotierraestella.com/poblaciones/lorca/)、[Estella](https://visittierraestella.es/es/descubre/cultura/patrimonio-y-monumentos/iglesia-de-san-pedro-de-la-rua)、[Santiago](https://www.santiagoturismo.com/videoguias/fachada-de-la-catedral)。
