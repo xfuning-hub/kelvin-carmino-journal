@@ -3,38 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kelvin 的朝聖之路 · Camino Francés (12/21 - 12/23)</title>
+  <title>冬日朝圣：25天，走向自己 · WINTER CAMINO</title>
+  <meta name="description" content="Camino Francés 冬季朝圣纪念册。阅读每日旅记、路线与照片，留下朋友的祝福。">
+  <meta name="theme-color" content="#f5efe1">
+  <meta property="og:title" content="冬日朝圣，走向自己 · WINTER CAMINO">
+  <meta property="og:description" content="一个人的朝圣，一群人的陪伴。">
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="tailwind.css">
   <!-- Google Fonts: Noto Serif TC (優雅襯線) & Noto Sans TC (清晰內文) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
   
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            parchment: '#f7f1e3',
-            parchmentDark: '#ede2cb',
-            ink: '#2c221e',
-            inkLight: '#5a4a42',
-            sage: '#4a6b53',
-            sageLight: '#e3ebe5',
-            amberShell: '#d49b35',
-            amberLight: '#fdf3df',
-            slateRain: '#5a738e',
-            slateLight: '#e6edf3',
-          },
-          fontFamily: {
-            serif: ['"Noto Serif TC"', 'serif'],
-            sans: ['"Noto Sans TC"', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  
 
   <style>
     /* 細膩的羊皮紙手繪質感背景 */
@@ -198,104 +179,127 @@
     }
 
       </style>
+  <link rel="stylesheet" href="journey.css">
+  <link rel="stylesheet" href="product.css">
 </head>
 <body class="font-sans antialiased selection:bg-amberShell/30 selection:text-ink">
 
-  <!-- 頂部導覽列 -->
-  <nav class="sticky top-0 z-50 bg-parchment/90 backdrop-blur-md border-b border-ink/10">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 md:h-24 h-16 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-2 group">
-        <!-- 朝聖貝殼 SVG 圖示 -->
-        <svg class="w-7 h-7 text-amberShell transition-transform group-hover:rotate-12" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2L9.5 6.5L5 5L6.5 9.5L2 12L6.5 14.5L5 19L9.5 17.5L12 22L14.5 17.5L19 19L17.5 14.5L22 12L17.5 9.5L19 5L14.5 6.5L12 2Z" opacity="0.25"/>
-          <path d="M12 3C7.5 3 3 7 3 12C3 14.5 5 17.5 9 19.5V21H15V19.5C19 17.5 21 14.5 21 12C21 7 16.5 3 12 3ZM12 5C13.5 5 14.8 9 14.8 14L12 18L9.2 14C9.2 9 10.5 5 12 5ZM7.5 7.5C8.5 7 9.8 10 9.8 14.5L7.5 16.5C5.8 15 5 13.5 5 12C5 10.2 6 8.5 7.5 7.5ZM16.5 7.5C18 8.5 19 10.2 19 12C19 13.5 18.2 15 16.5 16.5L14.2 14.5C14.2 10 15.5 7 16.5 7.5Z"/>
-        </svg>
-        <span class="font-serif font-bold text-lg tracking-wide text-ink">Kelvin 的朝聖之路</span>
-      </a>
-      <!-- 旅程進度條（取代原右側快速連結） -->
-      <nav class="progress-nav hidden md:flex items-center gap-4 flex-1 max-w-xl" aria-label="旅程進度">
-        <span class="progress-label" id="progressLabel">旅程進度：Day 3 (12/23)</span>
-        <div class="track-wrap" id="trackWrap" style="--progress: 50%;">
-          <div class="track-line"></div>
-          <div class="track-fill"></div>
-          <button class="pnode done" data-day="day-1" data-label="Day 1 (12/21)" style="left: 0%;">
-            <span class="dot"></span><span class="node-text">12/21</span>
-          </button>
-          <button class="pnode done" data-day="day-2" data-label="Day 2 (12/22)" style="left: 25%;">
-            <span class="dot"></span><span class="node-text">12/22</span>
-          </button>
-          <button class="pnode active" data-day="day-3" data-label="Day 3 (12/23)" style="left: 50%;">
-            <span class="dot marker"><img class="pilgrim-img" src="assets/pilgrim-badge.png" alt="朝聖者圖標"></span><span class="node-text">12/23 (Day 3)</span>
-          </button>
-          <button class="pnode" data-day="day-4" data-label="Day 4 (12/24)" style="left: 75%;">
-            <span class="dot"></span><span class="node-text">12/24</span>
-          </button>
-          <button class="pnode" data-day="santiago" data-label="Santiago" style="left: 100%;">
-            <span class="dot"></span><span class="node-text">Santiago</span>
-          </button>
-        </div>
-      </nav>
+  <nav class="film-nav" aria-label="网站章节">
+    <div class="film-nav-inner">
+      <a class="film-brand" href="#top"><span aria-hidden="true">✳</span> WINTER CAMINO - Kelvin</a>
+      <div class="film-links">
+        <a href="#prologue">初心</a><a href="#route">路线</a><a href="#seasons">篇章</a>
+        <a href="#journal-controls">每日旅程</a><a href="#reflections">路上的思考</a><a href="#wishes">朋友祝福</a><a href="#ending">终章</a>
+      </div>
     </div>
   </nav>
-
-  <!-- 1. Hero Section 主視覺區 -->
-  <header id="top" class="relative overflow-hidden pt-10 pb-12 sm:pt-16 sm:pb-16 px-4 sm:px-6">
-    <div class="absolute top-0 left-1/4 w-72 h-72 bg-slateRain/10 rounded-full blur-3xl -z-10"></div>
-    <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-amberShell/15 rounded-full blur-3xl -z-10"></div>
-
-    <div class="max-w-4xl mx-auto text-center">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sageLight text-sage text-xs sm:text-sm font-medium mb-5 border border-sage/20 animate-float">
-        <span>🐚 Camino de Santiago · 法國之路</span>
-      </div>
-      
-      <h1 class="font-serif text-3xl sm:text-5xl font-black text-ink leading-tight tracking-tight mb-3">
-        Kelvin 的冬季朝聖之路
-        <span class="block text-xl sm:text-2xl font-bold text-sage mt-2">Camino Francés (12/21 - 12/23)</span>
-      </h1>
-      
-      <p class="text-inkLight text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed">
-        從庇里牛斯山風雪到寬恕山陽光——這是一段與飢餓、大雨、冰雹同行，卻被無數陌生人溫柔接住的冬季旅途。
-      </p>
-
-      <!-- 快速數據欄 -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto">
-        <div class="journal-card rounded-2xl p-3.5 text-center">
-          <div class="text-2xl font-serif font-bold text-sage">76 <span class="text-xs font-sans font-normal">km</span></div>
-          <div class="text-xs text-inkLight mt-0.5">總徒步距離</div>
-        </div>
-        <div class="journal-card rounded-2xl p-3.5 text-center">
-          <div class="text-2xl font-serif font-bold text-slateRain">2,600 <span class="text-xs font-sans font-normal">m</span></div>
-          <div class="text-xs text-inkLight mt-0.5">總累計爬升</div>
-        </div>
-        <div class="journal-card rounded-2xl p-3.5 text-center">
-          <div class="text-2xl font-serif font-bold text-amberShell">3 <span class="text-xs font-sans font-normal">天</span></div>
-          <div class="text-xs text-inkLight mt-0.5">12/21 - 12/23</div>
-        </div>
-        <div class="journal-card rounded-2xl p-3.5 text-center">
-          <div class="text-2xl font-serif font-bold text-ink">170.5€+</div>
-          <div class="text-xs text-inkLight mt-0.5">已知總花費</div>
-        </div>
-      </div>
+  <header id="top" class="film-hero">
+    <img class="hero-landscape" src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_364_90.jpg" alt="" fetchpriority="high" decoding="async">
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <div class="film-eyebrow hero-kicker">WINTER CAMINO · A JOURNEY WITHIN</div>
+      <h1>冬日朝圣，<br>走向自己。</h1>
+      <p class="hero-subtitle">一个人的朝圣，一群人的陪伴。</p>
+      <div class="hero-rule"></div>
+      <p class="hero-copy">从冬至出发，穿越圣诞与新年。<br>二十五天的道路，一边走向圣地亚哥，一边走近内心。</p>
+      <a class="hero-link" href="#prologue">沿着旅程往下读 <span aria-hidden="true">↓</span></a>
     </div>
+    <div class="hero-coordinate"><span>DEC 21 — JAN 15</span><span>CAMINO FRANCÉS</span></div>
   </header>
 
   <main class="max-w-4xl mx-auto px-4 sm:px-6 pb-20">
 
-    <!-- 互動日期切換器 -->
-    <section id="journal-controls" class="mb-12 scroll-mt-24">
-      <div class="journal-card rounded-2xl p-2 flex flex-col sm:flex-row gap-2 justify-center items-center">
-        <button onclick="filterDays('all')" id="btn-all" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium transition-all bg-ink text-parchment shadow-sm">
-          全部行程
-        </button>
-        <button onclick="filterDays('day1')" id="btn-day1" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium transition-all text-inkLight hover:bg-slateLight hover:text-slateRain">
-          Day 1 · 12/21
-        </button>
-        <button onclick="filterDays('day2')" id="btn-day2" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium transition-all text-inkLight hover:bg-amberLight hover:text-amberShell">
-          Day 2 · 12/22
-        </button>
-        <button onclick="filterDays('day3')" id="btn-day3" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium transition-all text-inkLight hover:bg-sageLight hover:text-sage">
-          Day 3 · 12/23
-        </button>
+    <section id="prologue" class="film-section prologue">
+      <div class="film-eyebrow">PROLOGUE · 旅程初心</div>
+      <div class="prologue-layout">
+        <h2>他走在路上，<br>我们陪在远方。</h2>
+        <div class="prologue-text">
+          <p>走过半生，依然有勇气重新出发。在漫长的步行中，给自己一点安静的时间，回望过去，也迎接未来。</p>
+          <p>他用双脚走过这段路，我们用祝福，陪伴他的每一步。我们未必能陪你走过每一公里，但会用自己的方式，陪你走完这段旅程。</p>
+          <p class="original-note">Kelvin 的冬季朝圣之路 · 从庇里牛斯山风雪到宽恕山阳光——这是一段与饥饿、大雨、冰雹同行，却被无数陌生人温柔接住的冬季旅途。</p>
+        </div>
+      </div>
+      <div class="prologue-stats"><span><b>12/21</b> 冬日出发</span><span><b>1/15</b> 计划终点日</span><span><b>26</b> 个日历日期</span><span>实际徒步与休息日以记录为准</span></div>
+      <p class="record-stats">已记录三日 · 76 km · 累计爬升 2,600 m · 已知花费 170.5€+</p>
+    </section>
+    <section id="route" class="film-section">
+      <div class="film-eyebrow">01 · THE WAY</div>
+      <h2 class="film-title">法国之路</h2>
+      <p class="film-lead">从 Saint-Jean-Pied-de-Port 出发，向 Santiago de Compostela 前行。选择已记录的路段，打开当天的手记。</p>
+      <div class="route-panel">
+        <div class="route-toolbar">
+          <label for="route-select">查看路线</label>
+          <select id="route-select"><option value="all">全程示意</option><option value="day-1">12/21 · Day 1</option><option value="day-2">12/22 · Day 2</option><option value="day-3">12/23 · Day 3</option></select>
+          <button type="button" id="route-open" hidden>阅读当日旅记 →</button>
+        </div>
+        <div id="route-visual" class="route-visual" aria-live="polite"></div>
+        <div id="map-zoom" class="map-zoom" hidden>
+          <button type="button" data-zoom="out" aria-label="缩小轨迹">−</button>
+          <button type="button" data-zoom="reset">重置</button>
+          <button type="button" data-zoom="in" aria-label="放大轨迹">+</button>
+          <span>拖动查看轨迹</span>
+        </div>
+        <p id="route-note" class="route-note">示意路线，仅表示地点顺序，非 GPS 轨迹。终点为计划目的地。</p>
+        <div class="route-stops">
+          <button type="button" data-route-day="day-1">01 · 庇里牛斯山</button>
+          <button type="button" data-route-day="day-2">02 · 宽恕山</button>
+          <button type="button" data-route-day="day-3">03 · Lorca · Estella</button>
+        </div>
+        <details class="route-tools">
+          <summary>导入与导出轨迹</summary>
+          <p>支持 GPX 或 GeoJSON。预览仅在本次页面中显示。共享保存需要管理员授权。</p>
+          <div class="tool-fields">
+            <label>关联日期<select id="import-day"><option value="all">全程</option><option value="day-1">Day 1</option><option value="day-2">Day 2</option><option value="day-3">Day 3</option></select></label>
+            <label>轨迹文件<input id="route-file" type="file" accept=".gpx,.geojson,.json"></label>
+            <label>管理员令牌<input id="route-token" type="password" autocomplete="off" placeholder="仅共享保存时需要"></label>
+          </div>
+          <div class="tool-actions"><button id="route-save" type="button" disabled>保存到共享服务</button><button id="route-export" type="button" disabled>导出 GeoJSON</button></div>
+          <p id="route-status" role="status"></p>
+        </details>
+      </div>
+    </section>
+    <section id="seasons" class="film-section">
+      <div class="film-eyebrow">02 · CHAPTERS</div>
+      <h2 class="film-title">岁末与新年</h2>
+      <p class="film-lead">冬至、圣诞、岁末与新年。日期记录旅程的时间跨度，实际行走以每天的手记为准。</p>
+      <div class="chapter-list" id="chapter-list"></div>
+    </section>
+
+    <section id="journal-controls" class="journey-index" aria-labelledby="journey-title">
+      <div class="journey-heading">
+        <div><div class="journey-kicker">Camino journal · 12/21 – 12/23</div>
+          <h2 id="journey-title">每日旅程</h2>
+          <p>三天的冬季路途。選擇一天，閱讀完整路線、時間紀錄與花費。</p>
+        </div>
+      </div>
+      <div class="journey-grid">
+        <a class="journey-card" data-day="day1" href="#day-1">
+          <span class="journey-image"><img src="assets/day1.jpg" alt="Day 1 每日手繪插畫" loading="eager" decoding="async"></span>
+          <span class="journey-card-body">
+            <span class="journey-date">DAY 1 · 12/21</span>
+            <span class="journey-route">Saint-Jean-Pied-de-Port → Burguete / Pamplona</span><span class="journey-distance">30 km · +1,500 m</span>
+            <span class="journey-summary">風雪中的庇里牛斯山，與雨夜裡伸出援手的陌生人。</span>
+            <span class="journey-action">閱讀當天旅記 <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="journey-card" data-day="day2" href="#day-2">
+          <span class="journey-image"><img src="assets/day2.jpg" alt="Day 2 每日手繪插畫" loading="lazy" decoding="async"></span>
+          <span class="journey-card-body">
+            <span class="journey-date">DAY 2 · 12/22</span>
+            <span class="journey-route">Pamplona → Puente la Reina</span><span class="journey-distance">24 km · +600 m</span>
+            <span class="journey-summary">穿越寬恕山，在陽光、冰雹與庇護所的燈光間前行。</span>
+            <span class="journey-action">閱讀當天旅記 <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+        <a class="journey-card" data-day="day3" href="#day-3">
+          <span class="journey-image"><img src="assets/day3.jpg" alt="Day 3 每日手繪插畫" loading="lazy" decoding="async"></span>
+          <span class="journey-card-body">
+            <span class="journey-date">DAY 3 · 12/23</span>
+            <span class="journey-route">Puente la Reina → Lorca → Estella</span><span class="journey-distance">22 km · +500 m</span>
+            <span class="journey-summary">從清晨的煎蛋到修道院的夜晚，記下路上的 Buen Camino。</span>
+            <span class="journey-action">閱讀當天旅記 <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
       </div>
     </section>
 
@@ -303,6 +307,7 @@
     <!-- DAY 1 · 12/21 (嚴格順序：1.每日圖 → 2.天氣&線路地圖 → 3.具體細節與花費) -->
     <!-- ===================================================================== -->
     <section id="day-1" class="day-section mb-24 scroll-mt-24">
+      <button type="button" class="journey-back">← 返回每日旅程</button>
       <!-- 日期標題 -->
       <div class="journal-card rounded-3xl p-5 sm:p-6 mb-6 border-l-8 border-l-slateRain reveal">
         <div>
@@ -325,7 +330,7 @@
           </div>
           <div class="relative w-full aspect-[3/4] max-w-2xl mx-auto rounded-2xl overflow-hidden bg-parchmentDark gallery-img-wrap">
             <img
-              src="assets/day1.jpg"
+              loading="lazy" decoding="async" src="assets/day1.jpg"
               alt="Day 1 12/21 吉卜力風格手繪插畫"
               class="w-full h-full object-cover transition-transform duration-500"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -376,7 +381,7 @@
           </div>
           <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-parchmentDark gallery-img-wrap mb-3">
             <img
-              src="assets/route_day1.jpeg"
+              loading="lazy" decoding="async" src="assets/route_day1.jpeg"
               alt="Camino Francés 吉卜力風格手繪路線地圖"
               class="w-full h-full object-cover transition-transform duration-500"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -535,6 +540,7 @@
     <!-- DAY 2 · 12/22 (嚴格順序：1.每日圖 → 2.天氣&線路地圖 → 3.具體細節與花費) -->
     <!-- ===================================================================== -->
     <section id="day-2" class="day-section mb-20 scroll-mt-24">
+      <button type="button" class="journey-back">← 返回每日旅程</button>
       <!-- 日期標題 -->
       <div class="journal-card rounded-3xl p-5 sm:p-6 mb-6 border-l-8 border-l-amberShell reveal">
         <div>
@@ -557,7 +563,7 @@
           </div>
           <div class="relative w-full aspect-[3/4] max-w-2xl mx-auto rounded-2xl overflow-hidden bg-parchmentDark gallery-img-wrap">
             <img
-              src="assets/day2.jpg"
+              loading="lazy" decoding="async" src="assets/day2.jpg"
               alt="Day 2 12/22 吉卜力風格手繪插畫"
               class="w-full h-full object-cover transition-transform duration-500"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -607,7 +613,7 @@
           </div>
           <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-parchmentDark gallery-img-wrap mb-3">
             <img
-              src="assets/route_day2.jpeg"
+              loading="lazy" decoding="async" src="assets/route_day2.jpeg"
               alt="Camino Francés 吉卜力風格手繪路線地圖"
               class="w-full h-full object-cover transition-transform duration-500"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -744,6 +750,7 @@
     <!-- DAY 3 · 12/23 (嚴格順序：1.每日圖 → 2.天氣&線路地圖 → 3.具體細節與花費) -->
     <!-- ===================================================================== -->
     <section id="day-3" class="day-section mb-20 scroll-mt-24">
+      <button type="button" class="journey-back">← 返回每日旅程</button>
       <!-- 日期標題 -->
       <div class="journal-card rounded-3xl p-5 sm:p-6 mb-6 border-l-8 border-l-sage reveal">
         <div>
@@ -766,7 +773,7 @@
           </div>
           <div class="relative w-full aspect-[3/4] max-w-2xl mx-auto rounded-2xl overflow-hidden bg-parchmentDark gallery-img-wrap">
             <img
-              src="assets/day3.jpg"
+              loading="lazy" decoding="async" src="assets/day3.jpg"
               alt="Day 3 12/23 吉卜力風格手繪插畫"
               class="w-full h-full object-cover transition-transform duration-500"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -816,7 +823,7 @@
           </div>
           <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-parchmentDark gallery-img-wrap mb-3">
             <img
-              src="assets/route_day3.jpg"
+              loading="lazy" decoding="async" src="assets/route_day3.jpg"
               alt="Day 3 (12/23) Puente la Reina 至 Estella 路線圖"
               class="w-full h-full object-cover transition-transform duration-500"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -991,26 +998,133 @@
       </div>
     </section>
 
+    <details class="photo-archive">
+      <summary>旅途照片集 · 18 張</summary>
+      <p>保留原始照片，點選查看完整影像。</p>
+      <div class="photo-grid">
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_357_90.jpg" data-title="旅途照片 01"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_357_90.jpg" alt="旅途照片 01" loading="lazy" decoding="async"></button>
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_358_90.jpg" data-title="旅途照片 02"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_358_90.jpg" alt="旅途照片 02" loading="lazy" decoding="async"></button>
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_359_90.jpg" data-title="旅途照片 03"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_359_90.jpg" alt="旅途照片 03" loading="lazy" decoding="async"></button>
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_360_90.jpg" data-title="旅途照片 04"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_360_90.jpg" alt="旅途照片 04" loading="lazy" decoding="async"></button>
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_362_90.jpg" data-title="旅途照片 05"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_362_90.jpg" alt="旅途照片 05" loading="lazy" decoding="async"></button>
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_363_90.jpg" data-title="旅途照片 06"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_363_90.jpg" alt="旅途照片 06" loading="lazy" decoding="async"></button>
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_364_90.jpg" data-title="旅途照片 07"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_364_90.jpg" alt="旅途照片 07" loading="lazy" decoding="async"></button>
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_365_90.jpg" data-title="旅途照片 08"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_365_90.jpg" alt="旅途照片 08" loading="lazy" decoding="async"></button>
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_366_90.jpg" data-title="旅途照片 09"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224115407_366_90.jpg" alt="旅途照片 09" loading="lazy" decoding="async"></button>
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224152632_386_90.jpg" data-title="旅途照片 10"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224152632_386_90.jpg" alt="旅途照片 10" loading="lazy" decoding="async"></button>
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224153216_389_90.jpg" data-title="旅途照片 11"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224153216_389_90.jpg" alt="旅途照片 11" loading="lazy" decoding="async"></button>
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224213057_399_90.jpg" data-title="旅途照片 12"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224213057_399_90.jpg" alt="旅途照片 12" loading="lazy" decoding="async"></button>
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224213256_400_90.jpg" data-title="旅途照片 13"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261224213256_400_90.jpg" alt="旅途照片 13" loading="lazy" decoding="async"></button>
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261225144113_407_90.jpg" data-title="旅途照片 14"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261225144113_407_90.jpg" alt="旅途照片 14" loading="lazy" decoding="async"></button>
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261225144227_408_90.jpg" data-title="旅途照片 15"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261225144227_408_90.jpg" alt="旅途照片 15" loading="lazy" decoding="async"></button>
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261225144230_409_90.jpg" data-title="旅途照片 16"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261225144230_409_90.jpg" alt="旅途照片 16" loading="lazy" decoding="async"></button>
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261225144232_410_90.jpg" data-title="旅途照片 17"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261225144232_410_90.jpg" alt="旅途照片 17" loading="lazy" decoding="async"></button>
+        <button type="button" class="archive-photo" data-src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261225145504_414_90.jpg" data-title="旅途照片 18"><img src="photo/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20261225145504_414_90.jpg" alt="旅途照片 18" loading="lazy" decoding="async"></button>
+      </div>
+    </details>
+    <section id="reflections" class="film-section">
+      <div class="film-eyebrow">04 · NOTES ALONG THE WAY</div>
+      <h2 class="film-title">路上的思考</h2>
+      <p class="film-lead">留一点空白，给一路上值得思考的问题。以下为网站编辑寄语，供旅途中的人和陪伴者阅读。</p>
+      <div class="reflection-grid">
+        <article><small>01 · 重新出发</small><h3>勇气</h3><p>走过半生，什么仍值得你带着好奇心重新开始？</p></article>
+        <article><small>02 · 安静</small><h3>听见自己</h3><p>当脚步慢下来，哪些平日忽略的声音会重新出现？</p></article>
+        <article><small>03 · 独行</small><h3>孤独与自由</h3><p>独自走过一段路，也可以为自己留出自由选择的空间。</p></article>
+        <article><small>04 · 取舍</small><h3>坚持与放下</h3><p>有些东西值得一路背负，有些可以在途中轻轻放下。</p></article>
+        <article><small>05 · 半生</small><h3>人生的下半场</h3><p>回望已经走过的路，下一段旅程想用怎样的步伐前行？</p></article>
+        <article><small>06 · 回望</small><h3>与过去和解</h3><p>让曾经的经历成为路的一部分，给未解的问题一些时间。</p></article>
+        <article><small>07 · 前方</small><h3>期待未来</h3><p>新的一年，愿你仍有想去的地方，也有从容停下来的余地。</p></article>
+        <article><small>08 · 相遇</small><h3>感恩与珍惜</h3><p>路上的一声问候、一顿热饭，都值得好好记住。</p></article>
+      </div>
+    </section>
+    <section id="wishes" class="film-section wishes-section">
+      <div class="film-eyebrow">05 · LETTERS FROM FRIENDS</div>
+      <h2 class="film-title">一个人的朝圣，<br>一群人的陪伴。</h2>
+      <p class="film-lead">我们不一定能陪你走过每一公里，但可以在远方，为你加油、为你点赞。</p>
+      <div class="wish-layout">
+        <form id="wish-form" class="wish-form">
+          <h3>写一张明信片</h3>
+          <label>姓名或昵称<input name="name" maxlength="40" required placeholder="你的名字"></label>
+          <label>寄语主题<select name="topic"><option>一路祝福</option><option>人生感悟</option><option>为坚持点赞，为人生喝彩</option><option>新年寄语</option></select></label>
+          <label>祝福与感悟<textarea name="text" maxlength="1200" rows="5" required placeholder="写下想对行者说的话"></textarea></label>
+          <label>添加图片（可选，2MB 以内）<input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <label class="honeypot" aria-hidden="true">网站<input name="website" tabindex="-1" autocomplete="off"></label>
+          <button type="submit">寄出祝福 <span aria-hidden="true">→</span></button>
+          <p id="wish-status" role="status"></p>
+        </form>
+        <div class="wish-feed">
+          <div class="feed-heading"><h3>朋友的来信</h3><span>按时间展示 · 精选优先</span></div>
+          <div id="wish-list" aria-live="polite"><p>正在读取来信…</p></div>
+        </div>
+      </div>
+      <details class="route-tools admin-tools">
+        <summary>纪念册管理与备份</summary>
+        <p>管理员可精选来信、导出或合并恢复共享数据。令牌可从服务器的 data/admin-token.txt 读取。</p>
+        <div class="tool-fields"><label>管理员令牌<input id="admin-token" type="password" autocomplete="off"></label>
+          <label>备份 JSON<input id="admin-file" type="file" accept=".json,application/json"></label></div>
+        <div class="tool-actions"><button id="admin-export" type="button">导出共享数据</button><button id="admin-import" type="button">合并备份</button><button id="admin-backup" type="button">创建服务器备份</button></div>
+        <p id="admin-status" role="status"></p>
+        <div class="photo-assignment">
+          <h3>关联每日照片</h3>
+          <p>核对照片后选择所属日期。保存只更新关联，原始照片会保留。</p>
+          <label>日期 <select id="photo-day"><option value="day-1">Day 1 · 12/21</option><option value="day-2">Day 2 · 12/22</option><option value="day-3">Day 3 · 12/23</option></select></label>
+          <div id="photo-choices" class="photo-choices"></div>
+          <div class="tool-actions"><button type="button" id="photo-save">保存照片关联</button></div>
+        </div>
+        <div class="photo-assignment">
+          <h3>填写后续旅记</h3>
+          <p>根据真实记录填写。休息日和交通日可单独标记，未知数值留空。</p>
+          <form id="entry-form" class="entry-form">
+            <div class="tool-fields">
+              <label>日期<select id="entry-date" required></select></label>
+              <label>日程类型<select id="entry-kind"><option>徒步</option><option>休息</option><option>交通</option></select></label>
+            </div>
+            <label>当天标题<input id="entry-title" maxlength="150" required></label>
+            <div class="tool-fields">
+              <label>起点<input id="entry-start" maxlength="150"></label>
+              <label>终点<input id="entry-end" maxlength="150"></label>
+            </div>
+            <div class="tool-fields">
+              <label>距离 km<input id="entry-distance" type="number" min="0" max="100000" step="any"></label>
+              <label>爬升 m<input id="entry-climb" type="number" min="0" max="100000" step="any"></label>
+              <label>行走分钟<input id="entry-minutes" type="number" min="0" max="100000" step="any"></label>
+            </div>
+            <label>当天故事<textarea id="entry-story" rows="6" maxlength="12000" required></textarea></label>
+            <label>真实感悟（可选）<textarea id="entry-reflection" rows="3" maxlength="1200"></textarea></label>
+            <div class="tool-actions"><button type="submit">保存旅记</button></div>
+          </form>
+        </div>
+      </details>
+    </section>
+    <section id="ending" class="film-section ending-section">
+      <div class="film-eyebrow">EPILOGUE · 旅程终章</div>
+      <h2>抵达，不是结束。</h2>
+      <div class="ending-copy">
+        <p>从冬日出发，穿越圣诞与新年。他走过山川、村庄、道路，也走过自己的内心。</p>
+        <p>或许有些问题有了答案，或许有些答案还需要时间。但这段旅程已经成为人生的一部分。</p>
+        <p>你并不是一个人在路上。<br>谢谢你让我们见证这段旅程。</p>
+      </div>
+      <div class="ending-sign">BUEN CAMINO <span>！一路有你。</span></div>
+      <p class="ending-note">抵达日期与终点照片待真实记录补充。</p>
+    </section>
+
   </main>
 
   <!-- Footer -->
   <footer class="bg-parchmentDark/60 border-t border-ink/10 py-12 px-4 text-center">
     <div class="max-w-xl mx-auto">
       <div class="text-3xl mb-3 animate-float">🐚</div>
-      <blockquote class="font-serif italic text-ink text-base sm:text-lg leading-relaxed mb-4">
-        「Camino 路標很清楚，基本沒看手機導航。跟熊野古道不相上下，果然同為世界遺產朝聖之路。」
-      </blockquote>
       <h3 class="font-serif text-2xl font-bold text-sage tracking-wide mb-2">Buen Camino!</h3>
       <p class="text-inkLight text-sm leading-relaxed mb-4">
         願每位走在冬季朝聖之路上的旅人，都能在風雨過後遇見寬恕山的陽光。
       </p>
-      <div class="text-xs text-inkLight/70">Kelvin 的朝聖之路 · Camino Francés (12/21 – 12/23)</div>
+      
       <div id="visit-stats" class="text-xs text-inkLight/60 mt-2">👣 訪問統計讀取中…</div>
     </div>
   </footer>
 
   <!-- 全螢幕圖片燈箱 Modal -->
-  <div id="lightbox-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-ink/85 backdrop-blur-sm p-4 sm:p-6" onclick="closeLightbox()">
+  <div id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-[100] hidden items-center justify-center bg-ink/85 backdrop-blur-sm p-4 sm:p-6" onclick="closeLightbox()">
     <div class="relative max-w-5xl w-full max-h-[92vh] bg-parchment rounded-2xl p-3 sm:p-4 shadow-2xl border border-amberShell/30 flex flex-col" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between gap-4 pb-3 border-b border-ink/10">
         <div>
@@ -1034,127 +1148,6 @@
 
   <!-- 互動腳本 -->
   <script>
-    function filterDays(mode) {
-      const day1 = document.getElementById('day-1');
-      const day2 = document.getElementById('day-2');
-      const day3 = document.getElementById('day-3');
-      const btnAll = document.getElementById('btn-all');
-      const btnDay1 = document.getElementById('btn-day1');
-      const btnDay2 = document.getElementById('btn-day2');
-      const btnDay3 = document.getElementById('btn-day3');
-
-      [btnAll, btnDay1, btnDay2, btnDay3].forEach(btn => {
-        btn.className = 'w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium transition-all text-inkLight hover:bg-parchmentDark';
-      });
-
-      if (mode === 'all') {
-        day1.style.display = 'block';
-        day2.style.display = 'block';
-        day3.style.display = 'block';
-        btnAll.className = 'w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium transition-all bg-ink text-parchment shadow-sm';
-      } else if (mode === 'day1') {
-        day1.style.display = 'block';
-        day2.style.display = 'none';
-        day3.style.display = 'none';
-        btnDay1.className = 'w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium transition-all bg-slateRain text-white shadow-sm';
-      } else if (mode === 'day2') {
-        day1.style.display = 'none';
-        day2.style.display = 'block';
-        day3.style.display = 'none';
-        btnDay2.className = 'w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium transition-all bg-amberShell text-white shadow-sm';
-      } else if (mode === 'day3') {
-        day1.style.display = 'none';
-        day2.style.display = 'none';
-        day3.style.display = 'block';
-        btnDay3.className = 'w-full sm:w-auto px-5 py-2.5 rounded-xl text-sm font-medium transition-all bg-sage text-white shadow-sm';
-      }
-      checkReveal();
-    }
-
-    function checkReveal() {
-      const reveals = document.querySelectorAll('.reveal');
-      const windowHeight = window.innerHeight;
-      reveals.forEach(el => {
-        const elementTop = el.getBoundingClientRect().top;
-        if (elementTop < windowHeight - 50) {
-          el.classList.add('active');
-        }
-      });
-    }
-
-    window.addEventListener('scroll', checkReveal);
-    window.addEventListener('load', checkReveal);
-
-    let lastClickedImg = null;
-    document.addEventListener('click', (e) => {
-      if (e.target && e.target.tagName === 'IMG') lastClickedImg = e.target;
-    });
-
-    function openLightbox(src, title, caption) {
-      const modal = document.getElementById('lightbox-modal');
-      const img = document.getElementById('lightbox-img');
-      const fallback = document.getElementById('lightbox-fallback');
-      if (title === undefined && lastClickedImg) {
-        title = lastClickedImg.alt || '';
-        const fig = lastClickedImg.closest('figure');
-        if (caption === undefined && fig) {
-          const fc = fig.querySelector('figcaption');
-          caption = fc ? fc.textContent : '';
-        }
-      }
-      document.getElementById('lightbox-title').textContent = title || '';
-      document.getElementById('lightbox-caption').textContent = caption || '';
-      fallback.style.display = 'none';
-      img.style.display = 'block';
-      img.src = src;
-      img.alt = title;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeLightbox() {
-      const modal = document.getElementById('lightbox-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
-    });
-
-    // 旅程進度條
-    (function () {
-      const trackWrap = document.getElementById('trackWrap');
-      const progressLabel = document.getElementById('progressLabel');
-      if (!trackWrap || !progressLabel) return;
-      const nodes = [...trackWrap.querySelectorAll('.pnode')];
-
-      function setProgress(dayKey) {
-        const idx = nodes.findIndex((n) => n.dataset.day === String(dayKey));
-        if (idx === -1) return;
-        const percent = (idx / (nodes.length - 1)) * 100;
-        trackWrap.style.setProperty('--progress', percent + '%');
-        progressLabel.textContent = '旅程進度：' + nodes[idx].dataset.label;
-        nodes.forEach((node, i) => {
-          node.classList.toggle('done', i < idx);
-          node.classList.toggle('active', i === idx);
-        });
-      }
-
-      nodes.forEach((node) => {
-        node.addEventListener('click', () => {
-          setProgress(node.dataset.day);
-          filterDays('all');
-          const target = document.getElementById(node.dataset.day);
-          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-      });
-
-      setProgress('day-3');
-    })();
-
     // 訪問統計（本地 file:// 開啟時 fetch 會失敗，靜默忽略）
     (async () => {
       const el = document.getElementById('visit-stats');
@@ -1178,5 +1171,7 @@
       }
     })();
   </script>
+  <script src="journey.js"></script>
+  <script src="product.js"></script>
 </body>
 </html>

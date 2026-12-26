@@ -2,10 +2,11 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const journalApi = require('./journal-api');
 
 const PORT = process.env.PORT || 3000;
 const ROOT = __dirname;
-const DATA_DIR = path.join(ROOT, 'data');
+const DATA_DIR = process.env.CAMINO_DATA_DIR ? path.resolve(process.env.CAMINO_DATA_DIR) : path.join(ROOT, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'visits.json');
 
 function today() {
@@ -44,10 +45,20 @@ const MIME = {
 };
 
 function serveStatic(res, urlPath) {
-  let rel = decodeURIComponent(urlPath.split('?')[0]);
+  let rel;
+  try {
+    rel = decodeURIComponent(urlPath.split('?')[0]);
+  } catch (e) {
+    res.writeHead(400); res.end('Bad Request'); return;
+  }
   if (rel === '/' || rel === '') rel = '/index.html';
   const filePath = path.normalize(path.join(ROOT, rel));
-  if (!filePath.startsWith(ROOT)) {
+  const relative = path.relative(ROOT, filePath);
+  const parts = relative.split(/[\\/]/);
+  const allowed = ['index.html','journey.css','journey.js','product.css','product.js','tailwind.css'].includes(relative.toLowerCase()) ||
+    (['assets','photo'].includes(parts[0].toLowerCase()) && /\.(jpe?g|png|webp|gif|svg|ico)$/i.test(relative));
+  if (relative.startsWith('..') || path.isAbsolute(relative) ||
+      parts.some(part => part.startsWith('.')) || !allowed) {
     res.writeHead(403); res.end('Forbidden'); return;
   }
   fs.readFile(filePath, (err, buf) => {
@@ -56,7 +67,12 @@ function serveStatic(res, urlPath) {
       res.end('Not Found');
       return;
     }
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(filePath).toLowerCase()] || 'application/octet-stream' });
+    const ext = path.extname(filePath).toLowerCase();
+    const headers = { 'Content-Type': MIME[ext] || 'application/octet-stream' };
+    if (['.jpg', '.jpeg', '.png', '.webp', '.gif', '.svg'].includes(ext)) {
+      headers['Cache-Control'] = 'public, max-age=3600';
+    }
+    res.writeHead(200, headers);
     res.end(buf);
   });
 }
@@ -69,6 +85,10 @@ function readBody(req, cb) {
 
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
+  if (url.startsWith('/api/journal/')) {
+    journalApi.handle(req, res);
+    return;
+  }
 
   if (url === '/api/visit' && req.method === 'POST') {
     readBody(req, (body) => {
@@ -108,6 +128,6 @@ const server = http.createServer((req, res) => {
   serveStatic(res, req.url);
 });
 
-server.listen(PORT, '0.0.0.0', () => {
+server.listen(PORT, process.env.HOST || '127.0.0.1', () => {
   console.log('camino journal listening on port ' + PORT);
 });
