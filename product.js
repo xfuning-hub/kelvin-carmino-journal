@@ -58,6 +58,16 @@
   });
   const select = $('route-select'), visual = $('route-visual'), note = $('route-note');
   const shared = new Map(), preview = new Map(), entries = new Map();
+  // Published editorial entry. Saved administrator edits take precedence.
+  const dec24 = {
+    day:'date-12-24', kind:'徒步', title:'Estella → Los Arcos · 平安夜的 Logroño',
+    start:'Estella（Stella）', end:'Los Arcos → Logroño（巴士）',
+    distance:null, climb:null, minutes:null,
+    summary:'穿过阳光下的绿色丘陵，搭上差点错过的巴士，在洛格罗尼奥度过平安夜。',
+    story:'收拾好廚房，東西歸位，不想給 Sister 留下不好的印象。早上 7:45 準時出發。正想去一家 Albergue 蓋章，遇到先前來自斯洛維尼亞的兩位帥哥，自拍合影，互道珍重。\n\n走著走著，有人喊我「Camino」。一位在三樓陽台的老太太比手畫腳，告訴我走錯了路。我揮手道謝，真是好人。日出太美，我竟沒仔細看路標。\n\n大太陽下翻過一座又一座丘陵，綠草芬芳。在寬闊的平原上，一輛車停在路上，三個穿橙色衣服的人帶著一整拖車的狗。他們一直在我身邊兜圈子，荒無人煙，我開始警惕，想起《權力遊戲》裡的拉姆斯·波頓。後來看見另外三輛車和一群穿橙衣的人，地上躺著一頭鹿。心想，用不著這麼多人對付我吧……然後一聲槍響。\n\n下午 2:00 到了 Los Arcos，果然又是空城。我在 Hotel Monaco 喝咖啡，等 2:52 的巴士。Google Maps 說車站在酒店對面，我 2:30 就過去等。眼看還有兩分鐘，咖啡店老闆突然跑出來，指著他身旁的候車亭。巴士離站不到 50 米！問了一聲「Logrono?」得到肯定答覆，車票 3.8 歐。差點就要再等五個小時。上車第一件事，訂酒店。\n\nLogroño 老城擠滿歡度聖誕的人潮。我穿著黃色羽絨服，覺得自己這個唯一的亞洲人格外孤單。晚上住 Sercotel Murrieta，48 歐含早餐。外帶雞肉炒飯 13.9 歐，還挺好吃。先把這個節日的困境給過了！\n\n晚上 11:00 睡不著，去老城區照相。原以為平安夜會人山人海，原來大家都回家了。傍晚扶老攜幼的人們，大概只是到教堂周圍拍照、感受氣氛。年輕人三五成群，擁抱朋友、在酒吧喝酒，打扮入時。拍了幾張夜景準備回去，路上還有些人群。有人比了個幫我拍照的手勢，我大聲回「Merry Christmas！」他笑一笑，也揮揮手離開。',
+    reflection:'可能我還沒放下心防。其實人們都很和善，也樂於助人。'
+  };
+  entries.set(dec24.day, dec24);
   let zoom=1, center=[410,115], drag=null, mapHeight=230;
   function applyView(){
     const svg=visual.querySelector('svg');if(!svg||$('map-zoom').hidden)return;
@@ -196,6 +206,16 @@
   });
 
   function drawScheme(key) {
+    if(key==='date-12-24') {
+      visual.innerHTML='<div class="day-route-diagram" aria-label="12月24日路线顺序示意">'+
+        '<div class="diagram-stop"><small>出发</small><strong>Estella</strong></div>'+
+        '<div class="diagram-leg walk"><span>步行 →</span></div>'+
+        '<div class="diagram-stop"><small>午后抵达</small><strong>Los Arcos</strong></div>'+
+        '<div class="diagram-leg ride"><span>巴士 →</span></div>'+
+        '<div class="diagram-stop"><small>平安夜</small><strong>Logroño</strong></div></div>';
+      note.textContent='地点顺序示意。Estella 至 Los Arcos 步行，随后乘巴士前往 Logroño；非 GPS 轨迹。';
+      atlasSupplementUpdate('',false);return;
+    }
     const ids=atlasDays[key]||[];
     if(!ids.length){visual.innerHTML='';atlasSupplementUpdate(key,false);note.textContent='此日期尚无路线记录。';return;}
     mapHeight=400;
@@ -470,12 +490,12 @@
       const files=photoLinks.filter(l=>l.day===key).map(l=>l.file);
       const card=make('a',undefined,'journey-card dynamic-card');card.href='#entry-'+key;
       const frame=make('span',undefined,'journey-image');
-      if(files.length){const img=make('img');img.src=photoSrc(files[0]);img.alt=entry.title;img.loading='lazy';frame.append(img);}
+      if(files.length || key===dec24.day){const img=make('img');img.src=files.length?photoSrc(files[0]):'assets/day4.svg';img.alt=files.length?entry.title:'冬日丘陵与平安夜街道示意插画';img.loading='lazy';frame.append(img);}
       else frame.append(make('span','照片待关联','image-placeholder'));
       const body=make('span',undefined,'journey-card-body');
       body.append(make('span',date+' · '+entry.kind,'journey-date'),make('span',entry.title,'journey-route'));
       if(entry.distance!==null)body.append(make('span',entry.distance+' km','journey-distance'));
-      body.append(make('span',[entry.start,entry.end].filter(Boolean).join(' → '),'journey-summary'),make('span','阅读当天旅记 →','journey-action'));
+      body.append(make('span',entry.story===dec24.story?dec24.summary:[entry.start,entry.end].filter(Boolean).join(' → '),'journey-summary'),make('span','阅读当天旅记 →','journey-action'));
       card.append(frame,body);
       card.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();showEntry(key);});
       grid.append(card);
@@ -484,6 +504,13 @@
       const heading=make('h2',entry.title,'film-title');heading.tabIndex=-1;
       section.append(back,make('div',date+' · '+entry.kind,'film-eyebrow'),heading);
       section.append(make('p',[entry.start,entry.end].filter(Boolean).join(' → '),'film-lead'));
+      if(key===dec24.day){
+        const figure=make('figure',undefined,'entry-illustration');
+        const button=make('button');button.type='button';button.setAttribute('aria-label','放大 12月24日示意插画');
+        const img=make('img');img.src='assets/day4.svg';img.alt='黄色羽绒服朝圣者走过绿色丘陵，下方为平安夜街道';img.loading='lazy';img.decoding='async';
+        button.append(img);button.addEventListener('click',()=>window.openLightbox(img.src,'12/24 · 冬日丘陵与平安夜','原创旅记示意插画，非现场照片。'));
+        figure.append(button,make('figcaption','旅记示意插画 · 冬日丘陵与平安夜'));section.append(figure);
+      }
       const metrics=[];
       if(entry.distance!==null)metrics.push(entry.distance+' km');
       if(entry.climb!==null)metrics.push('爬升 '+entry.climb+' m');
@@ -526,13 +553,13 @@
   }
   async function loadEntries() {
     try{
-      const rows=await request('entries');entries.clear();
+      const rows=await request('entries');entries.clear();entries.set(dec24.day,dec24);
       rows.forEach(e=>{entries.set(e.day,e);schematic[e.day]=[e.start,e.end].filter(Boolean);
         dayLabels[e.day]=e.day.slice(5).replace('-', '/')+' · '+e.kind;ensureOption(e.day);
         [...select.options].filter(o=>o.value===e.day).forEach(o=>{o.textContent=dayLabels[e.day];});
       });
       renderEntries();fillEntry();
-    }catch{/* Existing entries remain available in the original HTML. */}
+    }catch{/* Published entries remain available without the service. */}
   }
   $('entry-date').addEventListener('change',fillEntry);
   $('entry-form').addEventListener('submit',async e=>{
@@ -543,6 +570,10 @@
     try{await request('admin/entry','POST',entry,$('admin-token').value);$('admin-status').textContent='旅记已保存，原记录已备份。';await loadEntries();}
     catch(error){$('admin-status').textContent=error.message;}
   });
+  dayLabels[dec24.day]='12/24 · Day 4';
+  ensureOption(dec24.day);
+  schematic[dec24.day]=[dec24.start,dec24.end];
+  renderEntries();fillEntry();
   loadEntries();
   loadPhotos();
   renderWishes();

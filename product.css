@@ -111,6 +111,17 @@ main { padding-top:0; }
 .dynamic-entry { max-width:56rem; margin:1.5rem auto; }
 .dynamic-entry h3 { margin:1.4rem 0 .5rem; font:700 1.3rem/1.5 'Noto Serif TC',Georgia,serif; color:var(--olive); }
 .entry-story { white-space:pre-wrap; overflow-wrap:anywhere; color:var(--muted); line-height:1.9; }
+.entry-illustration { margin:1.5rem auto; max-width:42rem; padding:.8rem; background:#fff9ed; border:1px solid var(--line); border-radius:1rem; }
+.entry-illustration button { display:block; width:100%; cursor:zoom-in; }
+.entry-illustration img { display:block; width:100%; height:auto; border-radius:.5rem; }
+.entry-illustration figcaption { padding:.6rem .2rem .1rem; color:var(--muted); font-size:.78rem; }
+.day-route-diagram { display:flex; align-items:center; justify-content:center; gap:.65rem; padding:clamp(1rem,4vw,2.5rem); background:#eee4d1; border-radius:.75rem; }
+.diagram-stop { display:flex; flex-direction:column; gap:.3rem; text-align:center; color:var(--olive); }
+.diagram-stop small,.diagram-leg span { font-size:.72rem; color:var(--muted); }
+.diagram-stop strong { font:700 clamp(.85rem,2vw,1.2rem)/1.4 Georgia,serif; }
+.diagram-leg { min-width:2.5rem; max-width:7rem; flex:1; text-align:center; border-bottom:2px solid var(--olive); padding-bottom:.35rem; }
+.diagram-leg.ride { border-bottom:2px dashed var(--wine); }
+@media(max-width:480px) { .day-route-diagram { gap:.3rem; padding:.8rem .4rem; } .diagram-leg { min-width:1.9rem; } }
 .lightbox-controls { display:flex; align-items:center; justify-content:center; gap:1rem; padding-top:.65rem; color:var(--muted); font-size:.8rem; }
 .lightbox-controls[hidden],#route-open[hidden] { display:none !important; }
 .lightbox-controls button { border:1px solid var(--line); border-radius:999px; background:#fff9ed; padding:.45rem .8rem; color:var(--olive); cursor:pointer; }
