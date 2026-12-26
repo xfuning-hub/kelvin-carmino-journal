@@ -11,3 +11,10 @@
 地标为原创 SVG 示意插画。使用 `python tools/draw-landmarks.py assets` 可重新生成。
 
 地标参考 [Saint-Jean-Pied-de-Port](https://www.en-pays-basque.fr/en/territory-and-destination/saint-jean-pied-de-port-and-its-valleys/saint-jean-pied-de-port/)、[Roncesvalles](https://www.spain.info/en/places-of-interest/royal-collegiate-church-of-roncesvalles/)、[Burguete](https://www.visitaltanavarra.com/en/where-to-go/pyrenees/burguete/auritz-burguete)、[Pamplona](https://www.catedraldepamplona.com/en/el-museo/estancias/01-fachada/)、[Alto del Perdón 与 Puente la Reina](https://www.visitnavarra.es/es/camino-santiago-frances)、[Lorca](https://turismotierraestella.com/poblaciones/lorca/)、[Estella](https://visittierraestella.es/es/descubre/cultura/patrimonio-y-monumentos/iglesia-de-san-pedro-de-la-rua)、[Santiago](https://www.santiagoturismo.com/videoguias/fachada-de-la-catedral)。
+
+
+## 全程旅行手記示意圖
+
+`assets/camino-journey-illustrated.svg` 為原創水彩風格示意，由 `python tools/draw-journey-overview.py assets/camino-journey-illustrated.svg` 重新生成。
+
+圖中城鎮依旅記與西班牙文化部的[法國之路概覽](https://www.cultura.gob.es/consejo-jacobeo/camino-de-santiago/camino-frances/recorrido.html)排列。圖像為敘事示意，地標與山川經藝術化處理，不表示精確地理位置或 GPS 軌跡。已記錄的步行與巴士分開標示，Logroño 之後為計劃路線。

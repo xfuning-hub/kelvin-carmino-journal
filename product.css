@@ -251,6 +251,22 @@ button.atlas-place-card:hover,button.atlas-place-card:focus-visible { border-col
 
 .atlas-map .atlas-leaders path { fill:none; stroke:#796e56; stroke-width:1; pointer-events:none; }
 
+.journey-overview { margin:1.5rem 0; padding:clamp(.7rem,2vw,1.4rem); background:#f8efdc; border:1px solid var(--line); border-radius:1rem; box-shadow:0 8px 22px -16px #493c2d66; }
+.overview-heading { display:flex; align-items:baseline; flex-wrap:wrap; gap:.35rem 1rem; margin:0 0 .7rem; color:var(--olive); }
+.overview-heading span { font:700 .66rem/1.5 Georgia,serif; letter-spacing:.16em; color:var(--muted); }
+.overview-heading strong { font:700 1.2rem/1.4 'Noto Serif TC',Georgia,serif; }
+.overview-art { display:block; width:100%; cursor:zoom-in; border-radius:.45rem; overflow:hidden; }
+.overview-art img { display:block; width:100%; height:auto; }
+.journey-overview figcaption { margin-top:.75rem; color:var(--muted); font-size:.8rem; line-height:1.65; }
+.overview-legend { display:flex; flex-wrap:wrap; gap:.5rem 1.2rem; color:var(--olive); font-weight:600; }
+.overview-legend span { display:inline-flex; align-items:center; gap:.4rem; }
+.overview-legend i { width:1.8rem; border-top:2px dashed #455c3e; }
+.overview-legend .ride { border-color:#a5653f; border-top-style:dotted; }
+.overview-legend .planned { border-color:#777d57; border-top-style:dashed; }
+.journey-overview figcaption p { margin:.45rem 0 0; }
+.overview-stations { margin-top:.5rem; }
+.overview-stations summary { cursor:pointer; color:var(--olive); font-weight:600; }
+
 /* Keep the original landscape legible and preserve its framing on phones. */
 .film-hero { min-height:min(72vh, 720px); min-height:min(72svh, 720px); }
 .hero-landscape { object-position:center 62%; }
