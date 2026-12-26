@@ -203,7 +203,14 @@
     let response;
     try { response=await fetch(api+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body)}); }
     catch { throw Error('无法连接网站服务。请双击启动网站.cmd 后重试，已填写的内容会保留。'); }
-    const data=await response.json(); if(!response.ok)throw Error(data.error||'请求失败');return data;
+    const raw=await response.text();
+    let data;
+    try { data=raw ? JSON.parse(raw) : null; } catch {}
+    if (!data || typeof data !== 'object') {
+      throw Error('网站留言接口暂时不可用，请稍后重试。已填写的内容会保留。');
+    }
+    if(!response.ok)throw Error(data.error||'请求失败，请稍后重试');
+    return data;
   }
   $('route-save').addEventListener('click',async()=>{
     const key=select.value, geo=preview.get(key);
@@ -259,7 +266,7 @@
   });
   $('admin-token').addEventListener('change',renderWishes);
   $('admin-export').addEventListener('click',async()=>{try{const data=await request('admin/export','GET',undefined,$('admin-token').value);download('winter-camino-backup.json',data);$('admin-status').textContent='备份已导出，请妥善保管其中的留言与图片。';}catch(error){$('admin-status').textContent=error.message;}});
-  $('admin-backup').addEventListener('click',async()=>{try{await request('admin/backup','POST',{},$('admin-token').value);$('admin-status').textContent='服务器备份已创建。';}catch(error){$('admin-status').textContent=error.message;}});
+  $('admin-backup').addEventListener('click',async()=>{try{const result=await request('admin/backup','POST',{},$('admin-token').value);if(result.version===1)download('winter-camino-backup.json',result);$('admin-status').textContent=result.version===1?'备份已下载。':'服务器备份已创建。';}catch(error){$('admin-status').textContent=error.message;}});
   $('admin-import').addEventListener('click',async()=>{
     try{const file=$('admin-file').files[0];if(!file||file.size>20*1024*1024)throw Error('请选择 20MB 以内的备份 JSON');
       await request('admin/import','POST',JSON.parse(await file.text()),$('admin-token').value);

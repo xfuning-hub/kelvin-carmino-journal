@@ -1,0 +1,15 @@
+// Copy public assets only. Never publish the local data directory or admin token.
+const fs=require('node:fs'), path=require('node:path');
+const root=__dirname, out=path.join(root,'pages-public');
+fs.mkdirSync(out,{recursive:true});
+const publicFiles=['index.html','journey.css','journey.js','product.css','product.js','tailwind.css'];
+for(const file of publicFiles)fs.copyFileSync(path.join(root,file),path.join(out,file));
+for(const dir of ['assets','photo']){
+  const dest=path.join(out,dir);fs.mkdirSync(dest,{recursive:true});
+  for(const entry of fs.readdirSync(path.join(root,dir),{withFileTypes:true})){
+    if(entry.isFile() && /\.(jpe?g|png|webp|gif|svg|ico)$/i.test(entry.name))
+      fs.copyFileSync(path.join(root,dir,entry.name),path.join(dest,entry.name));
+  }
+}
+fs.writeFileSync(path.join(out,'_headers'),'/product.js\n  Cache-Control: no-cache\n');
+console.log('Public files prepared in pages-public/');

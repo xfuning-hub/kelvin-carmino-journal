@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS messages (
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, text TEXT NOT NULL,
+  topic TEXT NOT NULL, created TEXT NOT NULL, featured INTEGER NOT NULL DEFAULT 0,
+  media_type TEXT, media TEXT
+);
+CREATE TABLE IF NOT EXISTS likes (
+  message_id TEXT NOT NULL, visitor TEXT NOT NULL, PRIMARY KEY(message_id, visitor)
+);
+CREATE TABLE IF NOT EXISTS media_chunks (
+  message_id TEXT NOT NULL, part INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY(message_id,part)
+);
+CREATE TABLE IF NOT EXISTS routes (day TEXT PRIMARY KEY, geojson TEXT NOT NULL, updated TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS photo_links (day TEXT NOT NULL, file TEXT NOT NULL, PRIMARY KEY(day,file));
+CREATE TABLE IF NOT EXISTS entries (day TEXT PRIMARY KEY, content TEXT NOT NULL, updated TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS attempts (address TEXT NOT NULL, at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS attempts_at ON attempts(address,at);
