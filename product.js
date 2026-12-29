@@ -685,9 +685,12 @@
       if(files.length || key===dec24.day || key===dec26.day){const img=make('img');img.src=key===dec26.day?'assets/day6.jpeg':key===dec24.day?'assets/day4.jpeg':photoSrc(files[0]);img.alt=key===dec24.day?'12月24日旅記插畫':entry.title;img.loading='lazy';frame.append(img);}
       else frame.append(make('span','照片待关联','image-placeholder'));
       const body=make('span',undefined,'journey-card-body');
-      body.append(make('span',date+' · '+entry.kind,'journey-date'),make('span',entry.title,'journey-route'));
+      const dayNumber=dates.indexOf(date)+1;
+      card.dataset.day='day'+dayNumber;
+      const routeTitle=entry.title;
+      body.append(make('span','DAY '+dayNumber+' · '+date,'journey-date'),make('span',routeTitle,'journey-route'));
       if(entry.distance!==null)body.append(make('span',entry.distance+' km','journey-distance'));
-      body.append(make('span',entry.story===dec26.story?dec26.summary:entry.story===dec24.story?dec24.summary:[entry.start,entry.end].filter(Boolean).join(' → '),'journey-summary'),make('span','阅读当天旅记 →','journey-action'));
+      body.append(make('span',entry.story===dec26.story?dec26.summary:entry.story===dec24.story?dec24.summary:[entry.start,entry.end].filter(Boolean).join(' → '),'journey-summary'),make('span','閱讀當天旅記 →','journey-action'));
       card.append(frame,body);
       card.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();showEntry(key);});
       grid.append(card);
