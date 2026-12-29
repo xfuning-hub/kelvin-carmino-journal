@@ -251,7 +251,7 @@
     svg+='<g class="atlas-labels"></g></svg>';
     visual.innerHTML=svg;
     atlasSupplementUpdate(key,true);
-    note.textContent='地形底图上的地点连线仅作顺序示意，非实测 GPS 轨迹。第一天 Burguete 至 Pamplona 为搭车。';
+    note.textContent=(key==='all'?'此地形底图覆盖前段至 Estella；后续站点见上方全程示意图。':'')+'地形底图上的地点连线仅作顺序示意，非实测 GPS 轨迹。第一天 Burguete 至 Pamplona 为搭车。';
     atlasOverlay();
   }
   function drawAtlasGeo(geo) {

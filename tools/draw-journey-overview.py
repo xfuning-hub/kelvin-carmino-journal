@@ -14,7 +14,7 @@ def label(x,y,s,size=15,fill='#493d2e',anchor='middle',style=''):
 
 add('''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
 <title id="title">Camino Francés · illustrated journey overview</title>
-<desc id="desc">A schematic watercolor-style panorama. Recorded travel runs from Saint-Jean-Pied-de-Port to Logroño, with bus transfers shown in ochre. The onward route through Burgos, León and Sarria to Santiago is planned. This is not a GPS track.</desc>
+<desc id="desc">A schematic watercolor-style panorama. Recorded stages include Nájera to Grañón. The Logroño to Nájera section awaits its journal. Bus transfers are ochre and the onward route is planned. This is not a GPS track.</desc>
 <defs>
  <linearGradient id="paper" x2=".2" y2="1"><stop stop-color="#faf0d9"/><stop offset=".55" stop-color="#eee1c4"/><stop offset="1" stop-color="#e3d1ad"/></linearGradient>
  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9aafb0"/><stop offset=".47" stop-color="#d7d6b7"/><stop offset="1" stop-color="#f1d7a3"/></linearGradient>
@@ -94,9 +94,12 @@ for i in range(65):
 stops=[
  ('Santiago',105,375,'santiago',1.05,105,470,'PLANNED END'),
  ('Sarria',245,348,'house',1.05,245,470,''),
- ('León',425,360,'leon',.88,425,470,''),
- ('Burgos',600,348,'burgos',.95,600,470,''),
- ('Logroño',762,387,'bridge',1.0,762,470,''),
+ ('León',350,360,'leon',.88,350,470,''),
+ ('Burgos',450,348,'burgos',.95,450,470,''),
+ ('Grañón',550,375,'church',.7,550,490,'DAY 6'),
+ ('Santo Domingo',620,360,'cathedral',.67,620,216,''),
+ ('Nájera',695,378,'bridge',.8,700,470,''),
+ ('Logroño',780,387,'bridge',1.0,790,500,''),
  ('Los Arcos',866,365,'church',.75,860,205,''),
  ('Estella',940,346,'church',.8,910,151,''),
  ('Pamplona',1018,322,'cathedral',.72,1021,205,''),
@@ -105,10 +108,13 @@ for name,x,y,icon,sc,lx,ly,sub in stops:
     target=ly-17 if ly>y else ly+10
     path(f'M{x} {y}Q{x} {(y+target)/2:.1f} {lx} {target}',stroke='#766749',width=1,extra='opacity=".75"')
 # Route strokes use a light underlay for contrast. Planned line is deliberately subdued.
-planned='M105 375Q163 367 245 348T425 360T600 348Q683 344 762 387'
+planned='M105 375Q163 367 245 348T350 360Q400 340 450 348Q501 350 550 375'
 walk='M1100 279Q1073 290 1058 303 M1018 322Q984 335 940 346T866 365'
 rides='M1058 303Q1038 316 1018 322 M866 365Q821 370 762 387'
-for d,col,dash in [(planned,'#777d57','7 7'),(walk,'#455c3e','5 4'),(rides,'#a5653f','3 5')]:
+rides=rides.replace('762 387','780 387')
+unrecorded='M780 387Q739 382 695 378'
+day6='M695 378Q657 359 620 360T550 375'
+for d,col,dash in [(planned,'#777d57','7 7'),(unrecorded,'#8b8370','2 6'),(walk+' '+day6,'#455c3e','5 4'),(rides,'#a5653f','3 5')]:
     path(d,stroke='#eee1b9',width=6,extra='stroke-linecap="round" opacity=".8"')
     path(d,stroke=col,width=2.8,extra=f'stroke-dasharray="{dash}" stroke-linecap="round"')
 # Nearby village clusters add depth without obscuring the route.
@@ -129,7 +135,7 @@ add('<g transform="translate(54 143)" stroke="#766347" stroke-width="1.2"><circl
 label(54,120,'N',11,'#5b5039',style='font-family="Georgia,serif" font-weight="bold"')
 add('</g><rect x="23" y="96" width="1154" height="432" rx="8" fill="none" stroke="#a48c63" stroke-width="1.3"/>')
 # Legend is part of the illustration and survives enlargement.
-for x,col,dash,text in [(165,'#455c3e','5 4','Recorded walk'),(450,'#a5653f','3 5','Bus transfer'),(735,'#777d57','7 7','Planned route')]:
+for x,col,dash,text in [(95,'#455c3e','5 4','Recorded walk'),(365,'#a5653f','3 5','Bus transfer'),(635,'#8b8370','2 6','Journal pending'),(905,'#777d57','7 7','Planned route')]:
     path(f'M{x} 554h43',stroke=col,width=3,extra=f'stroke-dasharray="{dash}" stroke-linecap="round"')
     label(x+54,559,text,14,'#584b36','start','font-family="Georgia,serif"')
 label(600,581,'SCHEMATIC  ·  NOT A GPS TRACK',9,'#756345',style='font-family="Georgia,serif" letter-spacing="1.8"')
