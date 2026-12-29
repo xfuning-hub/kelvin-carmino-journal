@@ -667,6 +667,10 @@
   }
 
   function renderEntries() {
+    const day5Route=document.querySelector('[data-route-day="date-12-25"]');
+    if(day5Route && entries.has('date-12-25')){
+      day5Route.disabled=false;day5Route.textContent='05 · Day 5';day5Route.removeAttribute('title');
+    }
     document.querySelectorAll('.dynamic-entry,.dynamic-card').forEach(el=>el.remove());
     const grid=document.querySelector('.journey-grid');
     dates.slice(3).forEach(date=>{

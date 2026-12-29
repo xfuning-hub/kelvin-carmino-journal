@@ -286,3 +286,4 @@ button.atlas-place-card:hover,button.atlas-place-card:focus-visible { border-col
 
 .day-placeholder { cursor: default; }
 .day-placeholder:hover { transform: none; box-shadow: 0 8px 20px -10px rgba(44,34,30,.22); }
+.route-stops button:disabled { opacity:.55; cursor:default; background:#f8f1e2; }
