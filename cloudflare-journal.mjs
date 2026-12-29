@@ -52,7 +52,7 @@ async function authorized(request, secret) {
   const signature=await crypto.subtle.sign('HMAC',key,enc.encode(secret));
   return crypto.subtle.verify('HMAC',key,signature,enc.encode(given));
 }
-const files = ["day1-1.jpg", "day1-2.jpg", "day1-3.jpg", "day1-4.jpg", "day1-5.jpg", "day1-6.jpg", "day1-7.jpg", "day1-8.jpg", "day1-9.jpg", "day2-1.jpg", "day2-2.jpg", "day3-1.jpg", "day3-2.jpg", "day3-3.jpg", "day3-4.jpg", "day3-5.jpg", "day3-6.jpg", "day3-7.jpg", "day4-1.jpg"];
+const files = ["day1-1.jpg", "day1-2.jpg", "day1-3.jpg", "day1-4.jpg", "day1-5.jpg", "day1-6.jpg", "day1-7.jpg", "day1-8.jpg", "day1-9.jpg", "day2-1.jpg", "day2-2.jpg", "day3-1.jpg", "day3-2.jpg", "day3-3.jpg", "day3-4.jpg", "day3-5.jpg", "day3-6.jpg", "day3-7.jpg", "day4-1.jpg", "day5-1.jpg", "day6-1.jpg", "day6-2.jpg", "day6-3.jpg", "day6-4.jpg", "day6-5.jpg"];
 const fileSet=new Set(files);
 const chunksOf = value => value ? value.match(/.{1,500000}/g) || [] : [];
 const photoOK=(day,file)=> (entryDay(day)||/^day-[123]$/.test(day||'')) && fileSet.has(file);
