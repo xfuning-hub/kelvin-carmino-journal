@@ -678,6 +678,16 @@
         if(entry){replacement.type='button';replacement.addEventListener('click',()=>showEntry(key));}
         marker.replaceWith(replacement);
       }
+      if(!entry && key==='date-12-25'){
+        const placeholder=make('div',undefined,'journey-card dynamic-card day-placeholder');
+        placeholder.setAttribute('aria-label','Day 5 · 12/25 · 旅記待補');
+        const frame=make('span',undefined,'journey-image');
+        frame.append(make('span','旅記待補','image-placeholder'));
+        const body=make('span',undefined,'journey-card-body');
+        body.append(make('span','DAY 5 · 12/25','journey-date'),
+          make('span','暫無旅記','journey-route'));
+        placeholder.append(frame,body);grid.append(placeholder);
+      }
       if(!entry)return;
       const files=photoLinks.filter(l=>l.day===key).map(l=>l.file);
       const card=make('a',undefined,'journey-card dynamic-card');card.href='#entry-'+key;

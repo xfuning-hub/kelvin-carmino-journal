@@ -283,3 +283,6 @@ button.atlas-place-card:hover,button.atlas-place-card:focus-visible { border-col
   .hero-content h1 { text-shadow:none; }
   .hero-coordinate { position:static; padding:0 1.5rem 1.25rem; }
 }
+
+.day-placeholder { cursor: default; }
+.day-placeholder:hover { transform: none; box-shadow: 0 8px 20px -10px rgba(44,34,30,.22); }
