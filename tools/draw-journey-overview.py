@@ -14,7 +14,7 @@ def label(x,y,s,size=15,fill='#493d2e',anchor='middle',style=''):
 
 add('''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
 <title id="title">Camino Francés · illustrated journey overview</title>
-<desc id="desc">A schematic watercolor-style panorama. Recorded stages include Nájera to Grañón. The Logroño to Nájera section awaits its journal. Bus transfers are ochre and the onward route is planned. This is not a GPS track.</desc>
+<desc id="desc">A schematic watercolor-style panorama. Day 7 walks from Grañón to Villafranca and rides to Burgos. Logroño to Nájera awaits its journal. This is not a GPS track.</desc>
 <defs>
  <linearGradient id="paper" x2=".2" y2="1"><stop stop-color="#faf0d9"/><stop offset=".55" stop-color="#eee1c4"/><stop offset="1" stop-color="#e3d1ad"/></linearGradient>
  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9aafb0"/><stop offset=".47" stop-color="#d7d6b7"/><stop offset="1" stop-color="#f1d7a3"/></linearGradient>
@@ -42,7 +42,7 @@ add('''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox
 for x,y,sx,sy in [(20,20,1,1),(1180,20,-1,1),(20,580,1,-1),(1180,580,-1,-1)]:
     add(f'<g transform="translate({x} {y}) scale({sx} {sy})" stroke="#9c875e" stroke-width="1.2" fill="none"><path d="M0 30Q0 0 30 0M3 20Q6 8 20 3M6 11q7 0 5-6M0 38q6-4 8-10M38 0q-4 6-10 8"/></g>')
 label(600,44,'CAMINO FRANCÉS',31,'#493925',style='font-family="Georgia,serif" font-weight="bold" letter-spacing="4"')
-label(600,68,'WINTER JOURNAL  ·  THROUGH DAY 6  ·  12/26',14,'#75664b',style='font-family="Georgia,serif" font-weight="bold" letter-spacing="2"')
+label(600,68,'WINTER JOURNAL  ·  THROUGH DAY 7  ·  12/27',14,'#75664b',style='font-family="Georgia,serif" font-weight="bold" letter-spacing="2"')
 path('M380 79H820',stroke='#b39a68',width=1)
 add('<g clip-path="url(#scene)"><rect x="23" y="96" width="1154" height="432" fill="url(#sky)"/>')
 add('<circle cx="258" cy="181" r="67" fill="url(#sun)"/><circle cx="258" cy="181" r="19" fill="#f5dd9e" opacity=".8"/>')
@@ -96,6 +96,7 @@ stops=[
  ('Sarria',245,348,'house',1.05,245,470,''),
  ('León',350,360,'leon',.88,350,470,''),
  ('Burgos',450,348,'burgos',.95,450,470,''),
+ ('Villafranca',500,362,'house',.65,500,218,''),
  ('Grañón',550,375,'church',.7,550,490,'DAY 6'),
  ('Santo Domingo',620,360,'cathedral',.67,620,216,''),
  ('Nájera',695,378,'bridge',.8,700,460,'DAY 6 START'),
@@ -108,13 +109,14 @@ for name,x,y,icon,sc,lx,ly,sub in stops:
     target=ly-17 if ly>y else ly+10
     path(f'M{x} {y}Q{x} {(y+target)/2:.1f} {lx} {target}',stroke='#766749',width=1,extra='opacity=".75"')
 # Route strokes use a light underlay for contrast. Planned line is deliberately subdued.
-planned='M105 375Q163 367 245 348T350 360Q400 340 450 348Q501 350 550 375'
+planned='M105 375Q163 367 245 348T350 360Q400 340 450 348'
 walk='M1100 279Q1073 290 1058 303 M1018 322Q984 335 940 346T866 365'
 rides='M1058 303Q1038 316 1018 322 M866 365Q821 370 762 387'
-rides=rides.replace('762 387','780 387')
+rides=rides.replace('762 387','780 387')+' M500 362Q476 352 450 348'
 unrecorded='M780 387Q739 382 695 378'
 day6='M695 378Q657 359 620 360T550 375'
-for d,col,dash in [(planned,'#777d57','7 7'),(unrecorded,'#8b8370','2 6'),(walk+' '+day6,'#455c3e','5 4'),(rides,'#a5653f','3 5')]:
+day7='M550 375Q525 365 500 362'
+for d,col,dash in [(planned,'#777d57','7 7'),(unrecorded,'#8b8370','2 6'),(walk+' '+day6+' '+day7,'#455c3e','5 4'),(rides,'#a5653f','3 5')]:
     path(d,stroke='#eee1b9',width=6,extra='stroke-linecap="round" opacity=".8"')
     path(d,stroke=col,width=2.8,extra=f'stroke-dasharray="{dash}" stroke-linecap="round"')
 # Nearby village clusters add depth without obscuring the route.
@@ -123,7 +125,7 @@ for name,x,y,icon,sc,lx,ly,sub in stops:
         for dx in [-25,25]:
             add(f'<use href="#house" transform="translate({x+dx} {y-3}) scale({sc*.62:.2f})"/>')
     add(f'<use href="#{icon}" transform="translate({x} {y-4}) scale({sc})"/>')
-    add(f'<circle cx="{x}" cy="{y}" r="4.5" fill="{("#777d57" if x<762 else "#455c3e")}" stroke="#f5e7c6" stroke-width="1.7"/>')
+    add(f'<circle cx="{x}" cy="{y}" r="4.5" fill="{("#777d57" if x<450 else "#455c3e")}" stroke="#f5e7c6" stroke-width="1.7"/>')
 for name,x,y,icon,sc,lx,ly,sub in stops:
     # Backed labels stay readable on both the painted sky and hills.
     w=max(55,len(name)*8.3+16)
@@ -135,7 +137,7 @@ add('<g transform="translate(54 143)" stroke="#766347" stroke-width="1.2"><circl
 label(54,120,'N',11,'#5b5039',style='font-family="Georgia,serif" font-weight="bold"')
 add('</g><rect x="23" y="96" width="1154" height="432" rx="8" fill="none" stroke="#a48c63" stroke-width="1.3"/>')
 # Legend is part of the illustration and survives enlargement.
-for x,col,dash,text in [(95,'#455c3e','5 4','Recorded walk'),(365,'#a5653f','3 5','Bus transfer'),(635,'#8b8370','2 6','Journal pending'),(905,'#777d57','7 7','Planned route')]:
+for x,col,dash,text in [(95,'#455c3e','5 4','Recorded walk'),(365,'#a5653f','3 5','Ride transfer'),(635,'#8b8370','2 6','Journal pending'),(905,'#777d57','7 7','Planned route')]:
     path(f'M{x} 554h43',stroke=col,width=3,extra=f'stroke-dasharray="{dash}" stroke-linecap="round"')
     label(x+54,559,text,14,'#584b36','start','font-family="Georgia,serif"')
 label(600,581,'SCHEMATIC  ·  NOT A GPS TRACK',9,'#756345',style='font-family="Georgia,serif" letter-spacing="1.8"')
