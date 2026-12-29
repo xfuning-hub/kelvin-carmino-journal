@@ -42,7 +42,7 @@ add('''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox
 for x,y,sx,sy in [(20,20,1,1),(1180,20,-1,1),(20,580,1,-1),(1180,580,-1,-1)]:
     add(f'<g transform="translate({x} {y}) scale({sx} {sy})" stroke="#9c875e" stroke-width="1.2" fill="none"><path d="M0 30Q0 0 30 0M3 20Q6 8 20 3M6 11q7 0 5-6M0 38q6-4 8-10M38 0q-4 6-10 8"/></g>')
 label(600,44,'CAMINO FRANCÉS',31,'#493925',style='font-family="Georgia,serif" font-weight="bold" letter-spacing="4"')
-label(600,68,'WINTER JOURNAL  ·  THE JOURNEY WEST',12,'#75664b',style='font-family="Georgia,serif" letter-spacing="2.5"')
+label(600,68,'WINTER JOURNAL  ·  THROUGH DAY 6  ·  12/26',14,'#75664b',style='font-family="Georgia,serif" font-weight="bold" letter-spacing="2"')
 path('M380 79H820',stroke='#b39a68',width=1)
 add('<g clip-path="url(#scene)"><rect x="23" y="96" width="1154" height="432" fill="url(#sky)"/>')
 add('<circle cx="258" cy="181" r="67" fill="url(#sun)"/><circle cx="258" cy="181" r="19" fill="#f5dd9e" opacity=".8"/>')
@@ -98,7 +98,7 @@ stops=[
  ('Burgos',450,348,'burgos',.95,450,470,''),
  ('Grañón',550,375,'church',.7,550,490,'DAY 6'),
  ('Santo Domingo',620,360,'cathedral',.67,620,216,''),
- ('Nájera',695,378,'bridge',.8,700,470,''),
+ ('Nájera',695,378,'bridge',.8,700,460,'DAY 6 START'),
  ('Logroño',780,387,'bridge',1.0,790,500,''),
  ('Los Arcos',866,365,'church',.75,860,205,''),
  ('Estella',940,346,'church',.8,910,151,''),
