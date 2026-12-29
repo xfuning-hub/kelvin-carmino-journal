@@ -288,3 +288,5 @@ button.atlas-place-card:hover,button.atlas-place-card:focus-visible { border-col
 .day-placeholder:hover { transform: none; box-shadow: 0 8px 20px -10px rgba(44,34,30,.22); }
 .route-stops button:disabled { opacity:.55; cursor:default; background:#f8f1e2; }
 .overview-legend .pending { border-color:#8b8370; border-top-style:dotted; }
+.atlas-map .atlas-pending { stroke:#8b8370; stroke-width:3; stroke-dasharray:2 7; }
+.atlas-key.pending { border-color:#8b8370; border-top-style:dotted; }

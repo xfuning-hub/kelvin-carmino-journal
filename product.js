@@ -124,7 +124,7 @@
     atlasSupplementUpdate('',false);
   }
   const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const atlasPoints = {"sjp": [656.88, 65.76], "pyrenees": [634.97, 136.77], "ronces": [622.78, 165.52], "burguete": [624.46, 170.7], "pamplona": [486.11, 267.71], "perdon": [454.15, 314.11], "puente": [413.78, 347.87], "lorca": [350.71, 358.73], "estella": [322.95, 348.44]};
+  const atlasPoints = {"sjp":[684.65,26.72],"pyrenees":[666.47,85.64],"ronces":[656.35,109.5],"burguete":[657.74,113.8],"pamplona":[542.94,194.29],"perdon":[516.43,232.8],"puente":[482.93,260.81],"lorca":[430.59,269.83],"estella":[407.56,261.28],"losarcos":[352.08,311.55],"logrono":[263.45,358.41],"najera":[162.6,381.11],"santodomingo":[85.84,371.65],"granon":[56.18,368.82]};
   const atlasPlaces = {
     sjp:{name:'Saint-Jean-Pied-de-Port',landmark:'尼夫河石桥与山城',day:'day-1'},
     pyrenees:{name:'庇里牛斯山',landmark:'雪山山脊',day:'day-1'},
@@ -135,13 +135,20 @@
     puente:{name:'Puente la Reina',landmark:'罗曼式石桥',day:'day-3'},
     lorca:{name:'Lorca',landmark:'San Salvador 教堂',day:'day-3'},
     estella:{name:'Estella',landmark:'San Pedro de la Rúa 教堂',day:'day-3'},
+    losarcos:{name:'Los Arcos',landmark:'Santa María 教堂',day:'date-12-24'},
+    logrono:{name:'Logroño',landmark:'埃布罗河石桥',day:'date-12-24'},
+    najera:{name:'Nájera',landmark:'红岩与 Santa María 修道院',day:'date-12-26'},
+    santodomingo:{name:'Santo Domingo',landmark:'主教座堂',day:'date-12-26'},
+    granon:{name:'Grañón',landmark:'教堂旁的朝圣庇护所',day:'date-12-26'},
     santiago:{name:'Santiago de Compostela',landmark:'主教座堂 · 计划终点'}
   };
   const atlasDays = {
-    all:['sjp','pyrenees','ronces','burguete','pamplona','perdon','puente','lorca','estella'],
+    all:['sjp','pyrenees','ronces','burguete','pamplona','perdon','puente','lorca','estella','losarcos','logrono','najera','santodomingo','granon'],
     'day-1':['sjp','pyrenees','ronces','burguete','pamplona'],
     'day-2':['pamplona','perdon','puente'],
-    'day-3':['puente','lorca','estella']
+    'day-3':['puente','lorca','estella'],
+    'date-12-24':['estella','losarcos','logrono'],
+    'date-12-26':['najera','santodomingo','granon']
   };
 
   const atlasSupplement=document.createElement('div');
@@ -155,8 +162,11 @@
     const [x0,y0,w]=svg.getAttribute('viewBox').split(' ').map(Number);
     const z=820/w, mobile=matchMedia('(max-width:600px)').matches;
     const font=mobile?23:13, pad=mobile?7:6, iw=mobile?50:44, ih=iw*.75, height=ih+pad*2;
+    const priority=['granon','santodomingo','najera','logrono','losarcos'];
+    const rank=id=>priority.includes(id)?priority.indexOf(id):priority.length;
     const spots=atlasLabels.map(p=>({...p,x:(p.x-x0)*z,y:(p.y-y0)*z}))
-      .filter(p=>p.x>=0&&p.x<=820&&p.y>=0&&p.y<=400);
+      .filter(p=>p.x>=0&&p.x<=820&&p.y>=0&&p.y<=400)
+      .sort((a,b)=>rank(a.id)-rank(b.id));
     const occupied=[{x:8,y:8,w:48,h:65},{x:660,y:365,w:155,h:30}];
     const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
     spots.forEach(p=>occupied.push({x:p.x-7,y:p.y-7,w:14,h:14}));
@@ -165,6 +175,9 @@
       const textWidth=[...p.name].reduce((n,c)=>n+(c.charCodeAt(0)>255?font:font*.57),0);
       const width=Math.min(390,textWidth+iw+pad*3);
       const choices=[];
+      const nearY=Math.max(4,Math.min(396-height,p.y-height/2));
+      choices.push({x:p.x+12,y:nearY},{x:p.x-width-12,y:nearY},
+        {x:Math.max(4,Math.min(816-width,p.x-width/2)),y:p.y-height-12});
       for(const gap of [12,32,60,95]) {
         choices.push({x:p.x+gap,y:p.y-height-gap/2},{x:p.x-width-gap,y:p.y-height-gap/2},
           {x:p.x+gap,y:p.y+gap/2},{x:p.x-width-gap,y:p.y+gap/2},
@@ -190,8 +203,8 @@
     });
   }
   function atlasBase() {
-    return '<svg class="atlas-map" viewBox="0 0 820 400" role="group" aria-label="庇里牛斯山与纳瓦拉地形地图">'+
-      '<image href="assets/camino-atlas.svg" width="820" height="400"/>';
+    return '<svg class="atlas-map" viewBox="0 0 820 400" role="group" aria-label="庇里牛斯山、纳瓦拉与里奥哈地形地图">'+
+      '<image href="assets/camino-atlas-day6.svg" width="820" height="400"/>';
   }
   function atlasSupplementUpdate(key,visible) {
     atlasSupplement.hidden=!visible;
@@ -205,12 +218,12 @@
         '<button type="button" class="atlas-place-card" data-atlas-focus="'+id+'" aria-label="在地图定位 '+esc(p.name)+'">'+content+'</button>';
     }).join('');
     atlasSupplement.innerHTML='<div class="atlas-legend"><span><i class="atlas-key walk"></i>地点连线示意</span>'+
-      '<span><i class="atlas-key ride"></i>搭车路段</span><span><i class="atlas-key dot"></i>旅程站点</span></div>'+
+      '<span><i class="atlas-key ride"></i>搭车路段</span><span><i class="atlas-key pending"></i>旅记待补</span><span><i class="atlas-key dot"></i>旅程站点</span></div>'+
       '<div class="atlas-places"><div class="atlas-places-heading"><small>LANDMARKS</small><strong>沿途地标</strong></div>'+
       '<div class="atlas-place-grid">'+cards+'</div></div>'+
-      (key==='all'?'<div class="atlas-locator"><img src="assets/camino-overview.svg" alt="伊比利亚半岛位置图，标出记录区域与圣地亚哥"/>'+
+      (key==='all'?'<div class="atlas-locator"><img src="assets/camino-locator-day6.svg" alt="伊比利亚半岛位置图，标出记录区域与圣地亚哥"/>'+
         '<div><small>CAMINO FRANCÉS · 全程定位</small><strong>计划终点 · Santiago de Compostela</strong>'+
-        '<p>绿色框为已记录区域，赭色点为计划终点。其余路段待记录。</p></div></div>':'')+
+        '<p>绿色框为已记录及待补路段所在区域，赭色点为计划终点。其余路段待记录。</p></div></div>':'')+
       '<details class="atlas-credits"><summary>地图数据与说明</summary><p>地形阴影由 Mapzen Terrain Tiles 高程数据生成。欧洲地形使用欧盟资助的 Copernicus 数据及信息（EU-DEM）。边界与河流来自 Natural Earth。地标为原创示意插画。'+
       ' <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">地形数据</a> · '+
       '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">数据署名</a> · '+
@@ -238,9 +251,12 @@
     const line=(keys,cls)=>'<polyline class="'+cls+'" points="'+keys.map(k=>atlasPoints[k].join(',')).join(' ')+'"/>';
     const walk1=['sjp','pyrenees','ronces'], walk2=['pamplona','perdon','puente'], walk3=['puente','lorca','estella'];
     walk1.push('burguete');
-    const paths=key==='all'?[walk1,walk2,walk3]:key==='day-1'?[walk1]:key==='day-2'?[walk2]:[walk3];
+    const walk4=['estella','losarcos'], walk6=['najera','santodomingo','granon'];
+    const paths=key==='all'?[walk1,walk2,walk3,walk4,walk6]:key==='day-1'?[walk1]:key==='day-2'?[walk2]:key==='day-3'?[walk3]:key==='date-12-24'?[walk4]:[walk6];
     paths.forEach(p=>{svg+=line(p,'atlas-route-halo')+line(p,'atlas-route');});
     if(key==='all'||key==='day-1')svg+=line(['burguete','pamplona'],'atlas-ride');
+    if(key==='all'||key==='date-12-24')svg+=line(['losarcos','logrono'],'atlas-ride');
+    if(key==='all')svg+=line(['logrono','najera'],'atlas-pending');
     for(const id of ids) {
       const p=atlasPlaces[id], [x,y]=atlasPoints[id];
       const day=key==='all'?p.day:key;
@@ -251,15 +267,15 @@
     svg+='<g class="atlas-labels"></g></svg>';
     visual.innerHTML=svg;
     atlasSupplementUpdate(key,true);
-    note.textContent=(key==='all'?'此地形底图覆盖前段至 Estella；后续站点见上方全程示意图。':'')+'地形底图上的地点连线仅作顺序示意，非实测 GPS 轨迹。第一天 Burguete 至 Pamplona 为搭车。';
+    note.textContent='地形图覆盖至 Grañón。地点连线仅作顺序示意，非实测 GPS 轨迹。Day 1、Day 4 的交通用赭色虚线，Day 5 的 Logroño → Nájera 为待补路段。';
     atlasOverlay();
   }
   function drawAtlasGeo(geo) {
     const lines=linesOf(geo);
     const my=lat=>(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2;
-    const top=my(42.93)-(1.95/360)*400/820/2, span=(1.95/360)*400/820;
-    const project=([lon,lat])=>[(lon+2.8)/1.95*820,(my(lat)-top)/span*400];
-    if(lines.flat().some(([lon,lat])=>lon< -2.8||lon>-.85||lat<42||lat>44))return false;
+    const top=my(42.8)-(2.35/360)*400/820/2, span=(2.35/360)*400/820;
+    const project=([lon,lat])=>[(lon+3.2)/2.35*820,(my(lat)-top)/span*400];
+    if(lines.flat().some(([lon,lat])=>lon< -3.2||lon>-.85||lat<42||lat>44))return false;
     const projected=lines.map(l=>l.map(project));
     if(projected.flat().some(([x,y])=>x<0||x>820||y<0||y>400))return false;
     mapHeight=400;atlasLabels=[];
@@ -348,9 +364,9 @@
   visual.addEventListener('click',e=>{
     const imageButton=e.target.closest('[data-route-image]');
     if(imageButton){const image=routeImages[imageButton.dataset.routeImage];if(image)window.openLightbox(image.src,image.title,image.note);return;}
-    const el=e.target.closest('[data-open-route]');if(el)openDay(el.dataset.openRoute);
+    const el=e.target.closest('[data-open-route]');if(el){const key=el.dataset.openRoute;entries.has(key)?showEntry(key):openDay(key);}
   });
-  visual.addEventListener('keydown',e=>{const el=e.target.closest('[data-open-route]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDay(el.dataset.openRoute);}});
+  visual.addEventListener('keydown',e=>{const el=e.target.closest('[data-open-route]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const key=el.dataset.openRoute;entries.has(key)?showEntry(key):openDay(key);}});
   document.querySelectorAll('[data-route-day]').forEach(b=>b.addEventListener('click',()=>{select.value=b.dataset.routeDay;routeMode='illustration';renderRoute();}));
   $('route-open').addEventListener('click',()=>entries.has(select.value)?showEntry(select.value):openDay(select.value));
   function gpxToGeo(text) {
