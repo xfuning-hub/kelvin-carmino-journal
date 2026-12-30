@@ -7,6 +7,7 @@ for(const file of publicFiles)fs.copyFileSync(path.join(root,file),path.join(out
 for(const dir of ['assets','photo']){
   const dest=path.join(out,dir);fs.mkdirSync(dest,{recursive:true});
   for(const entry of fs.readdirSync(path.join(root,dir),{withFileTypes:true})){
+    if(dir==='photo' && ['day2-2.jpg','day4-1.jpg'].includes(entry.name.toLowerCase())) continue;
     if(entry.isFile() && /\.(jpe?g|png|webp|gif|svg|ico)$/i.test(entry.name))
       fs.copyFileSync(path.join(root,dir,entry.name),path.join(dest,entry.name));
   }

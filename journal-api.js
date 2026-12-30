@@ -168,7 +168,7 @@ async function handle(req, res) {
       return send(res, 200, db.prepare('SELECT day,geojson,updated FROM routes').all().map(r => ({ day:r.day, geojson:JSON.parse(r.geojson), updated:r.updated })));
     }
     if (route === 'photo-links' && req.method === 'GET') {
-      const files = fs.readdirSync(path.join(__dirname, 'photo')).filter(f => /\.(jpe?g|png|webp)$/i.test(f)).sort();
+      const files = fs.readdirSync(path.join(__dirname, 'photo')).filter(f => !['day2-2.jpg','day4-1.jpg'].includes(f.toLowerCase())).filter(f => /\.(jpe?g|png|webp)$/i.test(f)).sort();
       return send(res, 200, { links: db.prepare('SELECT day,file FROM photo_links').all(), files });
     }
     if (route === 'entries' && req.method === 'GET') {
@@ -185,7 +185,7 @@ async function handle(req, res) {
       }
       if (route === 'photo-links' && req.method === 'POST') {
         const body = await readJson(req, 16384);
-        const files = new Set(fs.readdirSync(path.join(__dirname, 'photo')));
+        const files = new Set(fs.readdirSync(path.join(__dirname, 'photo')).filter(f => !['day2-2.jpg','day4-1.jpg'].includes(f.toLowerCase())));
         if (!photoDay(body.day) || !Array.isArray(body.files) || body.files.length > 200 ||
           !body.files.every(f => typeof f === 'string' && files.has(f) && /\.(jpe?g|png|webp)$/i.test(f))) return send(res, 400, { error: '照片关联无效' });
         backup();
@@ -233,7 +233,7 @@ async function handle(req, res) {
         if (body.version !== 1 || !Array.isArray(body.messages) || !Array.isArray(body.likes) || !Array.isArray(body.routes) ||
           body.messages.length > 5000 || body.likes.length > 50000 || body.routes.length > 50) return send(res, 400, { error: '备份格式无效' });
         const photoLinks = body.photoLinks || [];
-        const files = new Set(fs.readdirSync(path.join(__dirname, 'photo')));
+        const files = new Set(fs.readdirSync(path.join(__dirname, 'photo')).filter(f => !['day2-2.jpg','day4-1.jpg'].includes(f.toLowerCase())));
         if (!Array.isArray(photoLinks) || photoLinks.length > 5200 ||
           !photoLinks.every(l => photoDay(l.day) && files.has(l.file) && /\.(jpe?g|png|webp)$/i.test(l.file)))
           return send(res, 400, { error: '备份中的照片关联无效或原图缺失' });
