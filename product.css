@@ -295,3 +295,12 @@ button.atlas-place-card:hover,button.atlas-place-card:focus-visible { border-col
 @media (max-width: 600px) {
   .route-toolbar select { max-width: 100%; width: 100%; }
 }
+
+/* Footer source credits and disclosures */
+.footer-resources { margin:1.5rem auto 0; padding-top:1rem; border-top:1px solid #bdae91; color:#635a49; font-size:.8rem; line-height:1.65; }
+.footer-resources a { color:#46583d; text-decoration:underline; text-underline-offset:3px; }
+.footer-resources a:hover { color:#273a24; }
+.footer-resources nav { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem 1.25rem; margin-top:.75rem; }
+.footer-resources details { text-align:left; margin-top:.5rem; }
+.footer-resources summary { cursor:pointer; color:#46583d; font-weight:600; }
+.footer-resources details p { margin:.5rem 0; }

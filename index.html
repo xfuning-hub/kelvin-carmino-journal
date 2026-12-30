@@ -180,7 +180,7 @@
 
       </style>
   <link rel="stylesheet" href="journey.css">
-  <link rel="stylesheet" href="product.css?v=route-names">
+  <link rel="stylesheet" href="product.css?v=footer-sources">
 <style>
   .language-switch { display:flex; align-items:center; gap:3px; flex-shrink:0; }
   .language-switch button { border:1px solid #c6b89e; border-radius:18px; padding:5px 10px; color:#45543c; font-size:12px; cursor:pointer; }
@@ -1161,13 +1161,34 @@ Estella住女修道院，25歐訂的單人床，不確定是Hotel還是Albergue�
     <div class="max-w-xl mx-auto">
       <div class="text-3xl mb-3 animate-float">🐚</div>
       <h3 class="font-serif text-2xl font-bold text-sage tracking-wide mb-2">Buen Camino!</h3>
-      <p class="text-inkLight text-sm leading-relaxed mb-4">
-        願每位走在冬季朝聖之路上的旅人，都能在風雨過後遇見寬恕山的陽光。
-      </p>
-      
+      <p class="text-inkLight text-sm leading-relaxed mb-4">願每位走在冬季朝聖之路上的旅人，都能在風雨過後遇見寬恕山的陽光。</p>
       <div id="visit-stats" class="text-xs text-inkLight/60 mt-2">👣 訪問統計讀取中…</div>
+      <div class="footer-resources">
+        <p>地图与路线 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · 路线数据 <a href="https://github.com/walktalkmeditate/open-pilgrimages/tree/v1.13.0/routes/camino-frances">Open Pilgrimages</a> · 海拔数据 <a href="https://www.opentopodata.org/datasets/eudem/">Copernicus EU-DEM</a></p>
+        <nav aria-label="网站说明">
+          <a href="#footer-about" data-footer-panel>关于本站</a>
+          <a href="#footer-sources" data-footer-panel>数据来源与授权</a>
+          <a href="#footer-privacy" data-footer-panel>隐私政策</a>
+        </nav>
+        <details id="footer-about"><summary>关于本站</summary><p>《冬日朝圣，走向自己》是 Kelvin 的 Camino Francés 冬季旅行手记，记录路上的风景、相遇与思考。</p></details>
+        <details id="footer-sources"><summary>数据来源与授权</summary>
+          <p>地图使用 <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>，数据按 ODbL 许可提供。公开参考路线来自 <a href="https://github.com/walktalkmeditate/open-pilgrimages/tree/v1.13.0/routes/camino-frances">Open Pilgrimages v1.13.0</a>，并非作者的 GPS 轨迹。<a href="camino-frances-data.json">下载路线与采样数据</a>。</p>
+          <p>海拔来自欧盟资助的 Copernicus EU-DEM，经 <a href="https://www.opentopodata.org/datasets/eudem/">Open Topo Data</a> 查询，约每 2 公里采样一次，数值仅供参考。地标与路线插画为艺术示意。</p>
+          <p>地图组件 <a href="leaflet-LICENSE">Leaflet 许可证</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+        </details>
+        <details id="footer-privacy"><summary>隐私政策</summary>
+          <p>提交祝福时，昵称、文字和自愿上传的图片会保存并公开展示。点赞使用访客标识记录。网站使用必要的访客 Cookie，并在本地保存语言偏好和访问统计标识。</p>
+          <p>为限制滥用，提交时会处理 IP 地址的哈希值。网站由 Cloudflare 提供服务，地图瓦片请求也可能向地图服务方传送网络信息。你可以通过浏览器设置清除 Cookie 和本地存储。</p>
+        </details>
+      </div>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll('[data-footer-panel]').forEach(link => link.addEventListener('click', () => {
+      const panel = document.getElementById(link.hash.slice(1));
+      if (panel) panel.open = true;
+    }));
+  </script>
 
   <!-- 全螢幕圖片燈箱 Modal -->
   <div id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" class="fixed inset-0 z-[100] hidden items-center justify-center bg-ink/85 backdrop-blur-sm p-4 sm:p-6" onclick="closeLightbox()">
@@ -1224,6 +1245,6 @@ Estella住女修道院，25歐訂的單人床，不確定是Hotel還是Albergue�
   <script src="map-daily.js?v=geographic-days"></script>
 <script src="product.js?v=route-names"></script>
 <script src="locale-en.js"></script>
-<script src="locale.js?v=reflection-notes"></script>
+<script src="locale.js?v=footer-sources"></script>
 </body>
 </html>
