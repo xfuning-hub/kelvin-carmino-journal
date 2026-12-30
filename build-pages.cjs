@@ -2,7 +2,7 @@
 const fs=require('node:fs'), path=require('node:path');
 const root=__dirname, out=path.join(root,'pages-public');
 fs.mkdirSync(out,{recursive:true});
-const publicFiles=['index.html','journey.css','journey.js','product.css','product.js','tailwind.css'];
+const publicFiles=['index.html','journey.css','journey.js','product.css','product.js','tailwind.css','locale-en.js','locale.js'];
 for(const file of publicFiles)fs.copyFileSync(path.join(root,file),path.join(out,file));
 for(const dir of ['assets','photo']){
   const dest=path.join(out,dir);fs.mkdirSync(dest,{recursive:true});

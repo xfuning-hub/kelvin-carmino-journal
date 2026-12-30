@@ -181,6 +181,13 @@
       </style>
   <link rel="stylesheet" href="journey.css">
   <link rel="stylesheet" href="product.css?v=terrain-day9">
+<style>
+  .language-switch { display:flex; align-items:center; gap:3px; flex-shrink:0; }
+  .language-switch button { border:1px solid #c6b89e; border-radius:18px; padding:5px 10px; color:#45543c; font-size:12px; cursor:pointer; }
+  .language-switch button[aria-pressed="true"] { background:#45543c; color:#fffaf0; }
+  .language-switch button:focus-visible { outline:2px solid #92712f; outline-offset:2px; }
+  @media(max-width:760px) { .film-nav-inner { flex-wrap:wrap; } .language-switch { margin-left:auto; } }
+  </style>
 </head>
 <body class="font-sans antialiased selection:bg-amberShell/30 selection:text-ink">
 
@@ -1220,5 +1227,7 @@ Estella住女修道院，25歐訂的單人床，不確定是Hotel還是Albergue�
   </script>
   <script src="journey.js"></script>
   <script src="product.js?v=terrain-day9"></script>
+<script src="locale-en.js"></script>
+<script src="locale.js"></script>
 </body>
 </html>
