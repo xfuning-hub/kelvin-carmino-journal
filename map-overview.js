@@ -55,10 +55,11 @@
     load().then(data=>{
       if(active!==state||!root.isConnected)return;
       root.innerHTML='<div class="overview-map" aria-label="'+t('title')+'"></div>'+
-        '<div class="overview-profile"><h3 data-word="profile">'+t('profile')+'</h3><p data-word="hint">'+t('hint')+'</p>'+
+        '<div class="overview-profile"><div class="profile-heading"><h3 data-word="profile">'+t('profile')+'</h3><span class="profile-value" aria-live="off"></span></div><p data-word="hint">'+t('hint')+'</p>'+
         '<svg class="profile-chart" viewBox="0 0 800 180" role="img" aria-label="'+t('profile')+'"></svg>'+
-        '<label class="profile-control"><span class="profile-value" aria-live="off"></span>'+
-        '<input type="range" min="0" max="'+(data.profile.length-1)+'" value="0" aria-label="'+t('profile')+'"></label></div>'+
+        '<div class="profile-axis"><label class="profile-control">'+
+        '<input type="range" min="0" max="'+data.profile[data.profile.length-1][0]+'" step="0.1" value="0" aria-label="'+t('profile')+'"></label>'+
+        '<div class="profile-endpoints"><span>Saint-Jean-Pied-de-Port</span><span>Santiago de Compostela</span></div></div></div>'+
         '<div class="overview-landmarks"><h3 data-word="landmarks">'+t('landmarks')+'</h3><div class="overview-place-grid"></div></div>'+
         '<p class="overview-source"><span data-word="source">'+t('source')+'</span> '+
         '<a href="https://github.com/walktalkmeditate/open-pilgrimages/tree/v1.13.0/routes/camino-frances" target="_blank" rel="noopener">Open-pilgrimages</a> · '+
@@ -114,14 +115,18 @@
       const path=prof.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[3]).toFixed(1)).join(' ');
       let gridLines='';
       for(let h=0;h<=maxH;h+=500)gridLines+='<path d="M46 '+y(h)+' H784" class="profile-grid"/><text x="39" y="'+(y(h)+4)+'" text-anchor="end">'+h+'</text>';
-      for(let k=0;k<maxKm;k+=100)gridLines+='<text x="'+x(k)+'" y="166" text-anchor="middle">'+k+'</text>';
+      for(let k=100;k<maxKm-40;k+=100)gridLines+='<text x="'+x(k)+'" y="166" text-anchor="middle">'+k+'</text>';
       chart.innerHTML=gridLines+'<text x="8" y="12">m</text><text x="790" y="166" text-anchor="end">km</text>'+
         '<path d="'+path+' L784 145 L46 145 Z" class="profile-fill"/><path d="'+path+'" class="profile-line"/>'+
         '<g class="profile-cursor"><path/><circle r="4"/></g>';
       const cursorEl=chart.querySelector('.profile-cursor');
-      function show(i){
-        i=Math.max(0,Math.min(prof.length-1,i));range.value=i;
-        const [km,lon,lat,h]=prof[i],cx=x(km),cy=y(h);
+      function show(km){
+        km=Math.max(0,Math.min(maxKm,km));range.value=km;
+        range.style.setProperty('--progress',(km/maxKm*100)+'%');
+        let i=1;while(i<prof.length-1&&prof[i][0]<km)i++;
+        const a=prof[i-1],b=prof[i],f=(km-a[0])/(b[0]-a[0]||1);
+        const lon=a[1]+(b[1]-a[1])*f,lat=a[2]+(b[2]-a[2])*f,h=a[3]+(b[3]-a[3])*f;
+        const cx=x(km),cy=y(h);
         cursorEl.querySelector('path').setAttribute('d','M'+cx+' 19 V145');
         cursorEl.querySelector('circle').setAttribute('cx',cx);cursorEl.querySelector('circle').setAttribute('cy',cy);
         cursor.setLatLng([lat,lon]);value.textContent=km.toFixed(1)+' km · '+Math.round(h)+' m';
@@ -132,8 +137,7 @@
         if(e.pointerType==='touch')return;
         const rect=chart.getBoundingClientRect(),px=(e.clientX-rect.left)/rect.width*800;
         const km=Math.max(0,Math.min(maxKm,(px-46)/738*maxKm));
-        let best=0;for(let i=1;i<prof.length;i++)if(Math.abs(prof[i][0]-km)<Math.abs(prof[best][0]-km))best=i;
-        show(best);
+        show(km);
       });
       chart.addEventListener('click',()=>map.panTo(cursor.getLatLng(),{animate:false}));
       show(0);
