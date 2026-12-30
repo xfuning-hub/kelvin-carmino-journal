@@ -6,6 +6,7 @@
   const attributes = new WeakMap();
   const attrs = ['alt','title','placeholder','aria-label'];
   const chinese = /[\u3400-\u9fff]/;
+  const reflectionTranslations = {"九天的路，遇见了风雪、善意、孤独与牵挂。有些问题还没有答案，就让我们带着它们继续走。":"Nine days on the road brought snow, kindness, solitude and attachment. Some questions remain unanswered. Let us carry them as we walk on.","Day 1 · 风雪中遇见援手":"Day 1 · Help in the snow","狼狈却幸运":"Stranded, yet fortunate","当一切不如意时，你还看得见幸运吗？":"When everything goes wrong, can you still see the good fortune?","Day 5 · 旅伴分享热食":"Day 5 · A shared meal","接受与给予":"Receiving and giving","你更擅长帮助别人，还是接受别人的帮助？":"Are you better at offering help or accepting it?","Day 5 · 不在意朝圣证书":"Day 5 · Beyond the certificate","走过的痕迹":"The traces of the walk","如果没有掌声和证书，你还愿意走这条路吗？":"Would you still walk this path without applause or a certificate?","Day 5 · 老歌与妈妈的叮嘱":"Day 5 · Old songs and Mum’s advice","牵挂与自由":"Attachment and freedom","那些让你放不下的牵挂，也给了你什么？":"What have the attachments you find hard to release given you?","Day 7 · 与 Jin 道别":"Day 7 · Saying goodbye to Jin","相遇与告别":"Meeting and parting","有些相遇很短暂，为什么仍值得珍惜？":"Why are even brief encounters worth cherishing?","Day 4、7 · 节日与独行":"Days 4, 7 · Holidays and solitude","孤独与善意":"Solitude and kindness","当你感到孤独时，是否愿意向陌生人敞开心扉？":"When you feel lonely, are you willing to open your heart to a stranger?","Day 8 · 背着行李独行":"Day 8 · Walking with a heavy pack","一心一步":"One step at a time","当生活负重前行，你能否专注眼前的一步？":"When life feels heavy, can you focus on the step in front of you?","Day 9 · 独自拍照与相遇":"Day 9 · Self-portraits and encounters","重新认识自己":"Rediscovering yourself","独处时，你发现了自己哪些新的可能？":"What new possibilities do you discover about yourself when alone?"};
   const overrides = {
     '冬日朝圣，':'Winter pilgrimage,',
     '走向自己。':'a journey within.',
@@ -42,7 +43,7 @@
     ,'约 20 km':'Approx. 20 km'
     ,'约 10 km':'Approx. 10 km'
   };
-  const translations = {...dictionary, ...overrides};
+  const translations = {...dictionary, ...overrides, ...reflectionTranslations};
   function translate(value) {
     const key = normalize(value);
     if (!chinese.test(key)) return value;
