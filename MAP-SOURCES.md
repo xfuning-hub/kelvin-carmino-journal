@@ -18,3 +18,9 @@
 `assets/camino-journey-illustrated.svg` 為原創水彩風格示意，由 `python tools/draw-journey-overview.py assets/camino-journey-illustrated.svg` 重新生成。
 
 圖中城鎮依旅記與西班牙文化部的[法國之路概覽](https://www.cultura.gob.es/consejo-jacobeo/camino-de-santiago/camino-frances/recorrido.html)排列。圖像為敘事示意，地標與山川經藝術化處理，不表示精確地理位置或 GPS 軌跡。已記錄的步行與巴士分開標示，Logroño 之後為計劃路線。
+
+## 全程地理地图与海拔
+
+全程地图使用 [Open-pilgrimages v1.13.0](https://github.com/walktalkmeditate/open-pilgrimages/tree/v1.13.0/routes/camino-frances) 的主线几何，源自 © OpenStreetMap contributors，按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。可下载站内 `camino-frances-data.json` 获取所用路线与采样数据。主线为公开参考路线，并非作者个人 GPS 记录；冬季封路及实际交通以旅记和当地信息为准。
+
+海拔每约 2 km 采样一次，来自 [Copernicus EU-DEM](https://www.opentopodata.org/datasets/eudem/) 经 Open Topo Data 查询。曲线为地形模型估计，不用于导航。地标位置为近似坐标。底图由浏览器按需请求 [OpenStreetMap](https://www.openstreetmap.org/copyright) 瓦片。地图组件为 Leaflet 1.9.4，许可证见 `leaflet-LICENSE`。

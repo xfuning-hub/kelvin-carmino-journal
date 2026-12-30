@@ -56,7 +56,7 @@ function serveStatic(res, urlPath) {
   const relative = path.relative(ROOT, filePath);
   const parts = relative.split(/[\\/]/);
   if (parts[0].toLowerCase()==='photo' && ['day2-2.jpg','day4-1.jpg'].includes(parts[1]?.toLowerCase())) { res.writeHead(404); res.end(); return; }
-  const allowed = ['index.html','journey.css','journey.js','product.css','product.js','tailwind.css','locale-en.js','locale.js'].includes(relative.toLowerCase()) ||
+  const allowed = ['index.html','journey.css','journey.js','product.css','product.js','tailwind.css','locale-en.js','locale.js','leaflet.js','leaflet.css','leaflet-LICENSE','map-overview.js','map-overview.css','camino-frances-data.json'].includes(relative.toLowerCase()) ||
     (['assets','photo'].includes(parts[0].toLowerCase()) && /\.(jpe?g|png|webp|gif|svg|ico)$/i.test(relative));
   if (relative.startsWith('..') || path.isAbsolute(relative) ||
       parts.some(part => part.startsWith('.')) || !allowed) {

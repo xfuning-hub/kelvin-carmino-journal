@@ -10,6 +10,7 @@
     '冬日朝圣，':'Winter pilgrimage,',
     '走向自己。':'a journey within.',
     '每日旅程':'Daily journeys',
+    '全程地图':'Full route map',
     '法国之路':'Camino Francés',
     '查看路线':'Explore the route',
     '全程示意':'Entire journey',

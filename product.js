@@ -345,6 +345,7 @@
     note.textContent='导入的地理坐标轨迹 · 经纬度投影示意，无底图。请核对轨迹来源与日期。';
   }
   function renderRoute() {
+    if(select.value!=='all' || preview.has('all') || shared.has('all')) window.disposeCaminoOverview?.();
     const key=select.value, geo=preview.get(key)||shared.get(key);
     const canExplore=!!geo||!!atlasDays[key];
     const canSwitch=!!routeImages[key]&&canExplore;
@@ -355,6 +356,13 @@
     zoom=1;mapHeight=230;center=[410,115];visual.classList.remove('map-pannable');
     document.querySelectorAll('[data-route-day]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.routeDay===key)));
     atlasSupplementUpdate('',false);
+    if(key==='all' && !geo && window.renderCaminoOverview){
+      $('map-zoom').hidden=true;
+      $('route-open').hidden=true;
+      atlasSupplementUpdate('',false);
+      window.renderCaminoOverview(visual,note,atlasPlaces);
+      return;
+    }
     if (illustrated) drawIllustratedRoute(key);
     else if (geo) {
       if(!drawAtlasGeo(geo))drawGeo(geo);

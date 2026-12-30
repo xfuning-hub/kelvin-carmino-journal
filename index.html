@@ -188,6 +188,8 @@
   .language-switch button:focus-visible { outline:2px solid #92712f; outline-offset:2px; }
   @media(max-width:760px) { .film-nav-inner { flex-wrap:wrap; } .language-switch { margin-left:auto; } }
   </style>
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="map-overview.css">
 </head>
 <body class="font-sans antialiased selection:bg-amberShell/30 selection:text-ink">
 
@@ -247,7 +249,7 @@
       <div class="route-panel">
         <div class="route-toolbar">
           <label for="route-select">查看路线</label>
-          <select id="route-select"><option value="all">全程示意</option><option value="day-1">12/21 · Day 1</option><option value="day-2">12/22 · Day 2</option><option value="day-3">12/23 · Day 3</option></select>
+          <select id="route-select"><option value="all">全程地图</option><option value="day-1">12/21 · Day 1</option><option value="day-2">12/22 · Day 2</option><option value="day-3">12/23 · Day 3</option></select>
           <button type="button" id="route-open" hidden>阅读当日旅记 →</button>
         </div>
         <div id="route-view-switch" class="route-view-switch" role="group" aria-label="路線顯示方式" hidden>
@@ -1226,7 +1228,9 @@ Estella住女修道院，25歐訂的單人床，不確定是Hotel還是Albergue�
     })();
   </script>
   <script src="journey.js"></script>
-  <script src="product.js?v=terrain-day9"></script>
+  <script src="leaflet.js"></script>
+<script src="map-overview.js"></script>
+<script src="product.js?v=geographic-overview"></script>
 <script src="locale-en.js"></script>
 <script src="locale.js"></script>
 </body>
