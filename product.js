@@ -134,7 +134,7 @@
     'date-12-26':{src:'assets/route_day6.jpeg',title:'Day 6 · 12/26 路線圖',note:'Nájera → Santa Domingo de la Calzada → Grañón 徒步。'},
     'date-12-24':{src:'assets/route_day4.jpeg',title:'Day 4 · 12/24 路線圖',note:'Estella → Los Arcos 徒步，隨後搭巴士至 Logroño。'}
   };
-  let routeMode='illustration';
+  let routeMode='terrain';
   function drawIllustratedRoute(key) {
     const image=routeImages[key];
     visual.innerHTML='<button type="button" class="day-route-image" data-route-image="'+key+'" aria-label="放大 '+image.title+'">'+
@@ -349,11 +349,12 @@
     note.textContent='导入的地理坐标轨迹 · 经纬度投影示意，无底图。请核对轨迹来源与日期。';
   }
   function renderRoute() {
+    window.disposeCaminoDayViewer?.();
     if(select.value!=='all' || preview.has('all') || shared.has('all')) window.disposeCaminoOverview?.();
     const key=select.value, geo=preview.get(key)||shared.get(key);
     const canExplore=!!geo||!!atlasDays[key];
     const canSwitch=!!routeImages[key]&&canExplore;
-    if(!canSwitch)routeMode='illustration';
+    if(!canSwitch)routeMode='terrain';
     const illustrated=!!routeImages[key]&&routeMode==='illustration';
     $('route-view-switch').hidden=!canSwitch;
     document.querySelectorAll('[data-route-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.routeView===routeMode)));
@@ -365,6 +366,15 @@
       $('route-open').hidden=true;
       atlasSupplementUpdate('',false);
       window.renderCaminoOverview(visual,note,atlasPlaces);
+      return;
+    }
+    if(!illustrated && key!=='all' && atlasDays[key] && window.renderCaminoDayViewer){
+      visual.replaceChildren();
+      window.renderCaminoDayViewer(visual,key,geo?linesOf(geo):null);
+      $('map-zoom').hidden=true;
+      $('route-open').hidden=!/^day-[123]$/.test(key) && !entries.has(key);
+      $('route-export').disabled=!preview.size && !shared.size;
+      note.textContent='';
       return;
     }
     if (illustrated) drawIllustratedRoute(key);
@@ -385,8 +395,15 @@
     $('route-open').hidden = !/^day-[123]$/.test(key) && !entries.has(key);
     $('route-export').disabled = !preview.size && !shared.size;
   }
+  const routeOrder=new Map(['all','day-1','day-2','day-3',...dates.slice(3).map(dateKey)].map((key,i)=>[key,i]));
   function ensureOption(key) {
-    if (![...select.options].some(o=>o.value===key)) { const o=make('option',dayLabels[key]||key); o.value=key; select.append(o); }
+    if (![...select.options].some(o=>o.value===key)) {
+      const o=make('option',dayLabels[key]||key);o.value=key;select.append(o);
+    }
+    const selected=select.value;
+    [...select.options].sort((a,b)=>(routeOrder.get(a.value)??Infinity)-(routeOrder.get(b.value)??Infinity))
+      .forEach(o=>select.append(o));
+    select.value=selected;
   }
   async function loadRoutes() {
     try {
@@ -395,7 +412,7 @@
       renderRoute();
     } catch { renderRoute(); }
   }
-  select.addEventListener('change',()=>{routeMode='illustration';renderRoute();});
+  select.addEventListener('change',()=>{routeMode='terrain';renderRoute();});
   document.querySelectorAll('[data-route-view]').forEach(b=>b.addEventListener('click',()=>{routeMode=b.dataset.routeView;renderRoute();}));
   visual.addEventListener('click',e=>{
     const imageButton=e.target.closest('[data-route-image]');
@@ -403,7 +420,7 @@
     const el=e.target.closest('[data-open-route]');if(el){const key=el.dataset.openRoute;entries.has(key)?showEntry(key):openDay(key);}
   });
   visual.addEventListener('keydown',e=>{const el=e.target.closest('[data-open-route]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const key=el.dataset.openRoute;entries.has(key)?showEntry(key):openDay(key);}});
-  document.querySelectorAll('[data-route-day]').forEach(b=>b.addEventListener('click',()=>{select.value=b.dataset.routeDay;routeMode='illustration';renderRoute();}));
+  document.querySelectorAll('[data-route-day]').forEach(b=>b.addEventListener('click',()=>{select.value=b.dataset.routeDay;routeMode='terrain';renderRoute();}));
   $('route-open').addEventListener('click',()=>entries.has(select.value)?showEntry(select.value):openDay(select.value));
   function gpxToGeo(text) {
     const doc=new DOMParser().parseFromString(text,'application/xml');
@@ -971,7 +988,7 @@
   function renderEntries() {
     const day5Route=document.querySelector('[data-route-day="date-12-25"]');
     if(day5Route && entries.has('date-12-25')){
-      day5Route.disabled=false;day5Route.textContent='05 · Day 5';day5Route.removeAttribute('title');
+      day5Route.disabled=false;day5Route.textContent='05 · Logroño · Nájera';day5Route.removeAttribute('title');
     }
     document.querySelectorAll('.dynamic-entry,.dynamic-card').forEach(el=>el.remove());
     const grid=document.querySelector('.journey-grid');
@@ -1068,7 +1085,7 @@
     try{
       const rows=await request('entries');entries.clear();entries.set(dec24.day,dec24);entries.set(dec25.day,dec25);entries.set(dec26.day,dec26);entries.set(dec27.day,dec27);entries.set(dec28.day,dec28);entries.set(dec29.day,dec29);
       rows.forEach(e=>{entries.set(e.day,e);schematic[e.day]=[e.start,e.end].filter(Boolean);
-        dayLabels[e.day]=e.day.slice(5).replace('-', '/')+' · '+e.kind;ensureOption(e.day);
+        dayLabels[e.day]=e.day===dec25.day?'12/25 · Day 5 · Logroño → Nájera':e.day.slice(5).replace('-', '/')+' · '+e.kind;ensureOption(e.day);
         [...select.options].filter(o=>o.value===e.day).forEach(o=>{o.textContent=dayLabels[e.day];});
       });
       renderEntries();fillEntry();
@@ -1083,7 +1100,7 @@
     try{await request('admin/entry','POST',entry,$('admin-token').value);$('admin-status').textContent='旅记已保存，原记录已备份。';await loadEntries();}
     catch(error){$('admin-status').textContent=error.message;}
   });
-  dayLabels[dec25.day]='12/25 · Day 5';ensureOption(dec25.day);schematic[dec25.day]=[dec25.start,dec25.end];
+  dayLabels[dec25.day]='12/25 · Day 5 · Logroño → Nájera';ensureOption(dec25.day);schematic[dec25.day]=[dec25.start,dec25.end];
   dayLabels[dec24.day]='12/24 · Day 4';
   ensureOption(dec24.day);
   dayLabels[dec26.day]='12/26 · Day 6';ensureOption(dec26.day);
