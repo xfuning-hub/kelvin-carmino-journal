@@ -83,6 +83,8 @@
     story:"昨晚生平第一次大通鋪睡著，真是值得慶祝，這也是我此行想要的修煉。睡前 Jin 說明天要脫韓團跟我走，一起去 Burgos，搞得我有點緊張。6:00 起床燒水動靜太大把房東吵醒了，他要求大家七點之前不准動，原來也包含燒水。最後連同兩個紀念章我 donate 了 25 歐，相較於其他的庇護所我付得更多。自由捐看似省錢其實不然。\n\n沒有選擇，Villafranca 沒有住宿地方，我選擇走到 Villafranca 直接用 BlaBlaCar（西班牙 Uber）搭去 Burgos，5.3 歐。Jin 半路給我打了個電話，說她忘了朝聖護照又走錯路，趕不上車去 Burgos 了，說我是 attractive person。後來我在等車點碰到她，相互擁抱道別，她說後面再見不到了，眼眶有點紅。朝聖之路嘛，點到為止，關係不要搞得太複雜。\n\n我讓車子在剛進城的路邊放我下來，我走一個小時到庇護所，我跟年輕司機說這樣我比較不會內疚。他給我比了一個讚。\n\n跟庇護所的人聊了下後面行程，看來跟上一段差不多，每 20 km 有開，30+ km 基本沒戲，所以我明天準備直接走到 Castrojeriz 41 km，溫度不到 9 有點挑戰，先預約了市立庇護所。第二階段為期 6 天，終點是大城 Leon。\n\nBurgos 庇護所很棒，設施很新，在老城區，10 歐一晚，今晚只有 4 人。我繼續獨佔一個 section，這是冬季 Camino 唯一好處。下午老城區小逛了一下，就回來洗衣服，五點出去買晚餐跟明天一整天的路餐。很多超市都沒開，後來去一家華人周超市買了點東西。廣場正在舉行聖誕節跳舞，不過我沒啥興趣，晚餐也吃不下，大概是因為中午吃太好，BEHER 伊比利豬排配可樂（22 歐）。有點累想早點睡，離開 Granon，我又回到一個人，沒關係我還會認識新朋友。明天打算 6:30 開走，確保 5pm 天黑前能進到 albergue。我想我只是感到有點孤單。\n\n明天用餐規劃：早餐是今晚買的加了好多青菜的漢堡、橙子、牛奶（目前都在陽台待著吹風），午餐是昨天剩的兩麵包跟蘋果，晚餐是今晚買的康師父紅燒牛肉麵。\n\n我開始在想放著好日子不過，為何來走朝聖之路，還選冬天！真是身心折磨。覺得最近記憶力退化，有些英文字開始一次記不起來。晴了幾天，今天又開始陰雨。晚上關燈所門前出去拍了張夜景，Burgos 教堂夜景真美。",reflection:'我想我只是感到有點孤單。Burgos 教堂的夜景真美。'
   };
   entries.set(dec27.day,dec27);
+  const dec29={"day":"date-12-29","kind":"徒步","title":"Castrojeriz → Frómista","start":"Castrojeriz","end":"Frómista","distance":25,"climb":null,"minutes":null,"summary":"沿著運河走進 Frómista，從孤獨的高原到與 Ed 一家共進晚餐。","story":"昨晚一個人睡有點緊張外加走長路，不過還是睡了 6 小時。因為有供暖，把底褲也洗了，想說扇葉很快可以烘乾，沒想 10 點過後供暖停了就拿到外頭去，一早發現毛巾領巾底褲差點沒變成冰棒，又不好用吹風機怕把一小鎮的人給吵醒了。冬天 8:40 才日出，居民區安靜得連走路都嫌大聲。我又得到下一站去處理。今天恢復性距離，25 km 到 Fromista. 我把行程重新看了下，到 Leon 之前我再走兩次 40+ 應該此後全程都不用再搭車。過了 Sarria，最後 100 km 就全程有補給跟住宿了。早上吃了水煮青菜雞蛋牛奶麵包，帶了兩顆水煮蛋當路餐。\n\n路上只有我一個人，所以我必須學會給自己拍照。昨天我還在抱怨帶錯鏡頭，這時候發現廣角的選擇是正確的。所以有些時候不能過於自信。\n\n今天其實也很忙，處理了一點公事，姐打電話來諮詢如何處理一個雙主修的人際關係問題，順便要了一張明年暑假去荷蘭的機票，妹從馬德里發來她的美麗照片，也給自己賺了 300 歐的伙食費。我這兩女兒很懂得怎麼對付老爸。\n\n晴天的西班牙下午非常熱，我頂著太陽經常無法思考，這時候只能帶起耳機聽音樂低著頭默默前進。非常難得我今天在路上看到有六個人走在我前頭，不知道他們是幹嘛的，但這是我這陣子以來見到最多人的一次。花了一個小時趕上小團隊，原來是家庭郊遊空歡喜一場。\n\n到了私營 albergue 才發現那一家六口今晚也住這，晚餐就給餐廳包了 16 歐套餐，蠻貴的，猶豫了一下還是訂了，明天要走 42 公里。再次準備享用伊比利豬排。明早 6:30 對面 cafe 說就開門了，明天的路餐明天再準備。剛到 Fromista 之前要走一條很長的運河，風景非常漂亮，拍了很多照片。晚餐跟巴塞來的 Ed 一家人愉快晚餐聊到快 9 點，Ed 在 Fujifilm 工作 32 年，比我大一歲。加了 WhatsApp 約好亞洲見！明天我將繼續前進 Ledigos，今晚份量很大吃太飽不知道能否入睡，除了主食還有甜點紅酒當地某水果佳釀，老闆明早 7:00 要出門，所以我們得去對面 cafe 吃早餐。跟 Ed 全家人握手晚安明早 Cafe 集合。","reflection":""};entries.set(dec29.day,dec29);
+  const dec28={"day":"date-12-28","kind":"徒步","title":"Burgos → Castrojeriz","start":"Burgos","end":"Castrojeriz","distance":42,"climb":null,"minutes":null,"summary":"雨中走出 Burgos，穿过高原，在 Hontanas 之后把唯一的巧克力送给陌生人。","story":"一早跟美國來的騎單車美女聊攝影，她倒是挺專業的，她車胎磨平了要送修，在 Burgos 準備多混一天。還有只有一個禮拜的西班牙紳士 Brave，昨晚單車美女跟朋友在寢室聊天很吵，我下來餐廳吃夜宵，看到 Brave 也下來，一個人靜靜看手機，沒有抱怨。他說因為工作，他只能每次一週分段走，人很文雅，給人感覺很舒服。\n\n簡單吃個早餐就出發了。時間 7:15 外面下著雨，今天要走 42 公里，連趕兩個 20 公里。Burgos 城市大岔路多，烏漆麻黑一早都在找 Camino 的指標，一不留意就會錯過路口。\n\n原本擔心今天 40 公里都在荒郊野外，有些路段高速公路就在我旁邊，走起來心安不少。走了兩小時已經離開城市範圍，享受一個人的徒步。每天背著 12 公斤的行李，避免受傷的方法就是不要同一時間做兩件事。11 點過後就進入高原區，再也見不到人類。\n\n過了 Hontanas 之後在路上遇到一個背大紅背包的老先生，他問離 Hontanas 還多遠？差不多一小時。他說錢包護照在超市被偷了。我說請他住庇護所，我出錢。他說要住帳篷。我只好把唯一的巧克力給了他。\n\n5:30 到達庇護所，今天完成得不錯。打算後天再來一次 40。今晚整棟別墅只有我一個人，無法形容的爽。去超市採購花了 11 歐，今晚方便麵有肉，青菜跟蛋，會不會太豐盛了點。回程剛好遇到夕陽，非常的純淨絢麗，可惜只帶了手機。","reflection":""};entries.set(dec28.day,dec28);
 
 
   let zoom=1, center=[410,115], drag=null, mapHeight=230;
@@ -116,10 +118,15 @@
     'day-2':['Pamplona','Alto del Perdón','Puente la Reina'],
     'day-3':['Puente la Reina','Lorca','Estella']
   };
+  entries.set(dec28.day,dec28);entries.set(dec29.day,dec29);
   const routeImages = {
     'day-1':{src:'assets/route_day1.jpeg',title:'Day 1 · 12/21 路線圖',note:'Saint-Jean-Pied-de-Port → Burguete 徒步，隨後搭車至 Pamplona。'},
     'day-2':{src:'assets/route_day2.jpeg',title:'Day 2 · 12/22 路線圖',note:'Pamplona → Alto del Perdón → Puente la Reina。'},
     'day-3':{src:'assets/route_day3.jpg',title:'Day 3 · 12/23 路線圖',note:'Puente la Reina → Lorca → Estella。'},
+    'date-12-28':{src:'assets/route_day8.jpeg',title:'Day 8 · 12/28 路線圖',note:"Burgos → Castrojeriz 徒步。"},
+    'date-12-28':{src:'assets/route_day8.jpeg',title:'Day 8 路線圖',note:"Burgos → Castrojeriz"},
+    'date-12-29':{src:'assets/route_day9.jpeg',title:'Day 9 · 12/29 路線圖',note:"Castrojeriz → Frómista 徒步。"},
+    'date-12-29':{src:'assets/route_day9.jpeg',title:'Day 9 路線圖',note:"Castrojeriz → Frómista"},
     'date-12-27':{src:'assets/route_day7.jpeg',title:'Day 7 · 12/27 路線圖',note:'Grañón → Villafranca 徒步，搭車至 Burgos。'},
     'date-12-26':{src:'assets/route_day6.jpeg',title:'Day 6 · 12/26 路線圖',note:'Nájera → Santa Domingo de la Calzada → Grañón 徒步。'},
     'date-12-24':{src:'assets/route_day4.jpeg',title:'Day 4 · 12/24 路線圖',note:'Estella → Los Arcos 徒步，隨後搭巴士至 Logroño。'}
@@ -133,7 +140,7 @@
     atlasSupplementUpdate('',false);
   }
   const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const atlasPoints = {"sjp":[713.97,49.37],"pyrenees":[699.73,95.52],"ronces":[691.81,114.21],"burguete":[692.9,117.58],"pamplona":[602.97,180.63],"perdon":[582.2,210.79],"puente":[555.96,232.74],"lorca":[514.96,239.8],"estella":[496.92,233.11],"losarcos":[453.46,272.48],"logrono":[384.03,309.19],"najera":[305.04,326.97],"santodomingo":[244.91,319.57],"granon":[221.67,317.34],"villafranca":[136.39,343.26],"burgos":[39.91,354.54]};
+  const atlasPoints = {"sjp":[737.38,82.62],"pyrenees":[726.29,118.59],"ronces":[720.11,133.15],"burguete":[720.96,135.77],"pamplona":[650.89,184.91],"perdon":[634.7,208.41],"puente":[614.25,225.51],"lorca":[582.31,231.01],"estella":[568.25,225.8],"losarcos":[534.38,256.48],"logrono":[480.29,285.09],"najera":[418.73,298.94],"santodomingo":[371.88,293.17],"granon":[353.77,291.44],"villafranca":[287.32,311.63],"burgos":[212.14,320.42],"castrojeriz":[119.27,336.12],"fromista":[62.83,342.45]};
   const atlasPlaces = {
     sjp:{name:'Saint-Jean-Pied-de-Port',landmark:'尼夫河石桥与山城',day:'day-1'},
     pyrenees:{name:'庇里牛斯山',landmark:'雪山山脊',day:'day-1'},
@@ -151,16 +158,20 @@
     granon:{name:'Grañón',landmark:'教堂旁的朝圣庇护所',day:'date-12-26'},
     villafranca:{name:'Villafranca Montes de Oca',landmark:'山间朝圣村镇',day:'date-12-27'},
     burgos:{name:'Burgos',landmark:'哥特式主教座堂',day:'date-12-27'},
+    castrojeriz:{name:'Castrojeriz',landmark:'山城与古堡',day:'date-12-28'},
+    fromista:{name:'Frómista',landmark:'聖馬丁教堂與運河',day:'date-12-29'},
     santiago:{name:'Santiago de Compostela',landmark:'主教座堂 · 计划终点'}
   };
   const atlasDays = {
-    all:['sjp','pyrenees','ronces','burguete','pamplona','perdon','puente','lorca','estella','losarcos','logrono','najera','santodomingo','granon','villafranca','burgos'],
+    all:['sjp','pyrenees','ronces','burguete','pamplona','perdon','puente','lorca','estella','losarcos','logrono','najera','santodomingo','granon','villafranca','burgos','castrojeriz','fromista'],
     'day-1':['sjp','pyrenees','ronces','burguete','pamplona'],
     'day-2':['pamplona','perdon','puente'],
     'day-3':['puente','lorca','estella'],
     'date-12-24':['estella','losarcos','logrono'],
     'date-12-26':['najera','santodomingo','granon'],
-    'date-12-27':['granon','villafranca','burgos']
+    'date-12-27':['granon','villafranca','burgos'],
+    'date-12-28':['burgos','castrojeriz'],
+    'date-12-29':['castrojeriz','fromista']
   };
 
   const atlasSupplement=document.createElement('div');
@@ -174,7 +185,7 @@
     const [x0,y0,w]=svg.getAttribute('viewBox').split(' ').map(Number);
     const z=820/w, mobile=matchMedia('(max-width:600px)').matches;
     const font=mobile?23:13, pad=mobile?7:6, iw=mobile?50:44, ih=iw*.75, height=ih+pad*2;
-    const priority=['burgos','villafranca','granon','santodomingo','najera','logrono','losarcos'];
+    const priority=['fromista','castrojeriz','burgos','villafranca','granon','santodomingo','najera','logrono','losarcos'];
     const rank=id=>priority.includes(id)?priority.indexOf(id):priority.length;
     const spots=atlasLabels.map(p=>({...p,x:(p.x-x0)*z,y:(p.y-y0)*z}))
       .filter(p=>p.x>=0&&p.x<=820&&p.y>=0&&p.y<=400)
@@ -205,7 +216,7 @@
         '<image href="assets/landmark-'+p.id+'.svg" x="'+(box.x+pad/2)+'" y="'+(box.y+pad)+'" width="'+iw+'" height="'+ih+'"/>'+
         '<text x="'+(box.x+iw+pad*1.5)+'" y="'+(box.y+height/2+font*.34)+'" font-size="'+font+'">'+esc(p.name)+'</text></g>';
     }
-    const km=z>=4?5:z>=2?10:20, length=km/306*820*z;
+    const km=z>=4?5:z>=2?10:20, length=km/394*820*z;
     layer.setAttribute('transform','translate('+x0+' '+y0+') scale('+(1/z)+')');
     layer.innerHTML='<g class="atlas-leaders" aria-hidden="true">'+leaders+'</g>'+labels+
       '<g class="atlas-compass" aria-hidden="true"><text x="31" y="20" text-anchor="middle" font-size="13">N</text><path d="M31 25 L23 51 L31 46 L39 51 Z"/></g>'+
@@ -216,7 +227,7 @@
   }
   function atlasBase() {
     return '<svg class="atlas-map" viewBox="0 0 820 400" role="group" aria-label="庇里牛斯山、纳瓦拉与里奥哈地形地图">'+
-      '<image href="assets/camino-atlas-day7.svg" width="820" height="400"/>';
+      '<image href="assets/camino-atlas-day9.svg" width="820" height="400"/>';
   }
   function atlasSupplementUpdate(key,visible) {
     atlasSupplement.hidden=!visible;
@@ -233,7 +244,7 @@
       '<span><i class="atlas-key ride"></i>搭车路段</span><span><i class="atlas-key pending"></i>旅记待补</span><span><i class="atlas-key dot"></i>旅程站点</span></div>'+
       '<div class="atlas-places"><div class="atlas-places-heading"><small>LANDMARKS</small><strong>沿途地标</strong></div>'+
       '<div class="atlas-place-grid">'+cards+'</div></div>'+
-      (key==='all'?'<div class="atlas-locator"><img src="assets/camino-locator-day7.svg" alt="伊比利亚半岛位置图，标出记录区域与圣地亚哥"/>'+
+      (key==='all'?'<div class="atlas-locator"><img src="assets/camino-locator-day9.svg" alt="伊比利亚半岛位置图，标出记录区域与圣地亚哥"/>'+
         '<div><small>CAMINO FRANCÉS · 全程定位</small><strong>计划终点 · Santiago de Compostela</strong>'+
         '<p>绿色框为已记录及待补路段所在区域，赭色点为计划终点。其余路段待记录。</p></div></div>':'')+
       '<details class="atlas-credits"><summary>地图数据与说明</summary><p>地形阴影由 Mapzen Terrain Tiles 高程数据生成。欧洲地形使用欧盟资助的 Copernicus 数据及信息（EU-DEM）。边界与河流来自 Natural Earth。地标为原创示意插画。'+
@@ -263,8 +274,8 @@
     const line=(keys,cls)=>'<polyline class="'+cls+'" points="'+keys.map(k=>atlasPoints[k].join(',')).join(' ')+'"/>';
     const walk1=['sjp','pyrenees','ronces'], walk2=['pamplona','perdon','puente'], walk3=['puente','lorca','estella'];
     walk1.push('burguete');
-    const walk4=['estella','losarcos'], walk6=['najera','santodomingo','granon'], walk7=['granon','villafranca'];
-    const paths=key==='all'?[walk1,walk2,walk3,walk4,walk6,walk7]:key==='day-1'?[walk1]:key==='day-2'?[walk2]:key==='day-3'?[walk3]:key==='date-12-24'?[walk4]:key==='date-12-27'?[walk7]:[walk6];
+    const walk4=['estella','losarcos'], walk6=['najera','santodomingo','granon'], walk7=['granon','villafranca'], walk8=['burgos','castrojeriz'], walk9=['castrojeriz','fromista'];
+    const paths=key==='all'?[walk1,walk2,walk3,walk4,walk6,walk7,walk8,walk9]:key==='day-1'?[walk1]:key==='day-2'?[walk2]:key==='day-3'?[walk3]:key==='date-12-24'?[walk4]:key==='date-12-27'?[walk7]:key==='date-12-28'?[walk8]:key==='date-12-29'?[walk9]:[walk6];
     paths.forEach(p=>{svg+=line(p,'atlas-route-halo')+line(p,'atlas-route');});
     if(key==='all'||key==='day-1')svg+=line(['burguete','pamplona'],'atlas-ride');
     if(key==='all'||key==='date-12-24')svg+=line(['losarcos','logrono'],'atlas-ride');
@@ -280,15 +291,15 @@
     svg+='<g class="atlas-labels"></g></svg>';
     visual.innerHTML=svg;
     atlasSupplementUpdate(key,true);
-    note.textContent='地形图覆盖至 Burgos。地点连线仅作顺序示意，非实测 GPS 轨迹。Day 1、Day 4、Day 7 的交通用赭色虚线，Day 5 的 Logroño → Nájera 为待补路段。';
+    note.textContent='地形图覆盖至 Frómista。地点连线仅作顺序示意，非实测 GPS 轨迹。Day 1、Day 4、Day 7 的交通用赭色虚线，Day 5 的 Logroño → Nájera 为待补路段。';
     atlasOverlay();
   }
   function drawAtlasGeo(geo) {
     const lines=linesOf(geo);
     const my=lat=>(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2;
-    const top=my(42.76)-(3/360)*400/820/2, span=(3/360)*400/820;
-    const project=([lon,lat])=>[(lon+3.85)/3*820,(my(lat)-top)/span*400];
-    if(lines.flat().some(([lon,lat])=>lon< -3.85||lon>-.85||lat<42||lat>44))return false;
+    const top=my(42.76)-(3.85/360)*400/820/2, span=(3.85/360)*400/820;
+    const project=([lon,lat])=>[(lon+4.7)/3.85*820,(my(lat)-top)/span*400];
+    if(lines.flat().some(([lon,lat])=>lon< -4.7||lon>-.85||lat<42||lat>44))return false;
     const projected=lines.map(l=>l.map(project));
     if(projected.flat().some(([x,y])=>x<0||x>820||y<0||y>400))return false;
     mapHeight=400;atlasLabels=[];
@@ -485,7 +496,7 @@
     }catch(error){$('admin-status').textContent=error.message;}
   });
   const photoAliases = {"\u5fae\u4fe1\u56fe\u7247_20261224115407_357_90.jpg": "day1-1.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_358_90.jpg": "day1-2.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_359_90.jpg": "day1-3.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_360_90.jpg": "day1-4.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_362_90.jpg": "day1-5.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_363_90.jpg": "day1-6.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_364_90.jpg": "day1-7.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_365_90.jpg": "day1-8.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_366_90.jpg": "day1-9.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224152632_386_90.jpg": "day2-1.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224153216_389_90.jpg": "day2-2.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224213057_399_90.jpg": "day3-1.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224213256_400_90.jpg": "day3-2.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225144113_407_90.jpg": "day3-3.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225144227_408_90.jpg": "day3-4.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225144230_409_90.jpg": "day3-5.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225144232_410_90.jpg": "day3-6.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225145504_414_90.jpg": "day3-7.jpg"};
-  const bundledPhotos = ["day1-1.jpg", "day1-2.jpg", "day1-3.jpg", "day1-4.jpg", "day1-5.jpg", "day1-6.jpg", "day1-7.jpg", "day1-8.jpg", "day1-9.jpg", "day2-1.jpg", "day2-2.jpg", "day3-1.jpg", "day3-2.jpg", "day3-3.jpg", "day3-4.jpg", "day3-5.jpg", "day3-6.jpg", "day3-7.jpg", "day4-1.jpg", "day6-1.jpg", "day6-2.jpg", "day6-3.jpg", "day6-4.jpg", "day6-5.jpg", "day7-1.jpg"];
+  const bundledPhotos = ["day1-1.jpg", "day1-2.jpg", "day1-3.jpg", "day1-4.jpg", "day1-5.jpg", "day1-6.jpg", "day1-7.jpg", "day1-8.jpg", "day1-9.jpg", "day2-1.jpg", "day2-2.jpg", "day3-1.jpg", "day3-2.jpg", "day3-3.jpg", "day3-4.jpg", "day3-5.jpg", "day3-6.jpg", "day3-7.jpg", "day4-1.jpg", "day6-1.jpg", "day6-2.jpg", "day6-3.jpg", "day6-4.jpg", "day6-5.jpg", "day7-1.jpg", "day7-2.jpg", "day7-3.jpg", "day8-1.jpg", "day8-2.jpg", "day8-3.jpg", "day9-1.jpg", "day9-2.jpg", "day9-3.jpg", "day9-4.jpg"];
   let photoFiles=bundledPhotos, photoLinks=[];
   function resolvePhotoLinks(links,files) {
     const available=new Set(files);
@@ -771,6 +782,118 @@
     if(entry.reflection)section.append(make('h3','當天感悟'),make('p',entry.reflection,'entry-story'));
   }
 
+  function buildDay8Layout(section,back,heading,entry,files) {
+    section.classList.remove('film-section');section.classList.add('day4-layout','mb-20','scroll-mt-24');
+    section.innerHTML=`
+      <div class="journal-card rounded-3xl p-5 sm:p-6 mb-6 border-l-8 border-l-sage reveal day4-heading">
+        <span class="inline-block px-3 py-1 rounded-full bg-sageLight text-sage text-xs font-bold tracking-wider mb-1.5">DAY 8 · 12/28</span>
+        <div class="day4-title"></div>
+        <div class="flex flex-wrap gap-2 text-xs font-medium mt-3"><span class="px-3 py-1 rounded-full bg-sageLight text-sage">徒步</span></div>
+      </div>
+      <div class="mb-6 reveal">
+        <figure class="watercolor-frame rounded-3xl p-3 sm:p-4">
+          <div class="flex items-center justify-between px-1 mb-2.5"><span class="text-xs font-bold tracking-wider text-sage uppercase">🎨 每日插畫 · Day 8</span><span class="text-xs text-inkLight">點擊放大檢視</span></div>
+          <button type="button" class="day4-art" aria-label="放大 Day 8 每日插畫"><img src="assets/day8.jpeg" alt="Day 8 冬日旅記插畫" loading="lazy" decoding="async"></button>
+        </figure>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 mb-8 reveal day4-weather-route">
+        <div class="md:col-span-5 journal-card rounded-2xl p-5 bg-sageLight/55 border-sage/30 flex flex-col justify-between">
+          <div><span class="text-xs font-bold text-sage">當日天氣</span><div class="font-serif text-xl sm:text-2xl font-bold text-ink mb-2">清晨雨天 · 傍晚夕陽</div><p class="text-xs sm:text-sm text-inkLight">雨中出城，回程遇見純淨絢麗的夕陽。</p></div>
+          <div class="mt-4 pt-3 border-t border-sage/20 text-xs text-sage">42 km · 徒步</div>
+        </div>
+        <div class="md:col-span-7 journal-card rounded-2xl p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-2.5"><span class="text-xs font-bold tracking-wider text-sage uppercase">🗺️ 線路地圖</span><span class="text-xs text-inkLight">點擊放大</span></div>
+          <button type="button" class="day4-art" aria-label="放大 Day 8 路線圖"><img src="assets/route_day8.jpeg" alt="Burgos → Castrojeriz" loading="lazy" decoding="async"></button>
+          <p class="day4-route-caption"><strong>Day 8 路線：</strong>Burgos → Castrojeriz</p>
+        </div>
+      </div>
+      <div class="mb-4 flex items-center gap-2 reveal"><span class="text-xs font-bold tracking-wider text-inkLight uppercase">📝 具體的細節與花費</span><div class="flex-1 h-px bg-ink/10"></div></div>
+      <div class="day4-timeline relative pl-6 sm:pl-10 space-y-5"><div class="absolute left-[11px] sm:left-[19px] top-4 bottom-4 w-0.5 timeline-line"></div></div>
+      <div class="day4-cost mt-8 journal-card rounded-2xl p-5 bg-sageLight/40 border-sage/20 reveal">
+        <h4 class="font-serif font-bold text-ink mb-3.5">🧾 Day 8 花費明細</h4><p>庇護所 9€ · 超市補給 11€ · 已知合計 20€</p>
+      </div>`;
+    heading.className='font-serif text-2xl sm:text-3xl font-bold text-ink';
+    section.querySelector('.day4-title').replaceWith(heading);section.prepend(back);
+    const highlights=make('div',undefined,'entry-highlights early-highlights');
+    highlights.append(make('h3','當日重點'));const points=make('ul');
+    [["路線","Burgos → Castrojeriz · 42 km"],["旅記","雨中走出 Burgos，穿过高原，在 Hontanas 之后把唯一的巧克力送给陌生人。"]].forEach(([label,copy])=>{const li=make('li');li.append(make('strong',label+' · '),document.createTextNode(copy));points.append(li);});
+    highlights.append(points);section.querySelector('.day4-heading')?.after(highlights);
+    const art=section.querySelectorAll('.day4-art');
+    art[0].addEventListener('click',()=>window.openLightbox('assets/day8.jpeg','Day 8 · 12/28 每日插畫','冬日旅記插畫'));
+    art[1].addEventListener('click',()=>window.openLightbox('assets/route_day8.jpeg','Day 8 · 12/28 線路地圖','Burgos → Castrojeriz'));
+    const timeline=section.querySelector('.day4-timeline');
+    const events=entry.story===dec28.story?[["清晨","攝影與紳士 Brave","與美國單車旅伴聊攝影。Brave 因工作每次走一週，安靜又有禮。"],["07:15","雨中離開 Burgos","城市岔路多，摸黑尋找 Camino 路標。今天預計走 42 公里。"],["11:00 後","高原上的獨行","離城兩小時後享受獨行。背著 12 公斤行李，專心走路避免受傷。"],["途中","Hontanas 之後的相遇","老人說錢包和護照在超市被偷。提出替他付庇護所費用，他選擇帳篷，我把唯一的巧克力給了他。"],["17:30","Castrojeriz 的夕陽","整棟庇護所只有自己。超市補給 11 歐，方便麵加肉、青菜和蛋。回程遇見絢麗夕陽。"]]:[['旅記','當天故事',entry.story]];
+    events.forEach(([time,title,copy])=>{
+      const row=make('div',undefined,'relative');
+      row.innerHTML='<div class="day4-dot"></div><div class="journal-card rounded-2xl p-4 sm:p-5"><div class="flex items-center gap-2 mb-1.5"><span class="font-serif font-bold text-sage text-lg"></span><h3 class="font-bold text-ink"></h3></div><p class="text-inkLight text-sm sm:text-base leading-relaxed"></p></div>';
+      row.querySelector('span').textContent=time;row.querySelector('h3').textContent=title;row.querySelector('p').textContent=copy;timeline.append(row);
+    });
+    if(files.length){
+      const gallery=make('div',undefined,'day-photo-gallery');gallery.append(make('h3','當天照片'));
+      const grid=make('div',undefined,'photo-grid'), items=files.map((f,i)=>({src:photoSrc(f),title:'Day 8 · 照片 '+(i+1),caption:'原始旅途照片'}));
+      items.forEach((item,i)=>{const b=make('button');b.type='button';const img=make('img');img.src=item.src;img.alt=item.title;img.loading='lazy';b.append(img);b.addEventListener('click',()=>window.openPhotoGallery(items,i));grid.append(b);});
+      gallery.append(grid);section.append(gallery);
+    }
+    const original=make('details',undefined,'original-notes');original.append(make('summary','查看完整旅記 · Day 8'),make('div',entry.story,'entry-story'));section.append(original);
+    if(entry.reflection)section.append(make('h3','當天感悟'),make('p',entry.reflection,'entry-story'));
+  }
+
+  function buildDay9Layout(section,back,heading,entry,files) {
+    section.classList.remove('film-section');section.classList.add('day4-layout','mb-20','scroll-mt-24');
+    section.innerHTML=`
+      <div class="journal-card rounded-3xl p-5 sm:p-6 mb-6 border-l-8 border-l-sage reveal day4-heading">
+        <span class="inline-block px-3 py-1 rounded-full bg-sageLight text-sage text-xs font-bold tracking-wider mb-1.5">DAY 9 · 12/29</span>
+        <div class="day4-title"></div>
+        <div class="flex flex-wrap gap-2 text-xs font-medium mt-3"><span class="px-3 py-1 rounded-full bg-sageLight text-sage">徒步</span></div>
+      </div>
+      <div class="mb-6 reveal">
+        <figure class="watercolor-frame rounded-3xl p-3 sm:p-4">
+          <div class="flex items-center justify-between px-1 mb-2.5"><span class="text-xs font-bold tracking-wider text-sage uppercase">🎨 每日插畫 · Day 9</span><span class="text-xs text-inkLight">點擊放大檢視</span></div>
+          <button type="button" class="day4-art" aria-label="放大 Day 9 每日插畫"><img src="assets/day9.jpeg" alt="Day 9 冬日旅記插畫" loading="lazy" decoding="async"></button>
+        </figure>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 mb-8 reveal day4-weather-route">
+        <div class="md:col-span-5 journal-card rounded-2xl p-5 bg-sageLight/55 border-sage/30 flex flex-col justify-between">
+          <div><span class="text-xs font-bold text-sage">當日天氣</span><div class="font-serif text-xl sm:text-2xl font-bold text-ink mb-2">晴朗 · 午後炎熱</div><p class="text-xs sm:text-sm text-inkLight">晴天午後炎熱，沿運河走進 Frómista。</p></div>
+          <div class="mt-4 pt-3 border-t border-sage/20 text-xs text-sage">25 km · 徒步</div>
+        </div>
+        <div class="md:col-span-7 journal-card rounded-2xl p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-2.5"><span class="text-xs font-bold tracking-wider text-sage uppercase">🗺️ 線路地圖</span><span class="text-xs text-inkLight">點擊放大</span></div>
+          <button type="button" class="day4-art" aria-label="放大 Day 9 路線圖"><img src="assets/route_day9.jpeg" alt="Castrojeriz → Frómista" loading="lazy" decoding="async"></button>
+          <p class="day4-route-caption"><strong>Day 9 路線：</strong>Castrojeriz → Frómista</p>
+        </div>
+      </div>
+      <div class="mb-4 flex items-center gap-2 reveal"><span class="text-xs font-bold tracking-wider text-inkLight uppercase">📝 具體的細節與花費</span><div class="flex-1 h-px bg-ink/10"></div></div>
+      <div class="day4-timeline relative pl-6 sm:pl-10 space-y-5"><div class="absolute left-[11px] sm:left-[19px] top-4 bottom-4 w-0.5 timeline-line"></div></div>
+      <div class="day4-cost mt-8 journal-card rounded-2xl p-5 bg-sageLight/40 border-sage/20 reveal">
+        <h4 class="font-serif font-bold text-ink mb-3.5">🧾 Day 9 花費明細</h4><p>庇護所 16€ · 晚餐套餐 16€ · 已知合計 32€</p>
+      </div>`;
+    heading.className='font-serif text-2xl sm:text-3xl font-bold text-ink';
+    section.querySelector('.day4-title').replaceWith(heading);section.prepend(back);
+    const highlights=make('div',undefined,'entry-highlights early-highlights');
+    highlights.append(make('h3','當日重點'));const points=make('ul');
+    [["路線","Castrojeriz → Frómista · 25 km"],["旅記","沿著運河走進 Frómista，從孤獨的高原到與 Ed 一家共進晚餐。"]].forEach(([label,copy])=>{const li=make('li');li.append(make('strong',label+' · '),document.createTextNode(copy));points.append(li);});
+    highlights.append(points);section.querySelector('.day4-heading')?.after(highlights);
+    const art=section.querySelectorAll('.day4-art');
+    art[0].addEventListener('click',()=>window.openLightbox('assets/day9.jpeg','Day 9 · 12/29 每日插畫','冬日旅記插畫'));
+    art[1].addEventListener('click',()=>window.openLightbox('assets/route_day9.jpeg','Day 9 · 12/29 線路地圖','Castrojeriz → Frómista'));
+    const timeline=section.querySelector('.day4-timeline');
+    const events=entry.story===dec29.story?[["清晨","冰棒般的衣物","供暖停後，毛巾和衣物幾乎凍住。吃青菜、雞蛋、牛奶和麵包，帶兩顆蛋上路。"],["途中","廣角與自拍","獨行時學會自拍，廣角鏡頭意外合適。處理公事，也接到女兒們的電話。"],["午後","追上六人小隊","頂著烈日聽音樂前進，花一小時追上才知道是一家人出遊。"],["抵達前","Frómista 運河","沿長長的運河前行，風景漂亮，拍了很多照片。"],["晚餐","與 Ed 一家相聚","16 歐套餐有伊比利豬排、甜點與酒。聊到快九點，交換 WhatsApp，約好亞洲見。"]]:[['旅記','當天故事',entry.story]];
+    events.forEach(([time,title,copy])=>{
+      const row=make('div',undefined,'relative');
+      row.innerHTML='<div class="day4-dot"></div><div class="journal-card rounded-2xl p-4 sm:p-5"><div class="flex items-center gap-2 mb-1.5"><span class="font-serif font-bold text-sage text-lg"></span><h3 class="font-bold text-ink"></h3></div><p class="text-inkLight text-sm sm:text-base leading-relaxed"></p></div>';
+      row.querySelector('span').textContent=time;row.querySelector('h3').textContent=title;row.querySelector('p').textContent=copy;timeline.append(row);
+    });
+    if(files.length){
+      const gallery=make('div',undefined,'day-photo-gallery');gallery.append(make('h3','當天照片'));
+      const grid=make('div',undefined,'photo-grid'), items=files.map((f,i)=>({src:photoSrc(f),title:'Day 9 · 照片 '+(i+1),caption:'原始旅途照片'}));
+      items.forEach((item,i)=>{const b=make('button');b.type='button';const img=make('img');img.src=item.src;img.alt=item.title;img.loading='lazy';b.append(img);b.addEventListener('click',()=>window.openPhotoGallery(items,i));grid.append(b);});
+      gallery.append(grid);section.append(gallery);
+    }
+    const original=make('details',undefined,'original-notes');original.append(make('summary','查看完整旅記 · Day 9'),make('div',entry.story,'entry-story'));section.append(original);
+    if(entry.reflection)section.append(make('h3','當天感悟'),make('p',entry.reflection,'entry-story'));
+  }
+
   function renderEntries() {
     const day5Route=document.querySelector('[data-route-day="date-12-25"]');
     if(day5Route && entries.has('date-12-25')){
@@ -801,7 +924,7 @@
       const files=photoLinks.filter(l=>l.day===key).map(l=>l.file);
       const card=make('a',undefined,'journey-card dynamic-card');card.href='#entry-'+key;
       const frame=make('span',undefined,'journey-image');
-      if(files.length || key===dec24.day || key===dec26.day || key===dec27.day){const img=make('img');img.src=key===dec27.day?'assets/day7.jpeg':key===dec26.day?'assets/day6.jpeg':key===dec24.day?'assets/day4.jpeg':photoSrc(files[0]);img.alt=key===dec24.day?'12月24日旅記插畫':entry.title;img.loading='lazy';frame.append(img);}
+      if(files.length || key===dec24.day || key===dec26.day || key===dec27.day || key===dec28.day || key===dec29.day){const img=make('img');img.src=key===dec28.day?'assets/day8.jpeg':key===dec29.day?'assets/day9.jpeg':key===dec27.day?'assets/day7.jpeg':key===dec26.day?'assets/day6.jpeg':key===dec24.day?'assets/day4.jpeg':photoSrc(files[0]);img.alt=key===dec24.day?'12月24日旅記插畫':entry.title;img.loading='lazy';frame.append(img);}
       else frame.append(make('span','照片待关联','image-placeholder'));
       const body=make('span',undefined,'journey-card-body');
       const dayNumber=dates.indexOf(date)+1;
@@ -809,13 +932,15 @@
       const routeTitle=entry.title;
       body.append(make('span','DAY '+dayNumber+' · '+date,'journey-date'),make('span',routeTitle,'journey-route'));
       if(entry.distance!==null)body.append(make('span',entry.distance+' km','journey-distance'));
-      body.append(make('span',entry.story===dec27.story?dec27.summary:entry.story===dec26.story?dec26.summary:entry.story===dec24.story?dec24.summary:[entry.start,entry.end].filter(Boolean).join(' → '),'journey-summary'),make('span','閱讀當天旅記 →','journey-action'));
+      body.append(make('span',entry.story===dec28.story?dec28.summary:entry.story===dec29.story?dec29.summary:entry.story===dec27.story?dec27.summary:entry.story===dec26.story?dec26.summary:entry.story===dec24.story?dec24.summary:[entry.start,entry.end].filter(Boolean).join(' → '),'journey-summary'),make('span','閱讀當天旅記 →','journey-action'));
       card.append(frame,body);
       card.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();showEntry(key);});
       grid.append(card);
       const section=make('section',undefined,'day-section dynamic-entry film-section');section.id='entry-'+key;section.hidden=true;
       const back=make('button','← 返回每日旅程','journey-back');back.type='button';back.addEventListener('click',()=>window.navigateJournalDay(null));
       const heading=make('h2',entry.title,'film-title');heading.tabIndex=-1;
+      if(key===dec28.day){buildDay8Layout(section,back,heading,entry,files);document.getElementById('day-1').before(section);return;}
+      if(key===dec29.day){buildDay9Layout(section,back,heading,entry,files);document.getElementById('day-1').before(section);return;}
       if(key===dec27.day){buildDay7Layout(section,back,heading,entry,files);document.getElementById('day-1').before(section);return;}
       if(key===dec26.day){buildDay6Layout(section,back,heading,entry,files);document.getElementById('day-1').before(section);return;}
       if(key===dec24.day){
@@ -866,7 +991,7 @@
   }
   async function loadEntries() {
     try{
-      const rows=await request('entries');entries.clear();entries.set(dec24.day,dec24);entries.set(dec26.day,dec26);entries.set(dec27.day,dec27);
+      const rows=await request('entries');entries.clear();entries.set(dec24.day,dec24);entries.set(dec26.day,dec26);entries.set(dec27.day,dec27);entries.set(dec28.day,dec28);entries.set(dec29.day,dec29);
       rows.forEach(e=>{entries.set(e.day,e);schematic[e.day]=[e.start,e.end].filter(Boolean);
         dayLabels[e.day]=e.day.slice(5).replace('-', '/')+' · '+e.kind;ensureOption(e.day);
         [...select.options].filter(o=>o.value===e.day).forEach(o=>{o.textContent=dayLabels[e.day];});
@@ -888,6 +1013,8 @@
   dayLabels[dec26.day]='12/26 · Day 6';ensureOption(dec26.day);
   schematic[dec26.day]=[dec26.start,dec26.end];
   dayLabels[dec27.day]='12/27 · Day 7';ensureOption(dec27.day);schematic[dec27.day]=[dec27.start,dec27.end];
+  dayLabels[dec29.day]="12/29 · Day 9";ensureOption(dec29.day);schematic[dec29.day]=[dec29.start,dec29.end];
+  dayLabels[dec28.day]="12/28 · Day 8";ensureOption(dec28.day);schematic[dec28.day]=[dec28.start,dec28.end];
   schematic[dec24.day]=[dec24.start,dec24.end];
   renderEntries();fillEntry();
   loadEntries();

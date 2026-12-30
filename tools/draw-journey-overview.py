@@ -42,7 +42,7 @@ add('''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox
 for x,y,sx,sy in [(20,20,1,1),(1180,20,-1,1),(20,580,1,-1),(1180,580,-1,-1)]:
     add(f'<g transform="translate({x} {y}) scale({sx} {sy})" stroke="#9c875e" stroke-width="1.2" fill="none"><path d="M0 30Q0 0 30 0M3 20Q6 8 20 3M6 11q7 0 5-6M0 38q6-4 8-10M38 0q-4 6-10 8"/></g>')
 label(600,44,'CAMINO FRANCÉS',31,'#493925',style='font-family="Georgia,serif" font-weight="bold" letter-spacing="4"')
-label(600,68,'WINTER JOURNAL  ·  THROUGH DAY 7  ·  12/27',14,'#75664b',style='font-family="Georgia,serif" font-weight="bold" letter-spacing="2"')
+label(600,68,'WINTER JOURNAL  ·  THROUGH DAY 9  ·  12/29',14,'#75664b',style='font-family="Georgia,serif" font-weight="bold" letter-spacing="2"')
 path('M380 79H820',stroke='#b39a68',width=1)
 add('<g clip-path="url(#scene)"><rect x="23" y="96" width="1154" height="432" fill="url(#sky)"/>')
 add('<circle cx="258" cy="181" r="67" fill="url(#sun)"/><circle cx="258" cy="181" r="19" fill="#f5dd9e" opacity=".8"/>')
@@ -92,9 +92,11 @@ for i in range(65):
 
 # Schematic stops, west to east. Label placements are intentionally spaced.
 stops=[
- ('Santiago',105,375,'santiago',1.05,105,470,'PLANNED END'),
- ('Sarria',245,348,'house',1.05,245,470,''),
- ('León',350,360,'leon',.88,350,470,''),
+ ('Santiago',55,375,'santiago',.8,55,470,'PLANNED END'),
+ ('Sarria',150,348,'house',.85,150,470,''),
+ ('León',245,360,'leon',.8,245,470,''),
+ ('Frómista',310,354,'church',.65,310,215,''),
+ ('Castrojeriz',375,350,'church',.75,375,500,''),
  ('Burgos',450,348,'burgos',.95,450,470,''),
  ('Villafranca',500,362,'house',.65,500,218,''),
  ('Grañón',550,375,'church',.7,550,490,'DAY 6'),
@@ -109,13 +111,13 @@ for name,x,y,icon,sc,lx,ly,sub in stops:
     target=ly-17 if ly>y else ly+10
     path(f'M{x} {y}Q{x} {(y+target)/2:.1f} {lx} {target}',stroke='#766749',width=1,extra='opacity=".75"')
 # Route strokes use a light underlay for contrast. Planned line is deliberately subdued.
-planned='M105 375Q163 367 245 348T350 360Q400 340 450 348'
+planned='M55 375Q100 365 150 348T245 360'
 walk='M1100 279Q1073 290 1058 303 M1018 322Q984 335 940 346T866 365'
 rides='M1058 303Q1038 316 1018 322 M866 365Q821 370 762 387'
 rides=rides.replace('762 387','780 387')+' M500 362Q476 352 450 348'
 unrecorded='M780 387Q739 382 695 378'
 day6='M695 378Q657 359 620 360T550 375'
-day7='M550 375Q525 365 500 362'
+day7='M550 375Q525 365 500 362 M450 348Q410 342 375 350T310 354'
 for d,col,dash in [(planned,'#777d57','7 7'),(unrecorded,'#8b8370','2 6'),(walk+' '+day6+' '+day7,'#455c3e','5 4'),(rides,'#a5653f','3 5')]:
     path(d,stroke='#eee1b9',width=6,extra='stroke-linecap="round" opacity=".8"')
     path(d,stroke=col,width=2.8,extra=f'stroke-dasharray="{dash}" stroke-linecap="round"')
