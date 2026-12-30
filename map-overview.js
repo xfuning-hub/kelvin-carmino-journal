@@ -59,7 +59,7 @@
         '<svg class="profile-chart" viewBox="0 0 800 180" role="img" aria-label="'+t('profile')+'"></svg>'+
         '<div class="profile-axis"><label class="profile-control">'+
         '<input type="range" min="0" max="'+data.profile[data.profile.length-1][0]+'" step="0.1" value="0" aria-label="'+t('profile')+'"></label>'+
-        '<div class="profile-endpoints"><span>Saint-Jean-Pied-de-Port</span><span>Santiago de Compostela</span></div></div></div>'+
+        '<div class="profile-endpoints"><span>Saint-Jean-Pied-de-Port</span><strong class="profile-km"></strong><span>Santiago de Compostela</span></div></div></div>'+
         '<div class="overview-landmarks"><h3 data-word="landmarks">'+t('landmarks')+'</h3><div class="overview-place-grid"></div></div>'+
         '<p class="overview-source"><span data-word="source">'+t('source')+'</span> '+
         '<a href="https://github.com/walktalkmeditate/open-pilgrimages/tree/v1.13.0/routes/camino-frances" target="_blank" rel="noopener">Open-pilgrimages</a> · '+
@@ -129,8 +129,9 @@
         const cx=x(km),cy=y(h);
         cursorEl.querySelector('path').setAttribute('d','M'+cx+' 19 V145');
         cursorEl.querySelector('circle').setAttribute('cx',cx);cursorEl.querySelector('circle').setAttribute('cy',cy);
-        cursor.setLatLng([lat,lon]);value.textContent=km.toFixed(1)+' km · '+Math.round(h)+' m';
-        range.setAttribute('aria-valuetext',value.textContent);
+        cursor.setLatLng([lat,lon]);value.textContent=Math.round(h)+' m';
+        root.querySelector('.profile-km').textContent=km.toFixed(1)+' km';
+        range.setAttribute('aria-valuetext',km.toFixed(1)+' km · '+Math.round(h)+' m');
       }
       range.addEventListener('input',()=>{show(+range.value);map.panTo(cursor.getLatLng(),{animate:false});});
       chart.addEventListener('pointermove',e=>{
