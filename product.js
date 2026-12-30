@@ -68,6 +68,8 @@
     reflection:'可能我還沒放下心防。其實人們都很和善，也樂於助人。'
   };
   entries.set(dec24.day, dec24);
+  const dec25=window.CAMINO_DAY5.entry;
+  entries.set(dec25.day,dec25);
   const dec26 = {
     day:'date-12-26', kind:'徒步', title:'Nájera → Grañón · 教堂裡的平安',
     start:'Nájera', end:'Grañón', distance:null, climb:null, minutes:null,
@@ -128,6 +130,7 @@
     'date-12-29':{src:'assets/route_day9.jpeg',title:'Day 9 · 12/29 路線圖',note:"Castrojeriz → Frómista 徒步。"},
     'date-12-29':{src:'assets/route_day9.jpeg',title:'Day 9 路線圖',note:"Castrojeriz → Frómista"},
     'date-12-27':{src:'assets/route_day7.jpeg',title:'Day 7 · 12/27 路線圖',note:'Grañón → Villafranca 徒步，搭車至 Burgos。'},
+    'date-12-25':{src:'assets/route_day5.jpeg',title:'Day 5 · 12/25 路線圖',note:'Logroño → Nájera 徒步。'},
     'date-12-26':{src:'assets/route_day6.jpeg',title:'Day 6 · 12/26 路線圖',note:'Nájera → Santa Domingo de la Calzada → Grañón 徒步。'},
     'date-12-24':{src:'assets/route_day4.jpeg',title:'Day 4 · 12/24 路線圖',note:'Estella → Los Arcos 徒步，隨後搭巴士至 Logroño。'}
   };
@@ -168,6 +171,7 @@
     'day-2':['pamplona','perdon','puente'],
     'day-3':['puente','lorca','estella'],
     'date-12-24':['estella','losarcos','logrono'],
+    'date-12-25':['logrono','najera'],
     'date-12-26':['najera','santodomingo','granon'],
     'date-12-27':['granon','villafranca','burgos'],
     'date-12-28':['burgos','castrojeriz'],
@@ -275,11 +279,11 @@
     const walk1=['sjp','pyrenees','ronces'], walk2=['pamplona','perdon','puente'], walk3=['puente','lorca','estella'];
     walk1.push('burguete');
     const walk4=['estella','losarcos'], walk6=['najera','santodomingo','granon'], walk7=['granon','villafranca'], walk8=['burgos','castrojeriz'], walk9=['castrojeriz','fromista'];
-    const paths=key==='all'?[walk1,walk2,walk3,walk4,walk6,walk7,walk8,walk9]:key==='day-1'?[walk1]:key==='day-2'?[walk2]:key==='day-3'?[walk3]:key==='date-12-24'?[walk4]:key==='date-12-27'?[walk7]:key==='date-12-28'?[walk8]:key==='date-12-29'?[walk9]:[walk6];
+    const paths=key==='date-12-25'?[['logrono','najera']]:key==='all'?[walk1,walk2,walk3,walk4,walk6,walk7,walk8,walk9]:key==='day-1'?[walk1]:key==='day-2'?[walk2]:key==='day-3'?[walk3]:key==='date-12-24'?[walk4]:key==='date-12-27'?[walk7]:key==='date-12-28'?[walk8]:key==='date-12-29'?[walk9]:[walk6];
     paths.forEach(p=>{svg+=line(p,'atlas-route-halo')+line(p,'atlas-route');});
     if(key==='all'||key==='day-1')svg+=line(['burguete','pamplona'],'atlas-ride');
     if(key==='all'||key==='date-12-24')svg+=line(['losarcos','logrono'],'atlas-ride');
-    if(key==='all')svg+=line(['logrono','najera'],'atlas-pending');
+    if(key==='all')svg+=line(['logrono','najera'],'atlas-route');
     if(key==='all'||key==='date-12-27')svg+=line(['villafranca','burgos'],'atlas-ride');
     for(const id of ids) {
       const p=atlasPlaces[id], [x,y]=atlasPoints[id];
@@ -291,7 +295,7 @@
     svg+='<g class="atlas-labels"></g></svg>';
     visual.innerHTML=svg;
     atlasSupplementUpdate(key,true);
-    note.textContent='地形图覆盖至 Frómista。地点连线仅作顺序示意，非实测 GPS 轨迹。Day 1、Day 4、Day 7 的交通用赭色虚线，Day 5 的 Logroño → Nájera 为待补路段。';
+    note.textContent='地形图覆盖至 Frómista。地点连线仅作顺序示意，非实测 GPS 轨迹。Day 1、Day 4、Day 7 的交通用赭色虚线，Day 5 的 Logroño → Nájera 已记录。';
     atlasOverlay();
   }
   function drawAtlasGeo(geo) {
@@ -504,7 +508,7 @@
     }catch(error){$('admin-status').textContent=error.message;}
   });
   const photoAliases = {"\u5fae\u4fe1\u56fe\u7247_20261224115407_357_90.jpg": "day1-1.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_358_90.jpg": "day1-2.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_359_90.jpg": "day1-3.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_360_90.jpg": "day1-4.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_362_90.jpg": "day1-5.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_363_90.jpg": "day1-6.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_364_90.jpg": "day1-7.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_365_90.jpg": "day1-8.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224115407_366_90.jpg": "day1-9.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224152632_386_90.jpg": "day2-1.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224153216_389_90.jpg": "day2-2.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224213057_399_90.jpg": "day3-1.jpg", "\u5fae\u4fe1\u56fe\u7247_20261224213256_400_90.jpg": "day3-2.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225144113_407_90.jpg": "day3-3.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225144227_408_90.jpg": "day3-4.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225144230_409_90.jpg": "day3-5.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225144232_410_90.jpg": "day3-6.jpg", "\u5fae\u4fe1\u56fe\u7247_20261225145504_414_90.jpg": "day3-7.jpg"};
-  const bundledPhotos = ["day1-1.jpg", "day1-2.jpg", "day1-3.jpg", "day1-4.jpg", "day1-5.jpg", "day1-6.jpg", "day1-7.jpg", "day1-8.jpg", "day1-9.jpg", "day2-1.jpg", "day3-1.jpg", "day3-2.jpg", "day3-3.jpg", "day3-4.jpg", "day3-5.jpg", "day3-6.jpg", "day3-7.jpg", "day6-1.jpg", "day6-2.jpg", "day6-3.jpg", "day6-4.jpg", "day6-5.jpg", "day7-1.jpg", "day7-2.jpg", "day7-3.jpg", "day8-1.jpg", "day8-2.jpg", "day8-3.jpg", "day9-1.jpg", "day9-2.jpg", "day9-3.jpg", "day9-4.jpg"];
+  const bundledPhotos = ["day1-1.jpg", "day1-2.jpg", "day1-3.jpg", "day1-4.jpg", "day1-5.jpg", "day1-6.jpg", "day1-7.jpg", "day1-8.jpg", "day1-9.jpg", "day2-1.jpg", "day3-1.jpg", "day3-2.jpg", "day3-3.jpg", "day3-4.jpg", "day3-5.jpg", "day3-6.jpg", "day3-7.jpg", "day5-1.jpg", "day6-1.jpg", "day6-2.jpg", "day6-3.jpg", "day6-4.jpg", "day6-5.jpg", "day7-1.jpg", "day7-2.jpg", "day7-3.jpg", "day8-1.jpg", "day8-2.jpg", "day8-3.jpg", "day9-1.jpg", "day9-2.jpg", "day9-3.jpg", "day9-4.jpg"];
   let photoFiles=bundledPhotos, photoLinks=[];
   function resolvePhotoLinks(links,files) {
     const available=new Set(files);
@@ -711,6 +715,68 @@
       gallery.append(grid);section.append(gallery);
     }
     const original=make('details',undefined,'original-notes');original.append(make('summary','查看完整旅記 · Day 6'),make('div',entry.story,'entry-story'));section.append(original);
+    if(entry.reflection)section.append(make('h3','當天感悟'),make('p',entry.reflection,'entry-story'));
+  }
+
+  function buildDay5Layout(section,back,heading,entry,files) {
+    section.classList.remove('film-section');section.classList.add('day4-layout','mb-20','scroll-mt-24');
+    section.innerHTML=`
+      <div class="journal-card rounded-3xl p-5 sm:p-6 mb-6 border-l-8 border-l-sage reveal day4-heading">
+        <span class="inline-block px-3 py-1 rounded-full bg-sageLight text-sage text-xs font-bold tracking-wider mb-1.5">DAY 5 · 12/25</span>
+        <div class="day4-title"></div>
+        <div class="flex flex-wrap gap-2 text-xs font-medium mt-3"><span class="px-3 py-1 rounded-full bg-sageLight text-sage">徒步 · 聖誕日</span></div>
+      </div>
+      <div class="mb-6 reveal">
+        <figure class="watercolor-frame rounded-3xl p-3 sm:p-4">
+          <div class="flex items-center justify-between px-1 mb-2.5"><span class="text-xs font-bold tracking-wider text-sage uppercase">🎨 每日插畫 · Day 5</span><span class="text-xs text-inkLight">點擊放大檢視</span></div>
+          <button type="button" class="day4-art" aria-label="放大 Day 5 每日插畫"><img src="assets/day5.jpeg" alt="Day 5 冬日朝聖旅記插畫" loading="lazy" decoding="async"></button>
+        </figure>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 mb-8 reveal day4-weather-route">
+        <div class="md:col-span-5 journal-card rounded-2xl p-5 bg-sageLight/55 border-sage/30 flex flex-col justify-between">
+          <div><div class="flex items-center justify-between mb-3"><span class="text-xs font-bold text-sage">🌡️ 當日天氣</span></div>
+          <div class="font-serif text-xl sm:text-2xl font-bold text-ink mb-2">聖誕日 · 冬日</div>
+          <p class="text-xs sm:text-sm text-inkLight leading-relaxed">示意圖標注約 6°C，晴轉微陰。</p></div>
+          <div class="mt-4 pt-3 border-t border-sage/20 flex flex-wrap gap-1.5 text-xs text-sage">老歌 · 家人 · 庇護所</div>
+        </div>
+        <div class="md:col-span-7 journal-card rounded-2xl p-4 flex flex-col">
+          <div class="flex items-center justify-between mb-2.5"><span class="text-xs font-bold tracking-wider text-sage uppercase">🗺️ 線路地圖</span><span class="text-xs text-inkLight">點擊放大</span></div>
+          <button type="button" class="day4-art" aria-label="放大 Day 5 路線圖"><img src="assets/route_day5.jpeg" alt="Logroño 至 Nájera 徒步路線示意" loading="lazy" decoding="async"></button>
+          <p class="day4-route-caption"><strong>Day 5 路線：</strong>Logroño → Nájera（徒步）</p>
+        </div>
+      </div>
+      <div class="mb-4 flex items-center gap-2 reveal"><span class="text-xs font-bold tracking-wider text-inkLight uppercase">📝 具體的細節與花費</span><div class="flex-1 h-px bg-ink/10"></div></div>
+      <div class="day4-timeline relative pl-6 sm:pl-10 space-y-5"><div class="absolute left-[11px] sm:left-[19px] top-4 bottom-4 w-0.5 timeline-line"></div></div>
+      <div class="day4-cost mt-8 journal-card rounded-2xl p-5 bg-sageLight/40 border-sage/20 reveal">
+        <h4 class="font-serif font-bold text-ink mb-3.5">🧾 Day 5 花費明細</h4>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm">
+          <div class="bg-parchment rounded-xl p-3"><div>Nájera 庇護所</div><strong>7.00€</strong></div>
+          <div class="bg-parchment rounded-xl p-3"><div>酒店自助早餐</div><strong>免費</strong></div>
+        </div>
+      </div>`;
+    heading.className='font-serif text-2xl sm:text-3xl font-bold text-ink';
+    section.querySelector('.day4-title').replaceWith(heading);section.prepend(back);
+    const highlights=make('div',undefined,'entry-highlights early-highlights');
+    highlights.append(make('h3','當日重點'));const points=make('ul');
+    window.CAMINO_DAY5.highlights.forEach(([label,copy])=>{const li=make('li');li.append(make('strong',label+' · '),document.createTextNode(copy));points.append(li);});
+    highlights.append(points);section.querySelector('.day4-heading')?.after(highlights);
+    const art=section.querySelectorAll('.day4-art');
+    art[0].addEventListener('click',()=>window.openLightbox('assets/day5.jpeg','Day 5 · 12/25 每日插畫','Logroño → Nájera'));
+    art[1].addEventListener('click',()=>window.openLightbox('assets/route_day5.jpeg','Day 5 · 12/25 線路地圖','Logroño → Nájera'));
+    const timeline=section.querySelector('.day4-timeline');
+    const events=entry.story===dec25.story?window.CAMINO_DAY5.events:[['旅記','當天故事',entry.story]];
+    events.forEach(([time,title,copy])=>{
+      const row=make('div',undefined,'relative');
+      row.innerHTML='<div class="day4-dot"></div><div class="journal-card rounded-2xl p-4 sm:p-5"><div class="flex items-center gap-2 mb-1.5"><span class="font-serif font-bold text-sage text-lg"></span><h3 class="font-bold text-ink"></h3></div><p class="text-inkLight text-sm sm:text-base leading-relaxed"></p></div>';
+      row.querySelector('span').textContent=time;row.querySelector('h3').textContent=title;row.querySelector('p').textContent=copy;timeline.append(row);
+    });
+    if(files.length){
+      const gallery=make('div',undefined,'day-photo-gallery');gallery.append(make('h3','當天照片'));
+      const grid=make('div',undefined,'photo-grid'), items=files.map((f,i)=>({src:photoSrc(f),title:'Day 5 · 照片 '+(i+1),caption:'原始旅途照片'}));
+      items.forEach((item,i)=>{const b=make('button');b.type='button';const img=make('img');img.src=item.src;img.alt=item.title;img.loading='lazy';b.append(img);b.addEventListener('click',()=>window.openPhotoGallery(items,i));grid.append(b);});
+      gallery.append(grid);section.append(gallery);
+    }
+    const original=make('details',undefined,'original-notes');original.append(make('summary','查看完整旅記 · Day 5'),make('div',entry.story,'entry-story'));section.append(original);
     if(entry.reflection)section.append(make('h3','當天感悟'),make('p',entry.reflection,'entry-story'));
   }
 
@@ -932,7 +998,7 @@
       const files=photoLinks.filter(l=>l.day===key).map(l=>l.file);
       const card=make('a',undefined,'journey-card dynamic-card');card.href='#entry-'+key;
       const frame=make('span',undefined,'journey-image');
-      if(files.length || key===dec24.day || key===dec26.day || key===dec27.day || key===dec28.day || key===dec29.day){const img=make('img');img.src=key===dec28.day?'assets/day8.jpeg':key===dec29.day?'assets/day9.jpeg':key===dec27.day?'assets/day7.jpeg':key===dec26.day?'assets/day6.jpeg':key===dec24.day?'assets/day4.jpeg':photoSrc(files[0]);img.alt=key===dec24.day?'12月24日旅記插畫':entry.title;img.loading='lazy';frame.append(img);}
+      if(files.length || key===dec24.day || key===dec25.day || key===dec26.day || key===dec27.day || key===dec28.day || key===dec29.day){const img=make('img');img.src=key===dec28.day?'assets/day8.jpeg':key===dec29.day?'assets/day9.jpeg':key===dec27.day?'assets/day7.jpeg':key===dec25.day?'assets/day5.jpeg':key===dec26.day?'assets/day6.jpeg':key===dec24.day?'assets/day4.jpeg':photoSrc(files[0]);img.alt=key===dec24.day?'12月24日旅記插畫':entry.title;img.loading='lazy';frame.append(img);}
       else frame.append(make('span','照片待关联','image-placeholder'));
       const body=make('span',undefined,'journey-card-body');
       const dayNumber=dates.indexOf(date)+1;
@@ -940,7 +1006,7 @@
       const routeTitle=entry.title;
       body.append(make('span','DAY '+dayNumber+' · '+date,'journey-date'),make('span',routeTitle,'journey-route'));
       if(entry.distance!==null)body.append(make('span',entry.distance+' km','journey-distance'));
-      body.append(make('span',entry.story===dec28.story?dec28.summary:entry.story===dec29.story?dec29.summary:entry.story===dec27.story?dec27.summary:entry.story===dec26.story?dec26.summary:entry.story===dec24.story?dec24.summary:[entry.start,entry.end].filter(Boolean).join(' → '),'journey-summary'),make('span','閱讀當天旅記 →','journey-action'));
+      body.append(make('span',entry.story===dec28.story?dec28.summary:entry.story===dec29.story?dec29.summary:entry.story===dec27.story?dec27.summary:entry.story===dec25.story?dec25.summary:entry.story===dec26.story?dec26.summary:entry.story===dec24.story?dec24.summary:[entry.start,entry.end].filter(Boolean).join(' → '),'journey-summary'),make('span','閱讀當天旅記 →','journey-action'));
       card.append(frame,body);
       card.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();showEntry(key);});
       grid.append(card);
@@ -950,6 +1016,7 @@
       if(key===dec28.day){buildDay8Layout(section,back,heading,entry,files);document.getElementById('day-1').before(section);return;}
       if(key===dec29.day){buildDay9Layout(section,back,heading,entry,files);document.getElementById('day-1').before(section);return;}
       if(key===dec27.day){buildDay7Layout(section,back,heading,entry,files);document.getElementById('day-1').before(section);return;}
+      if(key===dec25.day){buildDay5Layout(section,back,heading,entry,files);document.getElementById('day-1').before(section);return;}
       if(key===dec26.day){buildDay6Layout(section,back,heading,entry,files);document.getElementById('day-1').before(section);return;}
       if(key===dec24.day){
         buildDay4Layout(section,back,heading,entry,files);
@@ -999,7 +1066,7 @@
   }
   async function loadEntries() {
     try{
-      const rows=await request('entries');entries.clear();entries.set(dec24.day,dec24);entries.set(dec26.day,dec26);entries.set(dec27.day,dec27);entries.set(dec28.day,dec28);entries.set(dec29.day,dec29);
+      const rows=await request('entries');entries.clear();entries.set(dec24.day,dec24);entries.set(dec25.day,dec25);entries.set(dec26.day,dec26);entries.set(dec27.day,dec27);entries.set(dec28.day,dec28);entries.set(dec29.day,dec29);
       rows.forEach(e=>{entries.set(e.day,e);schematic[e.day]=[e.start,e.end].filter(Boolean);
         dayLabels[e.day]=e.day.slice(5).replace('-', '/')+' · '+e.kind;ensureOption(e.day);
         [...select.options].filter(o=>o.value===e.day).forEach(o=>{o.textContent=dayLabels[e.day];});
@@ -1016,6 +1083,7 @@
     try{await request('admin/entry','POST',entry,$('admin-token').value);$('admin-status').textContent='旅记已保存，原记录已备份。';await loadEntries();}
     catch(error){$('admin-status').textContent=error.message;}
   });
+  dayLabels[dec25.day]='12/25 · Day 5';ensureOption(dec25.day);schematic[dec25.day]=[dec25.start,dec25.end];
   dayLabels[dec24.day]='12/24 · Day 4';
   ensureOption(dec24.day);
   dayLabels[dec26.day]='12/26 · Day 6';ensureOption(dec26.day);

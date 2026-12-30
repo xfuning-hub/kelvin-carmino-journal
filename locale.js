@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const dictionary = window.CAMINO_EN || {};
+  const dictionary = {...(window.CAMINO_EN || {}), ...(window.CAMINO_DAY5?.translations || {})};
   const normalize = s => s.replace(/\s+/g, ' ').trim();
   const originals = new WeakMap();
   const attributes = new WeakMap();
