@@ -396,11 +396,28 @@
     $('route-export').disabled = !preview.size && !shared.size;
   }
   const routeOrder=new Map(['all','day-1','day-2','day-3',...dates.slice(3).map(dateKey)].map((key,i)=>[key,i]));
+  const routeNames={
+    'day-1':'Saint-Jean-Pied-de-Port → Burguete / Pamplona',
+    'day-2':'Pamplona → Puente la Reina',
+    'day-3':'Puente la Reina → Estella',
+    'date-12-24':'Estella → Los Arcos / Logroño',
+    'date-12-25':'Logroño → Nájera',
+    'date-12-26':'Nájera → Grañón',
+    'date-12-27':'Grañón → Villafranca / Burgos',
+    'date-12-28':'Burgos → Castrojeriz',
+    'date-12-29':'Castrojeriz → Frómista'
+  };
+  function routeOptionLabel(key) {
+    const day=routeOrder.get(key);
+    return routeNames[key] && day ? dates[day-1]+' · Day '+day+' · '+routeNames[key] : dayLabels[key]||key;
+  }
+  [...select.options].forEach(o=>{if(routeNames[o.value])o.textContent=routeOptionLabel(o.value);});
   function ensureOption(key) {
     if (![...select.options].some(o=>o.value===key)) {
-      const o=make('option',dayLabels[key]||key);o.value=key;select.append(o);
+      const o=make('option',routeOptionLabel(key));o.value=key;select.append(o);
     }
     const selected=select.value;
+    const option=[...select.options].find(o=>o.value===key);if(option && routeNames[key])option.textContent=routeOptionLabel(key);
     [...select.options].sort((a,b)=>(routeOrder.get(a.value)??Infinity)-(routeOrder.get(b.value)??Infinity))
       .forEach(o=>select.append(o));
     select.value=selected;
@@ -1086,7 +1103,7 @@
       const rows=await request('entries');entries.clear();entries.set(dec24.day,dec24);entries.set(dec25.day,dec25);entries.set(dec26.day,dec26);entries.set(dec27.day,dec27);entries.set(dec28.day,dec28);entries.set(dec29.day,dec29);
       rows.forEach(e=>{entries.set(e.day,e);schematic[e.day]=[e.start,e.end].filter(Boolean);
         dayLabels[e.day]=e.day===dec25.day?'12/25 · Day 5 · Logroño → Nájera':e.day.slice(5).replace('-', '/')+' · '+e.kind;ensureOption(e.day);
-        [...select.options].filter(o=>o.value===e.day).forEach(o=>{o.textContent=dayLabels[e.day];});
+        [...select.options].filter(o=>o.value===e.day).forEach(o=>{o.textContent=routeOptionLabel(e.day);});
       });
       renderEntries();fillEntry();
     }catch{/* Published entries remain available without the service. */}

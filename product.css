@@ -290,3 +290,8 @@ button.atlas-place-card:hover,button.atlas-place-card:focus-visible { border-col
 .overview-legend .pending { border-color:#8b8370; border-top-style:dotted; }
 .atlas-map .atlas-pending { stroke:#8b8370; stroke-width:3; stroke-dasharray:2 7; }
 .atlas-key.pending { border-color:#8b8370; border-top-style:dotted; }
+
+.route-toolbar select { max-width: min(100%, 34rem); }
+@media (max-width: 600px) {
+  .route-toolbar select { max-width: 100%; width: 100%; }
+}
