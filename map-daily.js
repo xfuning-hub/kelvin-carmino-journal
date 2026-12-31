@@ -8,7 +8,7 @@
     logrono:['Logroño',-2.445,42.466],navarrete:['Navarrete',-2.514,42.43],
     najera:['Nájera',-2.735,42.417],santo:['Santo Domingo de la Calzada',-2.954,42.441],
     granon:['Grañón',-3.046,42.44],villafranca:['Villafranca Montes de Oca',-3.366,42.376],
-    burgos:['Burgos',-3.704,42.344],castro:['Castrojeriz',-4.135,42.289],fromista:['Frómista',-4.406,42.267]
+    burgos:['Burgos',-3.704,42.344],castro:['Castrojeriz',-4.135,42.289],fromista:['Frómista',-4.406,42.267],carrion:['Carrión de los Condes',-4.6039,42.3386],ledigos:['Ledigos',-4.864722,42.354722]
   };
   const days={
     'day-1':{walk:['sjp','pyrenees','ronces','burguete'],ride:['burguete','pamplona']},
@@ -19,6 +19,7 @@
     'date-12-26':{walk:['najera','santo','granon']},
     'date-12-27':{walk:['granon','villafranca'],ride:['villafranca','burgos']},
     'date-12-28':{walk:['burgos','castro']},
+    'date-12-30':{walk:['fromista','carrion','ledigos']},
     'date-12-29':{walk:['castro','fromista']}
   };
   let dataPromise,viewer;

@@ -5,11 +5,13 @@
     puente:[-1.816,42.671],lorca:[-1.99,42.64],estella:[-2.031,42.671],
     losarcos:[-2.191,42.568],logrono:[-2.445,42.466],najera:[-2.735,42.417],
     santodomingo:[-2.954,42.441],granon:[-3.046,42.44],villafranca:[-3.366,42.376],
-    burgos:[-3.704,42.344],castrojeriz:[-4.135,42.289],fromista:[-4.406,42.267],
+    burgos:[-3.704,42.344],castrojeriz:[-4.135,42.289],fromista:[-4.406,42.267],carrion:[-4.6039,42.3386],ledigos:[-4.864722,42.354722],
     leon:[-5.567,42.598],astorga:[-6.055,42.456],cruz:[-6.328,42.481],
     cebreiro:[-7.043,42.706],sarria:[-7.414,42.781],santiago:[-8.5445,42.8811]
   };
   const future={
+    carrion:{name:"Carrión de los Condes",landmark:"San Zoilo 修道院",english:"San Zoilo monastery",day:"date-12-30"},
+    ledigos:{name:"Ledigos",landmark:"Day 10 · 庇护所",english:"Day 10 · Albergue",day:"date-12-30"},
     leon:{name:'León',landmark:'哥特式主教座堂',english:'Gothic cathedral'},
     astorga:{name:'Astorga',landmark:'高迪主教宫',english:'Gaudí’s Episcopal Palace'},
     cruz:{name:'Cruz de Ferro',landmark:'铁十字',english:'Iron Cross'},
@@ -100,7 +102,7 @@
         if(p.english)desc.dataset.future=id;
         popup.append(desc);
         if(p.day){
-          const a=document.createElement('a');a.href='#'+p.day;a.textContent=t('read');popup.append(a);
+          const a=document.createElement('a');a.href=p.day.startsWith('date-')?'#entry-'+p.day:'#'+p.day;a.textContent=t('read');popup.append(a);
         }else{const span=document.createElement('span');span.textContent=t('planned');popup.append(span);}
         marker.bindPopup(popup);
         const b=document.createElement('button');b.type='button';b.className='overview-place';
