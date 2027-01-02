@@ -1107,7 +1107,26 @@
     if(entry.reflection)section.append(make('h3','當天感悟'),make('p',entry.reflection,'entry-story'));
   }
 
+  function updatePrologueStats() {
+    const target=$('prologue-record-stats');if(!target)return;
+    const known=new Map([
+      ['day-1',{distance:30,climb:1500}],
+      ['day-2',{distance:24,climb:600}],
+      ['day-3',{distance:22,climb:500}]
+    ]);
+    for(const [key,entry] of entries) {
+      const first=['date-12-21','date-12-22','date-12-23'].indexOf(key);
+      const normalized=first>=0?'day-'+(first+1):key;
+      if(dates.slice(3).some(d=>dateKey(d)===normalized)||known.has(normalized))
+        known.set(normalized,entry);
+    }
+    const sum=field=>[...known.values()].reduce((n,e)=>n+(typeof e[field]==='number'&&Number.isFinite(e[field])&&e[field]>=0?e[field]:0),0);
+    const euros=[...document.querySelectorAll('#budget [data-known-euros]')].reduce((n,e)=>n+Math.round(Number(e.dataset.knownEuros)*100),0)/100;
+    const format=n=>n.toLocaleString('en-US',{maximumFractionDigits:1});
+    target.textContent='已记录 '+known.size+' 日 · 已知里程 '+format(sum('distance'))+' km+ · 已知爬升 '+format(sum('climb'))+' m+ · 已知花费 '+euros.toFixed(2)+'€+';
+  }
   function renderEntries() {
+    updatePrologueStats();
     const day5Route=document.querySelector('[data-route-day="date-12-25"]');
     if(day5Route && entries.has('date-12-25')){
       day5Route.disabled=false;day5Route.textContent='05 · Logroño · Nájera';day5Route.removeAttribute('title');
