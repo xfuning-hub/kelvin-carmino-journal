@@ -85,6 +85,8 @@
     story:"昨晚生平第一次大通鋪睡著，真是值得慶祝，這也是我此行想要的修煉。睡前 Jin 說明天要脫韓團跟我走，一起去 Burgos，搞得我有點緊張。6:00 起床燒水動靜太大把房東吵醒了，他要求大家七點之前不准動，原來也包含燒水。最後連同兩個紀念章我 donate 了 25 歐，相較於其他的庇護所我付得更多。自由捐看似省錢其實不然。\n\n沒有選擇，Villafranca 沒有住宿地方，我選擇走到 Villafranca 直接用 BlaBlaCar（西班牙 Uber）搭去 Burgos，5.3 歐。Jin 半路給我打了個電話，說她忘了朝聖護照又走錯路，趕不上車去 Burgos 了，說我是 attractive person。後來我在等車點碰到她，相互擁抱道別，她說後面再見不到了，眼眶有點紅。朝聖之路嘛，點到為止，關係不要搞得太複雜。\n\n我讓車子在剛進城的路邊放我下來，我走一個小時到庇護所，我跟年輕司機說這樣我比較不會內疚。他給我比了一個讚。\n\n跟庇護所的人聊了下後面行程，看來跟上一段差不多，每 20 km 有開，30+ km 基本沒戲，所以我明天準備直接走到 Castrojeriz 41 km，溫度不到 9 有點挑戰，先預約了市立庇護所。第二階段為期 6 天，終點是大城 Leon。\n\nBurgos 庇護所很棒，設施很新，在老城區，10 歐一晚，今晚只有 4 人。我繼續獨佔一個 section，這是冬季 Camino 唯一好處。下午老城區小逛了一下，就回來洗衣服，五點出去買晚餐跟明天一整天的路餐。很多超市都沒開，後來去一家華人周超市買了點東西。廣場正在舉行聖誕節跳舞，不過我沒啥興趣，晚餐也吃不下，大概是因為中午吃太好，BEHER 伊比利豬排配可樂（22 歐）。有點累想早點睡，離開 Granon，我又回到一個人，沒關係我還會認識新朋友。明天打算 6:30 開走，確保 5pm 天黑前能進到 albergue。我想我只是感到有點孤單。\n\n明天用餐規劃：早餐是今晚買的加了好多青菜的漢堡、橙子、牛奶（目前都在陽台待著吹風），午餐是昨天剩的兩麵包跟蘋果，晚餐是今晚買的康師父紅燒牛肉麵。\n\n我開始在想放著好日子不過，為何來走朝聖之路，還選冬天！真是身心折磨。覺得最近記憶力退化，有些英文字開始一次記不起來。晴了幾天，今天又開始陰雨。晚上關燈所門前出去拍了張夜景，Burgos 教堂夜景真美。",reflection:'我想我只是感到有點孤單。Burgos 教堂的夜景真美。'
   };
   entries.set(dec27.day,dec27);
+  const jan1={"day":"date-1-1","kind":"徒步","title":"El Burgo Ranero → León · 我是被派來拍照的","start":"El Burgo Ranero","end":"León","distance":37,"climb":null,"minutes":null,"summary":"新年第一天，在高原強風中走向 León。日出與路人的祝福，伴著對下一段人生的思考。","story":"今天8點摸黑出門，日出很美，走了這麼多天，我第一次把L3羽絨穿上，高原凌晨零度風很大，我在思考走完朝聖之路和Mt Manaslu 之後要做什麼，有什麼可以讓我心中燃起熱情的新事業嗎？我來吃朝聖之路的目的是什麼？今天早上在拍一張照片之後突然有種感覺，我是被派來拍照的。\n\n走了五個小時終於在小鎮MANSILLA de LAS MULAS找到了一家Cafe簡單解決了個一樣午餐：咖啡加上麵包2.5歐。\n\n下午路上風非常大，據報75-90公里的風速，我的雨衣都快吹壞了，不過還好順利到達沒有遇到雨。後天上1500米鐵十字山，預報說沒這麼幸運，我梧桐山的訓練，在這個時候得到了很好的回報。\n\n5:30到達大城Leon，老城區人很多，住一間很有風格的木地板酒店，跟庇護所比起來屬於五星級的，遇到三位從巴塞來的徒步者他們是要去北邊的山區。今天在路上遇到一輛車停下來等紅燈副駕的女生搖下窗戶揮手：Buen Camino。把明早早餐也定了8歐。晚餐捨棄豪華餐廳，去了巴基斯坦人開的店吃沙威瑪跟青菜6歐，這家我在Burgos吃過，沒拉肚子。朝聖期間還是一切從簡。\n\n2004年川藏公路磕長頭的願望，我用了300多次梧桐山，外加一次Camino France來替代，雖然盡力了，但還願似乎依然遙遠，沒做到的遺憾，永遠是遺憾。今天走了37公里。晚上跟妹電話，知道她玩得很開心，心安。","reflection":"走完朝聖之路和 Mt Manaslu 之後，還有什麼能讓心中燃起熱情？也許今天，我是被派來拍照的。"};
+  entries.set(jan1.day,jan1);
   const dec31={"day":"date-12-31","kind":"徒步","title":"Ledigos → El Burgo Ranero · 寒夜跨年","start":"Ledigos","end":"El Burgo Ranero","distance":33,"climb":null,"minutes":null,"summary":"晴天走過薩阿貢，在沒有供暖的庇護所尋找跨年晚餐，伴著遠處的煙火迎接新年。","story":"昨晚德國大妹Juliet說她從八月份就從柏林一路走到這裡，我聽到實在感到不可思議，他說他小孩已經30了，不需要去操心她女兒的未來，聽到這個我更感到詫異，我說你看起來才像30。也許是因為喝可樂的關係，昨天一開始有點入睡困難。今天要走33公里，估計要8小時，不過今天天氣很好，相比昨天真是一大幸福。今天4:30起來找機位。在馬德里跟巴塞隆納之間猶豫從哪轉機，後來還是決定了去巴塞隆納，因為我想去看高第的聖家堂。後來在訂聖地牙哥到巴塞隆納的行程時發現，有一班飛機在馬德里轉機22小時，這樣我也能到馬德里逛一天，而且才746人民幣，實在是太好的安排。\n\n走了6公里之後有一家Bar很出名，Lio他專門在做泥印的紀念章。花了一點時間享受一下西班牙人的藝術。今天走路有點飄。大概是昨晚沒睡好，今天格外的睏邊走邊打瞌睡，也沒什麼興致照相。中午進城市S A H A G U N簡單吃了一個三明治跟喝了一杯橙汁花了五歐，很多居門開始往咖啡店集中準備跨年只有我還在趕往一個不知名的小城市。我想就算讓我待在大城市跨年，可能我也就是去酒吧點一杯酒，喝完就回去睡覺，還不如讓我早點上床睡覺感覺要簡單一點，反正每天還有很長的路要走。\n\n5pm到了庇護所，是一個沒有人管理的庇護所，這小鎮所有的店全部關了，我失望的走了一圈。2026年12月31我在一個叫E L PURGO RANERO 的小鎮裡尋找今天的跨年晚餐，我這個朝聖者也過得太狼狽了。幸好加油站開到6:30我買了兩個三文治兩瓶飲料，還跟他們的餐廳買了四顆蛋，總共花了10歐，今晚我可以活下來了。晚霞還蠻漂亮的。沒有供暖的庇護所冷到爆，還好我睡袋是按-10準備的。明早打算早早去這階段的大城Leon!\n\n太冷了！睡不著起來走走，煮雞蛋，查下一段到Sarria狀況，鐵十字山暴雨加低溫，沒有庇護所，我看得膽戰心驚，外頭零星煙火聲，嘿！有人類在附近的感覺還不錯。2027還是許個願吧～","reflection":"跨年的煙火聲提醒我，寒冷的夜裡還有人在附近。2027，還是許個願吧。"};
   entries.set(dec31.day,dec31);
   const dec30={"day":"date-12-30","kind":"徒步","title":"Frómista → Ledigos · 大霧中的石頭路","start":"Frómista","end":"Ledigos","distance":null,"climb":null,"minutes":null,"summary":"穿過高原的寒霧與強風，在漫長石頭路的盡頭，與新旅伴圍爐共餐。","story":"斷斷續續睡了7小時，四點還起來發信息，最終六點被鬧鐘吵醒。這個庇護所蠻暖和的，就是廁所的門太大聲。害我半夜不太敢用。今天早上溫度非常低，零下，外頭起大霧。跟Ed他們家族一起到咖啡店來吃早餐，店員不會講英文Ed太太還幫我點了咖啡。他介紹了一種當地的美食像餅一樣的厚片Tuna, 我花了7歐吃了早餐跟路餐。第一次不用自己做早餐，時間節省不少。準時7:15出發。\n\n能見度不到5米大霧雪往臉上飄來，臉頰凍到不行。一開始就走錯路到了一個三叉路口發現沒有指標。一個人走在大霧的荒野裡，貝殼指標一次次的出現加強了自己的信心，彌撒時牆上那聖母像似乎溫暖了你的內心，感覺有人在陪著。穿著四千米 smart wool 的襪子腳趾頭還是覺得凍。\n\n這個地區的海拔是900米，一個高原地形，一早溫度都在1度，一台賓士的休旅車朝我按喇叭，我抬頭看到裡面的司機跟我比個讚。還不到11點肚子就餓了，可是這裡太冷不敢停下來，可能是昨天晚上吃的太多，食量變大。拿出一顆蘋果，沒想到吃了10分鐘，硬的跟冰棒一樣，每一口咬下去都怕門牙斷了。昨天Ed說了一件事情是有道理的，他說在帕倫西亞區域基本上沒有什麼樹，所以夏天會非常的熱，這是他們家冬天出來徒步的原因。今天一直沿著N120公路走，雖然大霧，但是覺得安心隨時可以招手求救。\n\n被我跳過的小鎮C A R R I O N還不錯耶，蠻熱鬧的，在這邊簡單吃了個午餐繼續上路。 Carrion - Ledigos 惡夢一場，大霧強風低溫一望無際…整整15公里筆直的石頭路，什麼都沒有，走到懷疑人生，耳機沒電也不想充，餓了也不想脱背包拿吃的。最後3公里，居然都看不到小鎮，我一度以為GPS有問題，直到最後200公尺下坡途中才見到。\n\n晚上住在El palomar 15歐，豬排晚餐10歐，我有四位室友：德國Juliet，韓國Kat 以及兩位俄羅斯來的，都是美女。晚上我們一起圍爐晚餐，大家都遇過那位被偷護照的老先生，我覺得我才是應該被救濟的朝聖者。","reflection":"貝殼路標一次次出現，讓我知道自己還在路上。到了晚上，才發現我也可能是那個需要被救濟的朝聖者。"};
@@ -131,6 +133,7 @@
     'day-3':{src:'assets/route_day3.jpg',title:'Day 3 · 12/23 路線圖',note:'Puente la Reina → Lorca → Estella。'},
     'date-12-28':{src:'assets/route_day8.jpeg',title:'Day 8 · 12/28 路線圖',note:"Burgos → Castrojeriz 徒步。"},
     'date-12-28':{src:'assets/route_day8.jpeg',title:'Day 8 路線圖',note:"Burgos → Castrojeriz"},
+    'date-1-1':{src:'assets/route_day12.jpeg',title:'Day 12 路線圖',note:'El Burgo Ranero → Mansilla de las Mulas → León'},
     'date-12-31':{src:'assets/route_day11.jpeg',title:'Day 11 路線圖',note:'Ledigos → Sahagún → El Burgo Ranero'},
     'date-12-30':{src:'assets/route_day10.jpeg',title:'Day 10 路線圖',note:'Frómista → Carrión de los Condes → Ledigos'},
     'date-12-29':{src:'assets/route_day9.jpeg',title:'Day 9 · 12/29 路線圖',note:"Castrojeriz → Frómista 徒步。"},
@@ -181,6 +184,7 @@
     'date-12-26':['najera','santodomingo','granon'],
     'date-12-27':['granon','villafranca','burgos'],
     'date-12-28':['burgos','castrojeriz'],
+    'date-1-1':['burgo','mansilla','leon'],
     'date-12-31':['ledigos','sahagun','burgo'],
     'date-12-30':['fromista','carrion','ledigos'],
     'date-12-29':['castrojeriz','fromista']
@@ -413,6 +417,7 @@
     'date-12-26':'Nájera → Grañón',
     'date-12-27':'Grañón → Villafranca / Burgos',
     'date-12-28':'Burgos → Castrojeriz',
+    'date-1-1':'El Burgo Ranero → León',
     'date-12-31':'Ledigos → El Burgo Ranero',
     'date-12-30':'Frómista → Carrión → Ledigos',
     'date-12-29':'Castrojeriz → Frómista'
@@ -984,6 +989,35 @@
     if(entry.reflection)section.append(make('h3','當天感悟'),make('p',entry.reflection,'entry-story'));
   }
 
+  function buildDay12Layout(section,back,heading,entry,files) {
+    section.classList.remove('film-section');section.classList.add('day4-layout','mb-20','scroll-mt-24');
+    section.innerHTML='<div class="journal-card rounded-3xl p-5 sm:p-6 mb-6 border-l-8 border-l-sage reveal day4-heading"><span class="inline-block px-3 py-1 rounded-full bg-sageLight text-sage text-xs font-bold tracking-wider mb-1.5">DAY 12 · 1/1</span><div class="day4-title"></div><div class="text-xs text-sage mt-3">37 km · 徒步</div></div>'+
+      '<div class="mb-6 reveal"><figure class="watercolor-frame rounded-3xl p-3 sm:p-4"><div class="text-xs font-bold text-sage mb-2">🎨 每日插畫 · Day 12</div><button type="button" class="day4-art"><img src="assets/day12.jpeg" alt="Day 12 冬日旅記插畫" loading="lazy"></button></figure></div>'+
+      '<div class="grid grid-cols-1 md:grid-cols-12 gap-5 mb-8 day4-weather-route"><div class="md:col-span-5 journal-card rounded-2xl p-5 bg-sageLight/55 border-sage/30"><span class="text-xs font-bold text-sage">當日天氣</span><div class="font-serif text-xl font-bold text-ink mb-2">零度 · 強風</div><p class="text-sm text-inkLight">清晨零度，日出很美，午後風速據報達 75–90 km/h。</p></div><div class="md:col-span-7 journal-card rounded-2xl p-4"><div class="text-xs font-bold text-sage mb-2">🗺️ 線路地圖</div><div class="day12-map"><button type="button" class="day4-art"><img src="assets/route_day12.jpeg" alt="El Burgo Ranero → Mansilla de las Mulas → León" loading="lazy"></button></div></div></div>'+
+      '<div class="mb-4 text-xs font-bold text-inkLight">📝 具體的細節與花費</div><div class="day4-timeline relative pl-6 sm:pl-10 space-y-5"><div class="absolute left-[11px] sm:left-[19px] top-4 bottom-4 w-0.5 timeline-line"></div></div>'+
+      '<div class="day4-cost mt-8 journal-card rounded-2xl p-5 bg-sageLight/40 border-sage/20"><h4 class="font-serif font-bold text-ink mb-3.5">🧾 Day 12 花費明細</h4><p>午餐 2.5€ · La Posada Regia 37€ · 早餐 8€ · 晚餐 6€ · 合計 53.5€</p></div>';
+    heading.className='font-serif text-2xl sm:text-3xl font-bold text-ink';
+    section.querySelector('.day4-title').replaceWith(heading);section.prepend(back);
+    section.querySelector('.day4-art').addEventListener('click',()=>window.openLightbox('assets/day12.jpeg','Day 12 · 1/1 每日插畫','冬日旅記插畫'));
+    section.querySelector('.day12-map .day4-art').addEventListener('click',()=>window.openLightbox('assets/route_day12.jpeg','Day 12 · 1/1 路線圖','El Burgo Ranero → León'));
+    const timeline=section.querySelector('.day4-timeline');
+    const events=entry.story===jan1.story?[["08:00","零度的高原日出","第一次穿上 L3 羽絨出門。日出很美，拍照時忽然覺得自己是被派來拍照的。"],["上午","路上的 Buen Camino","車停在紅燈前，副駕的女生搖下窗戶揮手祝福。想到走完 Camino 和 Mt Manaslu 之後，下一件點燃熱情的事會是什麼？"],["午間","Mansilla de las Mulas","走了五個小時才找到咖啡店，咖啡和麵包共 2.5 歐。"],["午後","迎著強風走向 León","據報風速 75–90 km/h，雨衣幾乎被吹壞。幸好一路沒下雨，梧桐山的訓練派上用場。"],["17:30","León 的木地板酒店","La Posada Regia 住宿 37 歐，木地板很有風格。遇到三位從巴塞隆納來的徒步者，預訂明早早餐 8 歐。"],["晚上","簡單晚餐與心安","沙威瑪和青菜 6 歐。想起 2004 年川藏公路磕長頭的心願與梧桐山的三百多次訓練，跟妹妹通話後知道她玩得開心，心安。"]]:[['旅記','當天故事',entry.story]];
+    events.forEach(([time,title,copy])=>{
+      const row=make('div',undefined,'relative');
+      row.innerHTML='<div class="day4-dot"></div><div class="journal-card rounded-2xl p-4 sm:p-5"><div class="flex items-center gap-2 mb-1.5"><span class="font-serif font-bold text-sage text-lg"></span><h3 class="font-bold text-ink"></h3></div><p class="text-inkLight text-sm sm:text-base leading-relaxed"></p></div>';
+      row.querySelector('span').textContent=time;row.querySelector('h3').textContent=title;row.querySelector('p').textContent=copy;timeline.append(row);
+    });
+    if(files.length){
+      const gallery=make('div',undefined,'day-photo-gallery');gallery.append(make('h3','當天照片'));
+      const grid=make('div',undefined,'photo-grid'),items=files.map((f,i)=>({src:photoSrc(f),title:'Day 12 · 照片 '+(i+1),caption:'原始旅途照片'}));
+      items.forEach((item,i)=>{const b=make('button');b.type='button';const img=make('img');img.src=item.src;img.alt=item.title;img.loading='lazy';b.append(img);b.addEventListener('click',()=>window.openPhotoGallery(items,i));grid.append(b);});
+      gallery.append(grid);section.append(gallery);
+    }
+    const original=make('details',undefined,'original-notes');original.append(make('summary','查看完整旅記 · Day 12'),make('div',entry.story,'entry-story'));section.append(original);
+    if(entry.reflection)section.append(make('h3','當天感悟'),make('p',entry.reflection,'entry-story'));
+  }
+
+
   function buildDay10Layout(section,back,heading,entry,files) {
     section.classList.remove('film-section');section.classList.add('day4-layout','mb-20','scroll-mt-24');
     section.innerHTML=
@@ -1102,7 +1136,7 @@
       const files=photoLinks.filter(l=>l.day===key).map(l=>l.file);
       const card=make('a',undefined,'journey-card dynamic-card');card.href='#entry-'+key;
       const frame=make('span',undefined,'journey-image');
-      if(key===dec31.day || key===dec30.day || files.length || key===dec24.day || key===dec25.day || key===dec26.day || key===dec27.day || key===dec28.day || key===dec29.day){const img=make('img');img.src=key===dec31.day?'assets/day11.jpeg':key===dec30.day?'assets/day10.jpeg':key===dec28.day?'assets/day8.jpeg':key===dec29.day?'assets/day9.jpeg':key===dec27.day?'assets/day7.jpeg':key===dec25.day?'assets/day5.jpeg':key===dec26.day?'assets/day6.jpeg':key===dec24.day?'assets/day4.jpeg':photoSrc(files[0]);img.alt=key===dec24.day?'12月24日旅記插畫':entry.title;img.loading='lazy';frame.append(img);}
+      if(key===jan1.day || key===dec31.day || key===dec30.day || files.length || key===dec24.day || key===dec25.day || key===dec26.day || key===dec27.day || key===dec28.day || key===dec29.day){const img=make('img');img.src=key===jan1.day?'assets/day12.jpeg':key===dec31.day?'assets/day11.jpeg':key===dec30.day?'assets/day10.jpeg':key===dec28.day?'assets/day8.jpeg':key===dec29.day?'assets/day9.jpeg':key===dec27.day?'assets/day7.jpeg':key===dec25.day?'assets/day5.jpeg':key===dec26.day?'assets/day6.jpeg':key===dec24.day?'assets/day4.jpeg':photoSrc(files[0]);img.alt=key===dec24.day?'12月24日旅記插畫':entry.title;img.loading='lazy';frame.append(img);}
       else frame.append(make('span','照片待关联','image-placeholder'));
       const body=make('span',undefined,'journey-card-body');
       const dayNumber=dates.indexOf(date)+1;
@@ -1110,7 +1144,7 @@
       const routeTitle=entry.title;
       body.append(make('span','DAY '+dayNumber+' · '+date,'journey-date'),make('span',routeTitle,'journey-route'));
       if(entry.distance!==null)body.append(make('span',entry.distance+' km','journey-distance'));
-      body.append(make('span',entry.story===dec31.story?dec31.summary:entry.story===dec30.story?dec30.summary:entry.story===dec28.story?dec28.summary:entry.story===dec29.story?dec29.summary:entry.story===dec27.story?dec27.summary:entry.story===dec25.story?dec25.summary:entry.story===dec26.story?dec26.summary:entry.story===dec24.story?dec24.summary:[entry.start,entry.end].filter(Boolean).join(' → '),'journey-summary'),make('span','閱讀當天旅記 →','journey-action'));
+      body.append(make('span',entry.story===jan1.story?jan1.summary:entry.story===dec31.story?dec31.summary:entry.story===dec30.story?dec30.summary:entry.story===dec28.story?dec28.summary:entry.story===dec29.story?dec29.summary:entry.story===dec27.story?dec27.summary:entry.story===dec25.story?dec25.summary:entry.story===dec26.story?dec26.summary:entry.story===dec24.story?dec24.summary:[entry.start,entry.end].filter(Boolean).join(' → '),'journey-summary'),make('span','閱讀當天旅記 →','journey-action'));
       card.append(frame,body);
       card.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();showEntry(key);});
       grid.append(card);
@@ -1118,6 +1152,7 @@
       const back=make('button','← 返回每日旅程','journey-back');back.type='button';back.addEventListener('click',()=>window.navigateJournalDay(null));
       const heading=make('h2',entry.title,'film-title');heading.tabIndex=-1;
       if(key===dec28.day){buildDay8Layout(section,back,heading,entry,files);document.getElementById('day-1').before(section);return;}
+      if(key===jan1.day){document.getElementById('day-1').before(section);buildDay12Layout(section,back,heading,entry,files);return;}
       if(key===dec31.day){document.getElementById('day-1').before(section);buildDay11Layout(section,back,heading,entry,files);return;}
       if(key===dec30.day){buildDay10Layout(section,back,heading,entry,files);document.getElementById('day-1').before(section);return;}
       if(key===dec29.day){buildDay9Layout(section,back,heading,entry,files);document.getElementById('day-1').before(section);return;}
@@ -1172,7 +1207,7 @@
   }
   async function loadEntries() {
     try{
-      const rows=await request('entries');entries.clear();entries.set(dec31.day,dec31);entries.set(dec30.day,dec30);entries.set(dec24.day,dec24);entries.set(dec25.day,dec25);entries.set(dec26.day,dec26);entries.set(dec27.day,dec27);entries.set(dec28.day,dec28);entries.set(dec29.day,dec29);
+      const rows=await request('entries');entries.clear();entries.set(jan1.day,jan1);entries.set(dec31.day,dec31);entries.set(dec30.day,dec30);entries.set(dec24.day,dec24);entries.set(dec25.day,dec25);entries.set(dec26.day,dec26);entries.set(dec27.day,dec27);entries.set(dec28.day,dec28);entries.set(dec29.day,dec29);
       rows.forEach(e=>{entries.set(e.day,e);schematic[e.day]=[e.start,e.end].filter(Boolean);
         dayLabels[e.day]=e.day===dec25.day?'12/25 · Day 5 · Logroño → Nájera':e.day.slice(5).replace('-', '/')+' · '+e.kind;ensureOption(e.day);
         [...select.options].filter(o=>o.value===e.day).forEach(o=>{o.textContent=routeOptionLabel(e.day);});
@@ -1195,6 +1230,7 @@
   dayLabels[dec26.day]='12/26 · Day 6';ensureOption(dec26.day);
   schematic[dec26.day]=[dec26.start,dec26.end];
   dayLabels[dec27.day]='12/27 · Day 7';ensureOption(dec27.day);schematic[dec27.day]=[dec27.start,dec27.end];
+  dayLabels[jan1.day]='1/1 · Day 12';ensureOption(jan1.day);schematic[jan1.day]=[jan1.start,'Mansilla de las Mulas',jan1.end];
   dayLabels[dec31.day]='12/31 · Day 11';ensureOption(dec31.day);schematic[dec31.day]=[dec31.start,'Sahagún',dec31.end];
   dayLabels[dec30.day]='12/30 · Day 10';ensureOption(dec30.day);schematic[dec30.day]=[dec30.start,'Carrión de los Condes',dec30.end];
   dayLabels[dec29.day]="12/29 · Day 9";ensureOption(dec29.day);schematic[dec29.day]=[dec29.start,dec29.end];

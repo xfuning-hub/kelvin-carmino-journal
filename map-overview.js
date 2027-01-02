@@ -6,15 +6,16 @@
     losarcos:[-2.191,42.568],logrono:[-2.445,42.466],najera:[-2.735,42.417],
     santodomingo:[-2.954,42.441],granon:[-3.046,42.44],villafranca:[-3.366,42.376],
     burgos:[-3.704,42.344],castrojeriz:[-4.135,42.289],fromista:[-4.406,42.267],carrion:[-4.6039,42.3386],ledigos:[-4.864722,42.354722],sahagun:[-5.0272,42.3717],burgo:[-5.2213889,42.4227778],
-    leon:[-5.567,42.598],astorga:[-6.055,42.456],cruz:[-6.328,42.481],
+    leon:[-5.567,42.598],mansilla:[-5.41738,42.49886],astorga:[-6.055,42.456],cruz:[-6.328,42.481],
     cebreiro:[-7.043,42.706],sarria:[-7.414,42.781],santiago:[-8.5445,42.8811]
   };
   const future={
+    mansilla:{name:"Mansilla de las Mulas",landmark:"午餐停留",english:"Lunch stop",day:"date-1-1"},
     sahagun:{name:"Sahagún",landmark:"朝圣途中的城镇",english:"Pilgrimage town",day:"date-12-31"},
     burgo:{name:"El Burgo Ranero",landmark:"Day 11 · 庇护所",english:"Day 11 · Albergue",day:"date-12-31"},
     carrion:{name:"Carrión de los Condes",landmark:"San Zoilo 修道院",english:"San Zoilo monastery",day:"date-12-30"},
     ledigos:{name:"Ledigos",landmark:"Day 10 · 庇护所",english:"Day 10 · Albergue",day:"date-12-30"},
-    leon:{name:'León',landmark:'哥特式主教座堂',english:'Gothic cathedral'},
+    leon:{name:'León',landmark:'哥特式主教座堂',english:'Gothic cathedral',day:'date-1-1'},
     astorga:{name:'Astorga',landmark:'高迪主教宫',english:'Gaudí’s Episcopal Palace'},
     cruz:{name:'Cruz de Ferro',landmark:'铁十字',english:'Iron Cross'},
     cebreiro:{name:'O Cebreiro',landmark:'加利西亚山村',english:'Galician mountain village'},
